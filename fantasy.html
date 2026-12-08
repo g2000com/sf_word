@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ファンタジー入門用語集：ハヤカワ文庫FT・創元推理文庫＆国内名作ファンタジー インタラクティブ・ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: Enchanted Grimoire & Classic Bunko
+       ===================================================================== */
+    :root {
+      --bg-deep: #0c1017;
+      --bg-surface: #141b26;
+      --bg-elevated: #1b2433;
+      --bg-input: #0e141d;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(229, 185, 92, 0.36);
+
+      --text-primary: #f1ede4;
+      --text-secondary: #b8c2d1;
+      --text-muted: #7e8b9f;
+
+      /* Part Accent Colors */
+      --part1: #e5b95c; /* Antique Gold */
+      --part1-bg: rgba(229, 185, 92, 0.14);
+      --part1-border: rgba(229, 185, 92, 0.42);
+
+      --part2: #a78bfa; /* Arcane Amethyst */
+      --part2-bg: rgba(167, 139, 250, 0.14);
+      --part2-border: rgba(167, 139, 250, 0.42);
+
+      --part3: #34d399; /* Emerald Jade */
+      --part3-bg: rgba(52, 211, 153, 0.14);
+      --part3-border: rgba(52, 211, 153, 0.42);
+
+      /* Publisher / Category Badges */
+      --label-hayakawa-text: #f3c969;
+      --label-hayakawa-bg: rgba(217, 154, 43, 0.18);
+      --label-hayakawa-border: rgba(229, 185, 92, 0.45);
+
+      --label-sogen-text: #f08a9d;
+      --label-sogen-bg: rgba(185, 45, 74, 0.22);
+      --label-sogen-border: rgba(225, 90, 118, 0.48);
+
+      --label-domestic-text: #5eead4;
+      --label-domestic-bg: rgba(20, 148, 128, 0.20);
+      --label-domestic-border: rgba(52, 211, 153, 0.45);
+
+      --label-overseas-text: #7dd3fc;
+      --label-overseas-bg: rgba(56, 189, 248, 0.16);
+      --label-overseas-border: rgba(125, 211, 252, 0.42);
+
+      --font-serif: 'Noto Serif JP', 'Yu Mincho', Georgia, serif;
+      --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 12% 0%, rgba(229, 185, 92, 0.09), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 4%, rgba(167, 139, 250, 0.09), transparent 55%),
+        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.07), transparent 50%),
+        linear-gradient(to right, rgba(229, 185, 92, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 185, 92, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #28354a;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a4c68;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =====================================================================
+       LAYOUT CONTAINERS & HEADER
+       ===================================================================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 16, 23, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      padding: 14px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--part1);
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--part1);
+      box-shadow: 0 0 10px var(--part1);
+    }
+
+    .site-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #e5b95c, #c99432);
+      color: #0c1017;
+      box-shadow: 0 4px 14px rgba(229, 185, 92, 0.28);
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .progress-meta strong {
+      color: var(--part1);
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 140px;
+      height: 7px;
+      background: #1d2636;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--part1), var(--part2), var(--part3));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .reset-progress-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      transition: var(--transition);
+    }
+
+    .reset-progress-btn:hover {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .reset-progress-btn.confirming {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.7);
+    }
+
+    /* =====================================================================
+       MAIN & FILTER CONTROL DECK
+       ===================================================================== */
+    main {
+      padding: 24px 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .control-deck {
+      background: rgba(20, 27, 38, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Part Tabs */
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .part-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .part-tab:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .part-tab .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .part-tab .count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .part-tab.active-all {
+      background: var(--text-primary);
+      color: var(--bg-deep);
+      border-color: var(--text-primary);
+    }
+
+    .part-tab.active-1 {
+      background: var(--part1);
+      color: var(--bg-deep);
+      border-color: var(--part1);
+      box-shadow: 0 4px 16px rgba(229, 185, 92, 0.25);
+    }
+
+    .part-tab.active-2 {
+      background: var(--part2);
+      color: var(--bg-deep);
+      border-color: var(--part2);
+      box-shadow: 0 4px 16px rgba(167, 139, 250, 0.25);
+    }
+
+    .part-tab.active-3 {
+      background: var(--part3);
+      color: var(--bg-deep);
+      border-color: var(--part3);
+      box-shadow: 0 4px 16px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Search & Quick Actions Row */
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--part1);
+      box-shadow: 0 0 0 3px rgba(229, 185, 92, 0.14);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .clear-search-btn.visible {
+      display: flex;
+    }
+
+    .clear-search-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .btn-action:hover {
+      border-color: var(--part1-border);
+      background: #232f42;
+    }
+
+    .btn-random {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+    }
+
+    .btn-random:hover {
+      background: rgba(167, 139, 250, 0.24);
+      border-color: var(--part2);
+    }
+
+    /* Quick Pills Row */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .filter-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-label-row strong {
+      color: var(--text-secondary);
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--part1);
+      color: var(--bg-deep);
+      border-color: var(--part1);
+    }
+
+    .pill-btn.pill-hayakawa.active {
+      background: var(--label-hayakawa-text);
+      color: #0c1017;
+      border-color: var(--label-hayakawa-text);
+    }
+    .pill-btn.pill-sogen.active {
+      background: #e15a76;
+      color: #fff;
+      border-color: #f08a9d;
+    }
+    .pill-btn.pill-domestic.active {
+      background: var(--part3);
+      color: #0c1017;
+      border-color: var(--part3);
+    }
+    .pill-btn.pill-overseas.active {
+      background: #38bdf8;
+      color: #0c1017;
+      border-color: #7dd3fc;
+    }
+
+    /* Chapter Chips */
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .chapter-chip:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .chapter-chip .ch-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.8;
+    }
+
+    .chapter-chip.selected-1 {
+      background: var(--part1-bg);
+      color: #fde68a;
+      border-color: var(--part1);
+      font-weight: 700;
+    }
+    .chapter-chip.selected-2 {
+      background: var(--part2-bg);
+      color: #ddd6fe;
+      border-color: var(--part2);
+      font-weight: 700;
+    }
+    .chapter-chip.selected-3 {
+      background: var(--part3-bg);
+      color: #a7f3d0;
+      border-color: var(--part3);
+      font-weight: 700;
+    }
+
+    .link-clear {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--part1);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-clear:hover {
+      color: #fde68a;
+    }
+
+    /* =====================================================================
+       CARD GRID (LIST & SEARCH MODE)
+       ===================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.85;
+    }
+
+    .term-card.part-1::before { background: linear-gradient(90deg, var(--part1), transparent); }
+    .term-card.part-2::before { background: linear-gradient(90deg, var(--part2), transparent); }
+    .term-card.part-3::before { background: linear-gradient(90deg, var(--part3), transparent); }
+
+    .term-card:hover {
+      transform: translateY(-3px);
+      background: #182130;
+      border-color: rgba(229, 185, 92, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .term-card.is-mastered {
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-badge.p1 { background: var(--part1-bg); color: var(--part1); border-color: var(--part1-border); }
+    .ch-badge.p2 { background: var(--part2-bg); color: var(--part2); border-color: var(--part2-border); }
+    .ch-badge.p3 { background: var(--part3-bg); color: var(--part3); border-color: var(--part3-border); }
+
+    .master-toggle-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .master-toggle-btn:hover {
+      border-color: var(--part3);
+      color: var(--part3);
+    }
+
+    .master-toggle-btn.active {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .label-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .pub-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .pub-badge.hayakawa {
+      color: var(--label-hayakawa-text);
+      background: var(--label-hayakawa-bg);
+      border-color: var(--label-hayakawa-border);
+    }
+    .pub-badge.sogen {
+      color: var(--label-sogen-text);
+      background: var(--label-sogen-bg);
+      border-color: var(--label-sogen-border);
+    }
+    .pub-badge.domestic {
+      color: var(--label-domestic-text);
+      background: var(--label-domestic-bg);
+      border-color: var(--label-domestic-border);
+    }
+    .pub-badge.overseas {
+      color: var(--label-overseas-text);
+      background: var(--label-overseas-bg);
+      border-color: var(--label-overseas-border);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+
+    .term-card:hover .card-title {
+      color: var(--part1);
+    }
+
+    .card-en {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lead-work {
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+
+    .lead-work-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--part1);
+      letter-spacing: 0.05em;
+    }
+
+    .lead-work-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lead-work-author {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-more-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+
+    .card-id {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .card-more-cta {
+      font-weight: 700;
+      color: var(--part1);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .empty-state p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+
+    mark.hl {
+      background: rgba(229, 185, 92, 0.34);
+      color: #fef3c7;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* =====================================================================
+       FLASHCARD STUDY MODE
+       ===================================================================== */
+    .flashcard-view {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .fc-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fc-counter {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      min-height: 410px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fc-front:hover {
+      border-color: var(--part1-border);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--part1-border);
+      overflow-y: auto;
+    }
+
+    .fc-front-center {
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fc-term-main {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .fc-en-sub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--part1);
+      letter-spacing: 0.06em;
+    }
+
+    .fc-hint-box {
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--part1-border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    .fc-hint-box strong {
+      color: var(--part1);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .fc-foot-prompt {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--part1);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .fc-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, #e5b95c, #c99432);
+      color: #0c1017;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      transition: var(--transition);
+    }
+
+    .btn-primary-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       GRIMOIRE DETAIL MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 9, 14, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+
+    .modal-en {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--part1);
+      margin-top: 3px;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--part1);
+    }
+
+    .modal-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .modal-box-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--part1);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-box-heading.reading {
+      color: var(--part2);
+    }
+
+    .modal-box-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.78;
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .work-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .work-author {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-left: 6px;
+    }
+
+    .work-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 36px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .modal-panel {
+        padding: 20px 18px;
+      }
+      .fc-face {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-eyebrow">
+            <span class="brand-dot"></span>
+            <span>ENCHANTED GRIMOIRE // 3 PARTS · 15 CHAPTERS · 45 TERMS</span>
+          </div>
+          <h1 class="site-title">
+            <span>ファンタジー入門用語集</span>
+          </h1>
+          <p class="site-subtitle">ハヤカワ文庫FT・創元推理文庫＆国内名作ファンタジー インタラクティブ・ガイド</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="mode-switch" role="tablist" aria-label="表示モード切替">
+            <button id="btnModeList" class="mode-btn active" onclick="setViewMode('list')">
+              <span>一覧・検索モード</span>
+            </button>
+            <button id="btnModeFlash" class="mode-btn" onclick="setViewMode('flashcard')">
+              <span>フラッシュカード学習</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Reset -->
+      <div class="progress-strip">
+        <div class="progress-meta">
+          <span id="filteredCountText">表示中: 45 / 45</span>
+          <span>|</span>
+          <span>習得済み <strong id="masteredCountText">0 / 45</strong> (<span id="masteredPercentText">0%</span>)</span>
+        </div>
+        <div class="progress-bar-wrap" aria-label="習得進捗バー">
+          <div id="masteredProgressBar" class="progress-bar-fill"></div>
+        </div>
+        <button id="resetProgressBtn" class="reset-progress-btn" onclick="handleResetProgressClick()">
+          習得記録をリセット
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main class="container">
+
+    <!-- Filter Control Deck -->
+    <section class="control-deck" aria-label="絞り込み・検索パネル">
+      <!-- 1. Part Tabs -->
+      <div id="partTabs" class="part-tabs"></div>
+
+      <!-- 2. Search & Random / Reset -->
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="用語名・英語名・解説・作品名（グイン・サーガ、美獣、指輪物語など）・著者名・レーベルで検索..."
+          >
+          <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" aria-label="検索語をクリア">✕</button>
+        </div>
+
+        <button class="btn-action btn-random" onclick="openRandomModal()">
+          <span>🎲 ランダム1件</span>
+        </button>
+
+        <button class="btn-action" onclick="resetAllFilters()">
+          <span>条件リセット</span>
+        </button>
+      </div>
+
+      <!-- 3. Quick Filter Pills (Labels & Mastery Status) -->
+      <div class="filter-section">
+        <div class="filter-label-row">
+          <div><strong>区分・レーベル＆習得状況：</strong></div>
+        </div>
+        <div id="quickPills" class="pills-wrap"></div>
+      </div>
+
+      <!-- 4. Chapter Multi-Select Chips -->
+      <div class="filter-section">
+        <div class="filter-label-row">
+          <div><strong>カテゴリー（Ch.01〜Ch.15）複数選択：</strong> <span>未選択時は全章を表示</span></div>
+          <button id="clearChaptersBtn" class="link-clear hidden" onclick="clearChapters()">選択クリア</button>
+        </div>
+        <div id="chapterChips" class="pills-wrap"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Card Grid -->
+    <section id="listViewSection">
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- VIEW 2: Flashcard Study Mode -->
+    <section id="flashcardViewSection" class="flashcard-view hidden">
+      <div class="fc-toolbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="ch-badge p1">GRIMOIRE STUDY</span>
+          <span id="fcCounter" class="fc-counter">1 / 45</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="fcHintBtn" class="btn-action" style="padding:7px 12px;" onclick="toggleFlashHint()">
+            <span>💡 ヒント表示</span>
+          </button>
+          <button class="btn-action" style="padding:7px 12px;" onclick="shuffleFlashcards()">
+            <span>🔀 シャッフル</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap" style="height:6px;">
+        <div id="fcProgressBar" class="progress-bar-fill"></div>
+      </div>
+
+      <div id="fcStage" class="fc-stage" onclick="flipFlashcard()">
+        <div id="fcInner" class="fc-inner">
+          <!-- Front -->
+          <div class="fc-face fc-front">
+            <div class="card-top">
+              <div id="fcFrontBadges" class="label-badges" style="margin-top:0;"></div>
+              <span id="fcFrontMastered" class="master-toggle-btn active hidden">✓ 習得済み</span>
+            </div>
+
+            <div class="fc-front-center">
+              <div id="fcFrontEn" class="fc-en-sub">SECONDARY WORLD</div>
+              <h2 id="fcFrontTerm" class="fc-term-main">二次世界</h2>
+              <div id="fcHintBox" class="fc-hint-box hidden">
+                <strong>手がかり（章＆代表作）</strong>
+                <span id="fcHintText"></span>
+              </div>
+              <p style="font-size:13px; color:var(--text-muted); max-width:460px; margin-top:6px;">
+                用語の意味・ファンタジー史での役割・代表的な作品を思い浮かべてからカードをめくってください。
+              </p>
+            </div>
+
+            <div class="fc-foot-prompt">
+              クリック（または Space キー）で解説と代表作をめくる
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="fc-face fc-back">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card-top" style="padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
+                <div>
+                  <div id="fcBackChapter" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);">Ch.01</div>
+                  <h3 id="fcBackTerm" style="font-family:var(--font-serif); font-size:1.35rem; font-weight:800; margin-top:2px;">二次世界</h3>
+                  <div id="fcBackEn" class="fc-en-sub" style="font-size:11.5px;">Secondary World</div>
+                </div>
+                <button id="fcBackMasterBtn" class="master-toggle-btn" onclick="event.stopPropagation(); toggleMasteredFlashCurrent();">
+                  ☆ 習得済みにする
+                </button>
+              </div>
+
+              <div class="modal-box" style="padding:12px 14px;">
+                <div class="modal-box-heading">■ 用語定義</div>
+                <p id="fcBackDetail" style="font-size:13.5px; color:var(--text-primary); line-height:1.7;"></p>
+              </div>
+
+              <div>
+                <div class="modal-box-heading reading" style="margin-bottom:6px;">■ 代表作</div>
+                <div id="fcBackWorks" class="works-list" style="gap:7px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:12px; margin-top:12px; border-top:1px solid var(--border-subtle); font-size:12px;">
+              <span style="color:var(--text-muted);">クリックで表に戻る</span>
+              <button class="link-clear" onclick="event.stopPropagation(); openCurrentFlashModal();">詳細グリモアを開く →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav-row">
+        <button class="btn-action" style="padding:11px 18px;" onclick="prevFlashcard()">← 前の用語</button>
+        <button class="btn-action" style="padding:11px 18px;" onclick="flipFlashcard()">表裏を反転</button>
+        <button class="btn-primary-gold" onclick="nextFlashcard()">次の用語 →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       GRIMOIRE DETAIL MODAL
+       ===================================================================== -->
+  <div id="grimoireModal" class="modal-backdrop" onclick="closeModalBackdrop(event)" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span id="modalPartBadge" class="ch-badge p1">Part 1</span>
+            <span id="modalChapterText" style="font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);">Ch.01</span>
+          </div>
+          <h2 id="modalTerm" class="modal-title">二次世界</h2>
+          <div id="modalEnTerm" class="modal-en">Secondary World</div>
+          <div id="modalLabelBadges" class="label-badges"></div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+          <button id="modalMasterBtn" class="master-toggle-btn" style="padding:7px 12px; font-size:12px;" onclick="toggleMasteredModal()">
+            ☆ 習得済みにする
+          </button>
+          <button class="modal-close-btn" onclick="closeModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-box">
+        <div class="modal-box-heading">■ 用語定義と構造</div>
+        <p id="modalDetail" class="modal-box-text"></p>
+      </div>
+
+      <div class="modal-box">
+        <div class="modal-box-heading reading">■ 幻想文学としての読みどころ・系譜（ネタバレ配慮）</div>
+        <p id="modalReadingPoint" class="modal-box-text"></p>
+      </div>
+
+      <div>
+        <div class="modal-box-heading" style="margin-bottom:10px;">■ 代表作・文庫レーベルガイド</div>
+        <div id="modalWorksList" class="works-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-action" style="padding:8px 14px;" onclick="navigateModal(-1)">← 前の用語</button>
+          <button class="btn-action" style="padding:8px 14px;" onclick="navigateModal(1)">次の用語 →</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span id="modalPositionText" style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">1 / 45</span>
+          <button class="btn-primary-gold" style="padding:8px 18px;" onclick="closeModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>ファンタジー入門用語集：ハヤカワ文庫FT・創元推理文庫＆国内名作ファンタジー インタラクティブ・ガイド</div>
+      <div style="font-family:var(--font-mono);">SHORTCUTS: [ESC] 閉じる / [←][→] 前後移動 / [SPACE] カード反転</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET: 3 PARTS, 15 CHAPTERS, 45 FANTASY TERMS
+    // =========================================================================
+    const STORAGE_KEY = 'fantasy_intro_mastered_v1';
+
+    const LABEL_META = {
+      hayakawa: { id: 'hayakawa', text: 'ハヤカワ系（FT/JA/SF）', short: 'ハヤカワ系' },
+      sogen:    { id: 'sogen',    text: '創元系（推理/SF文庫）',  short: '創元系' },
+      domestic: { id: 'domestic', text: '国内名作（グイン・美獣等）', short: '国内名作' },
+      overseas: { id: 'overseas', text: '海外古典・現代',        short: '海外古典・現代' }
+    };
+
+    const PARTS_META = [
+      { id: 'all', label: 'すべて', dot: '#f1ede4' },
+      { id: 1,     label: 'Part 1：王道の世界観・剣と魔法', dot: '#e5b95c' },
+      { id: 2,     label: 'Part 2：境界の幻想・ダーク・異世界', dot: '#a78bfa' },
+      { id: 3,     label: 'Part 3：日本ファンタジーの系譜と現代の潮流', dot: '#34d399' }
+    ];
+
+    const CHAPTERS_META = [
+      { chapter: 1,  part: 1, title: 'ハイ・ファンタジーと二次世界' },
+      { chapter: 2,  part: 1, title: 'ヒロイック・ファンタジーと剣と魔法' },
+      { chapter: 3,  part: 1, title: '魔法体系と魔術理論' },
+      { chapter: 4,  part: 1, title: '種族・モンスター・神話体系' },
+      { chapter: 5,  part: 1, title: '戦記・群像劇・宮廷陰謀' },
+      { chapter: 6,  part: 2, title: 'ロー・ファンタジーとアーバン・ファンタジー' },
+      { chapter: 7,  part: 2, title: 'ダーク・ファンタジーとゴシック幻想' },
+      { chapter: 8,  part: 2, title: 'サイエンス・ファンタジーと終末地球' },
+      { chapter: 9,  part: 2, title: 'スチームパンク・ニュー・ウィアード' },
+      { chapter: 10, part: 2, title: '妖精物語と幻想小説' },
+      { chapter: 11, part: 3, title: '日本ヒロイック・ファンタジーの黎明' },
+      { chapter: 12, part: 3, title: 'TRPG・ゲーム系ファンタジーの確立' },
+      { chapter: 13, part: 3, title: '東洋・中華・民俗学ファンタジー' },
+      { chapter: 14, part: 3, title: '現代Web系・異世界転生の潮流' },
+      { chapter: 15, part: 3, title: 'ファンタジー批評と編集レーベル史' }
+    ];
+
+    const FANTASY_TERMS = [
+      // ==================== PART 1: 王道の世界観・剣と魔法 ====================
+      // Ch.01 ハイ・ファンタジーと二次世界
+      {
+        id: 1, part: 1, chapter: 1, chapterTitle: 'ハイ・ファンタジーと二次世界',
+        term: '二次世界（セカンダリー・ワールド）',
+        enTerm: 'Secondary World',
+        labels: ['hayakawa', 'overseas'],
+        summary: '現実世界とは独立した地理・歴史・自然法則を持つ、完全に自律した架空世界を構築するハイ・ファンタジーの根幹概念。',
+        detail: 'J・R・R・トールキンが評論『妖精物語について』で提唱した概念。私たちが暮らす現実（一次世界）とは切り離された、独自の地図・年代記・生態系・文化圏を備えた「もう一つの現実」を緻密に創造し、読者に深い没入感（二次的信仰）をもたらす手法を指します。',
+        readingPoint: '巻頭の地図を眺めながら、主人公たちとともに未知の街道や山脈を旅する喜びが最大の魅力です。歴史の重みや地名の響きが物語にリアリティを与え、現代ファンタジーすべての出発点となっています。',
+        works: [
+          { title: '『指輪物語』', author: 'J・R・R・トールキン', publisher: '評論社', note: '「中つ国」という圧倒的な二次世界を創造し、現代ハイ・ファンタジーの規範を確立した不朽の金字塔。' },
+          { title: '『ベルガリアード物語』', author: 'デイヴィッド・エディングス', publisher: 'ハヤカワ文庫FT', note: '個性豊かな王国と神々が織りなす二次世界を、軽快な会話劇と王道の冒険で巡るハヤカワ文庫FTの代表作。' }
+        ]
+      },
+      {
+        id: 2, part: 1, chapter: 1, chapterTitle: 'ハイ・ファンタジーと二次世界',
+        term: '探索行と貴種流離譚（クエスト）',
+        enTerm: 'Quest & Hero\'s Journey',
+        labels: ['hayakawa', 'overseas'],
+        summary: '秘宝の破壊や世界の均衡を取り戻すため、若き主人公が仲間と共に故郷を離れ、試練を経て成長する冒険の旅。',
+        detail: '神話学でいう「英雄の旅（ヒーローズ・ジャーニー）」や日本の「貴種流離譚」に通じる物語構造。平凡な村の少年や隠された血統を持つ若者が、導師の導きで旅立ち、誘惑や喪失を乗り越えて自己と世界を救う過程を描きます。',
+        readingPoint: '『指輪物語』のように「手に入れる」のではなく「捨てに行く（破壊する）」逆転のクエストや、『ゲド戦記』のように自らの影と向き合う内面的な探索行など、多様な変奏を味わい比べるのが醍醐味です。',
+        works: [
+          { title: '『指輪物語』', author: 'J・R・R・トールキン', publisher: '評論社', note: '小さなホビット族が「一つの指輪」を滅びの山へ運ぶ、自己犠牲と友情の探索行。' },
+          { title: '『シャンナラの剣』', author: 'テリー・ブルックス', publisher: 'ハヤカワ文庫FT', note: 'トールキン以後の商業ハイ・ファンタジーの道を切り拓いた、王道の探索行ファンタジー。' },
+          { title: '『ゲド戦記（影との戦い）』', author: 'アーシュラ・K・ル＝グウィン', publisher: '岩波書店', note: '若き魔法使いゲドが自らの傲慢が生んだ「影」を追って多島海を巡る、魂の成長譚。' }
+        ]
+      },
+      {
+        id: 3, part: 1, chapter: 1, chapterTitle: 'ハイ・ファンタジーと二次世界',
+        term: '創造神話と架空言語（コンラング）',
+        enTerm: 'Mythopoeia & Conlang',
+        labels: ['hayakawa', 'overseas'],
+        summary: '世界の創世神話や数千年の歴史年表、さらには独自の文法を持つ架空言語まで設計する究極のワールドビルディング。',
+        detail: '文献学者トールキンは「エルフ語を話す人々の世界を作るために物語を書いた」と語ったほど、言語と神話は二次世界の骨格を成します。創世の歌や輪廻する歴史観、古語・方言の設定が、物語の背後に途方もない奥行きを生み出します。',
+        readingPoint: '作中に散りばめられた古い詩や予言、地名の語源が、物語の進行とともに現在と繋がっていく瞬間の知的な興奮は、長編ファンタジーならではの味わいです。',
+        works: [
+          { title: '『シルマリルの物語』', author: 'J・R・R・トールキン', publisher: '評論社', note: '中つ国の創世から第一紀の壮大な悲劇までを神話的文体で綴った、架空神話体系の極北。' },
+          { title: '『時の車輪』', author: 'ロバート・ジョーダン', publisher: 'ハヤカワ文庫FT', note: '歴史が車輪のように巡り、古語や予言が複雑に絡み合う超大作ハイ・ファンタジー。' }
+        ]
+      },
+
+      // Ch.02 ヒロイック・ファンタジーと剣と魔法
+      {
+        id: 4, part: 1, chapter: 2, chapterTitle: 'ヒロイック・ファンタジーと剣と魔法',
+        term: 'ソード＆ソーサリー（剣と魔法）',
+        enTerm: 'Sword & Sorcery',
+        labels: ['sogen', 'overseas'],
+        summary: '世界の存亡よりも、屈強な剣士や盗賊が自らの生存・財宝・誇りを懸けて妖術や怪物に立ち向かう活劇ファンタジー。',
+        detail: '1930年代の米パルプ雑誌『ウィアード・テイルズ』から誕生し、後にフリッツ・ライバーが命名したジャンル。ハイ・ファンタジーの壮大な善悪二元論とは異なり、個人の武勇・機転・野性味と、退廃的な古代都市のスリルをスピーディに描きます。',
+        readingPoint: '創元推理文庫の古典名作群は、後のTRPGやファンタジーRPGにおける「戦士と盗賊の冒険」の直接の原型です。理屈抜きに血湧き肉躍るアクションと、皮肉の効いた大人のユーモアが魅力です。',
+        works: [
+          { title: '『英雄コナン』シリーズ', author: 'ロバート・E・ハワード', publisher: '創元推理文庫', note: '蛮族の戦士コナンが邪悪な魔術師や怪物と渡り合う、ヒロイック・ファンタジーの原点。' },
+          { title: '『ファファード＆グレイ・マウザー』', author: 'フリッツ・ライバー', publisher: '創元推理文庫', note: '大男の蛮族と小柄な盗賊のコンビが魔都ランクマーで繰り広げる、洒脱で痛快な冒険譚。' }
+        ]
+      },
+      {
+        id: 5, part: 1, chapter: 2, chapterTitle: 'ヒロイック・ファンタジーと剣と魔法',
+        term: '魔剣とエターナル・チャンピオン',
+        enTerm: 'Eternal Champion & Demon Sword',
+        labels: ['hayakawa', 'overseas'],
+        summary: '魂を喰らう呪われた魔剣を振るうアンチヒーローと、多元宇宙に転生し続ける「永遠の戦士」という壮大な神話構造。',
+        detail: 'マイケル・ムアコックが『英雄コナン』へのアンチテーゼとして生み出した、病弱なアルビノの退廃的皇子エルリック。彼は人の魂を吸い取って主人に活力を与える魔剣「ストームブリンガー」に依存し、愛する者さえ破滅へ導く宿命を背負います。',
+        readingPoint: '「強大な力には必ず残酷な代償が伴う」というダーク・ヒロイックの美学を確立し、日本の漫画・ゲーム・ライトノベルの「魔剣使い」「宿命の英雄」像に計り知れない影響を与えました。',
+        works: [
+          { title: '『エルリック・サーガ（メルニボネの皇子）』', author: 'マイケル・ムアコック', publisher: 'ハヤカワ文庫FT', note: '滅びゆく古代帝国の皇子と魔剣ストームブリンガーの悲劇を描く、ハヤカワ文庫FTを代表する名作。' },
+          { title: '『永遠の戦士』シリーズ', author: 'マイケル・ムアコック', publisher: 'ハヤカワ文庫FT', note: 'エルリックやコルムなど別次元の英雄たちが「エターナル・チャンピオン」の化身として繋がる多元宇宙叙事詩。' }
+        ]
+      },
+      {
+        id: 6, part: 1, chapter: 2, chapterTitle: 'ヒロイック・ファンタジーと剣と魔法',
+        term: '記憶喪失の戦士と神々の駒',
+        enTerm: 'Amnesiac Hero & Fate',
+        labels: ['hayakawa', 'domestic'],
+        summary: '自らの正体や過去を失った超人的な戦士が、戦乱と神々の陰謀の中で「自分とは何者か」を探し求める日本HFの王道。',
+        detail: '海外のヒロイック・ファンタジーを吸収した日本の黎明期作品では、記憶を失い豹の仮面を被った大男グインや、神々の盤面で戦わされる戦士ハリィデールのように、謎めいた出自と宿命への反逆が物語の強力な推進力となりました。',
+        readingPoint: '圧倒的な武力を持ちながらも内面に孤独や優しさを秘めた英雄像は、日本の読者の心を強く掴みました。主人公の過去が少しずつ明かされていくミステリー的な面白さも兼ね備えています。',
+        works: [
+          { title: '『グイン・サーガ（豹頭の仮面）』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '記憶を失い豹頭となった超人戦士グインが、パロの双子を救うところから始まる世界最長級の大河ファンタジー。' },
+          { title: '『美獣―神々の戦士』', author: '高千穂遙', publisher: '早川書房SFマガジン初出・集英社文庫', note: '神々の策略に翻弄されながらも運命に抗う戦士ハリィデールを描く、日本初の本格西洋風ヒロイック・ファンタジー。' }
+        ]
+      },
+
+      // Ch.03 魔法体系と魔術理論
+      {
+        id: 7, part: 1, chapter: 3, chapterTitle: '魔法体系と魔術理論',
+        term: '真の名と世界の均衡（トゥルー・ネーム）',
+        enTerm: 'True Name & Equilibrium',
+        labels: ['hayakawa', 'overseas'],
+        summary: '万物が持つ「真の名」を知ることで対象を支配できる言語魔術と、安易な魔法の行使が世界の均衡を崩すという倫理観。',
+        detail: '太古の創造の言葉で記された「真の名」を唱えることで風や海、竜さえも操る魔術体系。しかし『ゲド戦記』では、魔法で何かを変えることは世界のバランスを歪める行為であり、真の賢者とは「魔法を使わずに済ませることを知る者」と説かれます。',
+        readingPoint: '派手な呪文合戦ではなく、言葉の重みと自然への畏敬を描く静謐な魔法観が魅力です。老荘思想にも通じる深い哲学性は、世代を超えて読み継がれています。',
+        works: [
+          { title: '『ゲド戦記（影との戦い）』', author: 'アーシュラ・K・ル＝グウィン', publisher: '岩波書店', note: '真の名を知る魔術師たちの学院ロークと、世界の均衡を守る智慧を描いた傑作。' },
+          { title: '『妖女サイベルの呼び声』', author: 'パトリシア・A・マキリップ', publisher: 'ハヤカワ文庫FT', note: '伝説の幻獣たちを名で呼び従える孤高の妖女サイベルの愛と葛藤を、宝石のような文体で綴る名作。' }
+        ]
+      },
+      {
+        id: 8, part: 1, chapter: 3, chapterTitle: '魔法体系と魔術理論',
+        term: 'ハードマジックと魔法の法則',
+        enTerm: 'Hard Magic System',
+        labels: ['hayakawa', 'overseas'],
+        summary: '魔法の発動条件・エネルギー源・限界が科学法則のように厳密に定義され、知恵と応用で問題を解決する現代的魔術体系。',
+        detail: 'ブランドン・サンダースンが体系化した概念（サンダースンの第一法則）。金属を体内で燃やして物理力を操る「アマンシー（金属術）」や、熱力学に基づく「共感術」など、ルールが読者に開示されているため、戦闘や謎解きに納得感と知的快感が生まれます。',
+        readingPoint: '「何でもできる便利な魔法」ではなく「制約があるからこそ面白い魔法」の極致です。推理小説のフェアプレイにも似た、ルールを逆手に取る逆転劇が味わえます。',
+        works: [
+          { title: '『ミストボーン（霧の落とし子）』', author: 'ブランドン・サンダースン', publisher: 'ハヤカワ文庫FT', note: '金属を飲み込んで燃やす緻密な魔法体系と、支配者への強奪計画が融合した現代ハードマジックの最高峰。' },
+          { title: '『風の名前』', author: 'パトリック・ロスファス', publisher: 'ハヤカワ文庫FT', note: '大学で学問として体系化された「共感術」と、伝説の「名の術」が交錯する流麗な大作。' }
+        ]
+      },
+      {
+        id: 9, part: 1, chapter: 3, chapterTitle: '魔法体系と魔術理論',
+        term: 'ヴァンス式魔術（メモライズ魔法）',
+        enTerm: 'Vancian Magic',
+        labels: ['hayakawa', 'overseas'],
+        summary: '複雑な呪文をあらかじめ脳内に「記憶（メモライズ）」しておき、一度詠唱すると記憶から消え去る消費型の魔術システム。',
+        detail: 'ジャック・ヴァンスの『終末期の赤い地球（ダイイング・アース）』で描かれた独創的な魔術設定。魔術師の頭脳容量には限りがあるため、旅の前にどの呪文をいくつ記憶していくかという戦略性が生まれました。',
+        readingPoint: '世界初のTRPG『ダンジョンズ＆ドラゴンズ（D&D）』の魔法回数制の直接のルーツとなり、現代のファンタジーRPGの呪文システム全体に影響を与えた歴史的アイデアです。',
+        works: [
+          { title: '『終末期の赤い地球（ダイイング・アース）』', author: 'ジャック・ヴァンス', publisher: 'ハヤカワ文庫FT・国書刊行会', note: '赤く老いた太陽の下、皮肉屋で狡猾な魔術師たちが記憶呪文を駆使する華麗な幻想連作集。' }
+        ]
+      },
+
+      // Ch.04 種族・モンスター・神話体系
+      {
+        id: 10, part: 1, chapter: 4, chapterTitle: '種族・モンスター・神話体系',
+        term: 'エルフ・ドワーフ・亜人種',
+        enTerm: 'Fantasy Races',
+        labels: ['domestic', 'overseas'],
+        summary: '北欧神話の妖精・小人を起源とし、トールキンを経て確立された、長命の美種族エルフや頑強な鍛冶師ドワーフらの多民族世界。',
+        detail: '森を愛する不老のエルフ、山岳の鉱山を掘る職人気質のドワーフ、陽気な小人ホビットなど、種族ごとの文化・寿命・価値観の違いが物語に豊かな対立と友情をもたらします。',
+        readingPoint: 'トールキンが築いた種族像が、海外の『ドラゴンランス戦記』や日本の『ロードス島戦記』を通じて「エルフ＝長い耳の弓使い・精霊使い」へと定着していく文化史の変遷を辿ると非常に興味深いです。',
+        works: [
+          { title: '『指輪物語』', author: 'J・R・R・トールキン', publisher: '評論社', note: '現代ファンタジーにおけるエルフ・ドワーフ・オークのイメージを決定づけた源流。' },
+          { title: '『ドラゴンランス戦記』', author: 'マーガレット・ワイス＆トレイシー・ヒックマン', publisher: '富士見文庫', note: '多様な種族の仲間たちが織りなす群像劇として世界中で愛されたTRPG発の名作。' },
+          { title: '『ロードス島戦記』', author: '水野良', publisher: '角川スニーカー文庫', note: 'ハイエルフのディードリットをはじめ、日本におけるファンタジー種族の視覚イメージを確立。' }
+        ]
+      },
+      {
+        id: 11, part: 1, chapter: 4, chapterTitle: '種族・モンスター・神話体系',
+        term: '竜と竜騎士（ドラゴン）',
+        enTerm: 'Dragons & Dragonriders',
+        labels: ['hayakawa', 'domestic', 'overseas'],
+        summary: '破壊と財宝の象徴である恐るべき怪物から、太古の智慧を宿す存在、さらには人間と心を通わせる相棒まで多様な竜の系譜。',
+        detail: '西洋伝承の邪悪な竜（スマウグなど）だけでなく、テレパシーで騎士と一生の絆を結ぶ『パーンの竜騎士』や、太古の言葉を話す『ゲド戦記』の竜、さらには生態学的リアリティで描かれる『獣の奏者』の王獣まで、竜はファンタジーの象徴です。',
+        readingPoint: 'その物語において「竜がどのような存在として描かれているか」を見るだけで、作品のテーマ（自然との共生、力の恐怖、あるいは絆）が鮮やかに浮かび上がります。',
+        works: [
+          { title: '『パーンの竜騎士』', author: 'アン・マキャフリイ', publisher: 'ハヤカワ文庫SF', note: '惑星パーンを襲う「糸」から人々を守るため、遺伝子操作された竜と心を通わせる竜騎士の感動作。' },
+          { title: '『ゲド戦記』', author: 'アーシュラ・K・ル＝グウィン', publisher: '岩波書店', note: '人間とは異なる理（ことわり）と太古の言語を持つ、畏怖すべき気高い竜が登場。' },
+          { title: '『獣の奏者』', author: '上橋菜穂子', publisher: '講談社文庫', note: '闘蛇と王獣の生態と人間の統治の危うさを、深い愛情とリアリティで描いた国内名作。' }
+        ]
+      },
+      {
+        id: 12, part: 1, chapter: 4, chapterTitle: '種族・モンスター・神話体系',
+        term: '北欧神話・ケルト神話の変奏',
+        enTerm: 'Mythic Reimagining',
+        labels: ['hayakawa', 'sogen', 'domestic', 'overseas'],
+        summary: 'オーディンやラグナロク、ケルトの『マビノギオン』といった実在の古神話を下敷きに、現代的な人間ドラマやSF的解釈を加える手法。',
+        detail: '神々の黄昏や呪われた魔剣、妖精と人間の悲恋といった神話のモチーフをそのまま借りるのではなく、神々の思惑に抗う人間の意志や、冷徹な運命の皮肉として再構築する豊かな系譜です。',
+        readingPoint: '高千穂遙『美獣』では北欧神話のオーディンやミッドガルドに驚くべきSF的仕掛けが施され、ポール・アンダースン『折れた魔剣』では悲劇的な北欧サーガの重厚さが味わえます。',
+        works: [
+          { title: '『美獣―神々の戦士』', author: '高千穂遙', publisher: '早川書房SFマガジン初出・集英社文庫', note: 'オーディン、ミッドガルド、巨人族といった北欧神話の骨格を大胆に再解釈した国産HFの記念碑。' },
+          { title: '『折れた魔剣』', author: 'ポール・アンダースン', publisher: 'ハヤカワ文庫FT', note: '妖精にさらわれた人間の子スカフロックが呪われた魔剣を手に運命へ挑む、北欧神話風悲劇の傑作。' },
+          { title: '『ケルト神話四部作』', author: 'エヴァンジェリン・ウォルトン', publisher: '創元推理文庫', note: 'ウェールズの古伝承『マビノギオン』を流麗な現代ファンタジーへと昇華させた創元推理文庫の名品。' }
+        ]
+      },
+
+      // Ch.05 戦記・群像劇・宮廷陰謀
+      {
+        id: 13, part: 1, chapter: 5, chapterTitle: '戦記・群像劇・宮廷陰謀',
+        term: '異世界大河サーガ',
+        enTerm: 'Epic War Chronicle',
+        labels: ['hayakawa', 'domestic'],
+        summary: '複数の国家・民族の興亡、王位継承争い、英雄たちの愛憎を数十巻から百巻を超える壮大なスケールで描く長編群像劇。',
+        detail: '一人の冒険者だけでなく、王族・将軍・傭兵・亡命貴族・市井の民まで無数のキャラクターの視点が交錯し、時代がうねりながら動いていく歴史小説的な重厚さを備えています。',
+        readingPoint: '『グイン・サーガ』のパロとモンゴールの攻防や、『アルスラーン戦記』の王都奪還戦のように、敵味方双方にそれぞれの正義と美学がある群像劇の熱さが最大の魅力です。',
+        works: [
+          { title: '『グイン・サーガ』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '正伝130巻（栗本薫執筆分）を誇り、日本の異世界大河ファンタジーの頂点に立つ不滅のサーガ。' },
+          { title: '『アルスラーン戦記』', author: '田中芳樹', publisher: '光文社・角川文庫', note: 'ペルシアの歴史叙事詩をモチーフに、若き王太子と個性豊かな翼将たちの戦いを描く大河戦記。' }
+        ]
+      },
+      {
+        id: 14, part: 1, chapter: 5, chapterTitle: '戦記・群像劇・宮廷陰謀',
+        term: 'グリムダークと現実主義戦記',
+        enTerm: 'Grimdark Fantasy',
+        labels: ['hayakawa', 'sogen', 'overseas'],
+        summary: '道徳的な善悪や英雄の無敵さを排し、泥沼の戦争・裏切り・政治的駆け引き・無慈悲な死を冷徹に描く現実主義ファンタジー。',
+        detail: '「主要人物であっても油断すれば命を落とす」という過酷なリアリズムと、魔法よりも食糧補給・金銭・婚姻同盟が勝敗を分ける政治劇が特徴。従来の理想主義的ファンタジーへの強烈なカウンターとして21世紀の主流となりました。',
+        readingPoint: '『氷と炎の歌』の息詰まる宮廷陰謀と、『ブラック・カンパニー』の「悪の帝王に雇われた薄汚れた傭兵団」の視点から見た泥臭い戦場のリアリティは、一度読むと抜け出せない中毒性があります。',
+        works: [
+          { title: '『氷と炎の歌（七王国の玉座）』', author: 'ジョージ・R・R・マーティン', publisher: 'ハヤカワ文庫SF', note: 'ドラマ『ゲーム・オブ・スローンズ』原作。鉄の玉座を巡る壮絶な権謀術数と群像劇の金字塔。' },
+          { title: '『ブラック・カンパニー（黒衣の傭兵団）』', author: 'グレン・クック', publisher: '創元推理文庫', note: '記録係の軍医の視点から、善悪の彼岸で生き延びる傭兵団の戦場を描いたグリムダークの先駆。' }
+        ]
+      },
+      {
+        id: 15, part: 1, chapter: 5, chapterTitle: '戦記・群像劇・宮廷陰謀',
+        term: '架空戦記と年代記スタイル',
+        enTerm: 'Fictional Chronicle',
+        labels: ['domestic'],
+        summary: '王国の歴史書や年代記を紐解くように、政治制度・軍事戦略・統治哲学を丁寧に描き込む国内ファンタジーの洗練された様式。',
+        detail: '単なる剣戟の勝敗にとどまらず、「良き王とは何か」「法と民衆の幸福をどう両立させるか」という統治のリアリズムを、爽快なキャラクター造形や荘厳な世界観と融合させて描きます。',
+        readingPoint: '『デルフィニア戦記』の痛快な王位奪還劇から、『十二国記』の重厚な国家統治論まで、日本のファンタジー読者が愛してやまない「知性と熱血の戦記」の系譜です。',
+        works: [
+          { title: '『デルフィニア戦記』', author: '茅田砂胡', publisher: 'C★NOVELS', note: '追放された国王ウォルと異界から来た少女リィが、知略と剣で王国を取り戻す痛快な大河戦記。' },
+          { title: '『十二国記』', author: '小野不由美', publisher: '新潮文庫', note: '十二の王国それぞれの興亡と王・麒麟の苦悩を年代記のように描き出す、国内ファンタジーの最高峰。' }
+        ]
+      },
+
+      // ==================== PART 2: 境界の幻想・ダーク・異世界 ====================
+      // Ch.06 ロー・ファンタジーとアーバン・ファンタジー
+      {
+        id: 16, part: 2, chapter: 6, chapterTitle: 'ロー・ファンタジーとアーバン・ファンタジー',
+        term: 'ロー・ファンタジー（現実侵食型）',
+        enTerm: 'Low Fantasy',
+        labels: ['overseas'],
+        summary: '私たちが暮らす現実世界（一次世界）を舞台に、魔法・神々・超常現象が日常の裏側へ密かに侵食してくるファンタジー。',
+        detail: '二次世界を舞台とするハイ・ファンタジーの対義語として使われることが多い区分。見慣れた現代の街角や学校、ハイウェイのすぐ隣に「もう一つの真実」が潜んでいるという、日常と非日常の落差が魅力です。',
+        readingPoint: '現実の地理や歴史、現代の社会問題と幻想が地続きになっているため、「もしかしたら自分たちの世界にも……」という不思議な余韻を味わえます。',
+        works: [
+          { title: '『アメリカン・ゴッズ』', author: 'ニール・ゲイマン', publisher: '角川文庫', note: '移民と共にアメリカへ渡った古い神々と、メディアや技術の新しい神々が衝突する現代神話。' },
+          { title: '『ハリー・ポッターと賢者の石』', author: 'J・K・ローリング', publisher: '静山社', note: '現代ロンドンのキングズ・クロス駅「9と3/4番線」から魔法界へ繋がる世界的ベストセラー。' }
+        ]
+      },
+      {
+        id: 17, part: 2, chapter: 6, chapterTitle: 'ロー・ファンタジーとアーバン・ファンタジー',
+        term: 'アーバン・ファンタジー（都市幻想）',
+        enTerm: 'Urban Fantasy',
+        labels: ['hayakawa', 'overseas'],
+        summary: 'ロンドンやシカゴといった現代の大都市の地下や路地裏を舞台に、妖精・吸血鬼・魔術師探偵が活躍する都会派ファンタジー。',
+        detail: '地下鉄の廃駅やネオン輝く夜の街を「現代の迷宮」に見立て、ハードボイルド探偵小説やノワールのテイストと魔法・怪異を融合させたジャンル。1990年代以降、海外で爆発的な人気を博しました。',
+        readingPoint: '実在の地下鉄駅名がそのまま幻想の住人や地名になる言葉遊び（『ネヴァーウェア』）や、現代の銃器と魔術を併用する私立探偵（『ドレスデン・ファイル』）のスタイリッシュさが光ります。',
+        works: [
+          { title: '『ネヴァーウェア』', author: 'ニール・ゲイマン', publisher: 'ハヤカワ文庫FT', note: '現代ロンドンの地下に広がるもう一つの都市「下ロンドン」へ迷い込んだ青年の冒険。' },
+          { title: '『ドレスデン・ファイル（嵐の魔術師）』', author: 'ジム・ブッチャー', publisher: 'ハヤカワ文庫FT', note: 'シカゴの電話帳に載っている唯一の魔術師探偵ハリー・ドレスデンが怪事件に挑む痛快シリーズ。' }
+        ]
+      },
+      {
+        id: 18, part: 2, chapter: 6, chapterTitle: 'ロー・ファンタジーとアーバン・ファンタジー',
+        term: '異界の門（ポータル・ファンタジー）',
+        enTerm: 'Portal Fantasy',
+        labels: ['domestic', 'overseas'],
+        summary: '衣装だんす、古書、蝕（しょく）などの「境界の門（ポータル）」を通じて、現実世界の主人公が異世界へと旅立つ物語形式。',
+        detail: '現実世界の読者と同じ価値観を持つ主人公が異世界へ放り込まれるため、読者は主人公と一緒に異世界のルールや驚きを自然に体験できます。成長して元の世界へ帰還する構造や、異世界に居場所を見出す構造など多彩です。',
+        readingPoint: '児童文学の名作から『十二国記』の過酷な異界漂流、現代の異世界転移ものまで、時代を超えて愛され続ける「別世界への扉」の王道モチーフです。',
+        works: [
+          { title: '『ナルニア国物語（ライオンと魔女）』', author: 'C・S・ルイス', publisher: '岩波書店', note: '古い衣装だんすの奥から雪のナルニア国へ踏み込む、ポータル・ファンタジーの象徴的名作。' },
+          { title: '『はてしない物語』', author: 'ミヒャエル・エンデ', publisher: '岩波書店', note: '古書店で手に入れた一冊の本を通じて「ファンタージエン」の創造と救済に関わる名作。' },
+          { title: '『十二国記（月の影 影の海）』', author: '小野不由美', publisher: '新潮文庫', note: '平凡な女子高生・陽子が「蝕」によって異世界へ連れ去られ、過酷な試練を経て覚醒する傑作。' }
+        ]
+      },
+
+      // Ch.07 ダーク・ファンタジーとゴシック幻想
+      {
+        id: 19, part: 2, chapter: 7, chapterTitle: 'ダーク・ファンタジーとゴシック幻想',
+        term: '法（ロウ）と混沌（カオス）の宇宙論',
+        enTerm: 'Law vs Chaos',
+        labels: ['hayakawa', 'overseas'],
+        summary: '単純な「善対悪」ではなく、秩序と停滞をもたらす「法（ロウ）」と、変化と破壊をもたらす「混沌（カオス）」のせめぎ合い。',
+        detail: 'ポール・アンダースンが先鞭をつけ、マイケル・ムアコックが徹底的に深化させた宇宙観。法の完全な勝利は死んだような停滞を生み、混沌の勝利は世界の崩壊を招くため、人間は両者の「宇宙の天秤（バランス）」の中で苦悩します。',
+        readingPoint: '善悪の二元論を超えたこのアライメント（属性）思想は、後のTRPGや『女神転生』シリーズをはじめとする日本のRPG文化にも決定的な影響を与えました。',
+        works: [
+          { title: '『エルリック・サーガ』', author: 'マイケル・ムアコック', publisher: 'ハヤカワ文庫FT', note: '混沌の王アリオッチと契約しながらも、法と混沌の闘争に翻弄されるエルリックの悲劇。' },
+          { title: '『三つの心臓と三つの獅子』', author: 'ポール・アンダースン', publisher: 'ハヤカワ文庫FT', note: '法と混沌の対立、パラディン、再生するトロールなど後のファンタジー定番設定を生んだ名作。' }
+        ]
+      },
+      {
+        id: 20, part: 2, chapter: 7, chapterTitle: 'ダーク・ファンタジーとゴシック幻想',
+        term: 'ゴシック・ファンタジーと迷宮城',
+        enTerm: 'Gothic Fantasy & Labyrinthine Castle',
+        labels: ['sogen', 'domestic', 'overseas'],
+        summary: '朽ちかけた巨大な迷宮城、厳格な古い儀式、退廃的な貴族、吸血鬼といった陰鬱で耽美な美学に満ちた幻想小説。',
+        detail: '18世紀のゴシック小説の伝統を受け継ぎ、魔法すらほとんど登場しないにもかかわらず、異様な建築空間とグロテスクで愛おしい奇人たちの人間ドラマによって圧倒的な幻想世界を立ち上げます。',
+        readingPoint: '『ゴーメンガースト』の絵画的で濃密な文章描写や、『吸血鬼ハンターD』の退廃美とアクションの融合など、光よりも「影と朽ちゆく美」を愛する読者におすすめの領域です。',
+        works: [
+          { title: '『ゴーメンガースト』三部作', author: 'マーヴィン・ピーク', publisher: '創元推理文庫', note: '果てしない迷宮城で意味を失った儀式に縛られる一族と野心家の陰謀を描く、幻想文学の孤高の傑作。' },
+          { title: '『吸血鬼ハンターD』', author: '菊地秀行', publisher: '朝日ソノラマ', note: '貴族（吸血鬼）が支配する退廃した辺境を旅する美貌のダンピールDを描く、国内ゴシックSF幻想の金字塔。' }
+        ]
+      },
+      {
+        id: 21, part: 2, chapter: 7, chapterTitle: 'ダーク・ファンタジーとゴシック幻想',
+        term: 'クトゥルフ神話とコズミック・ホラー',
+        enTerm: 'Cosmic Horror & Cthulhu Mythos',
+        labels: ['sogen', 'overseas'],
+        summary: '人間の道徳や理解を完全に超越した太古の宇宙的存在（旧支配者）を前に、人類の無力さと狂気を描く宇宙的恐怖。',
+        detail: 'H・P・ラヴクラフトとその友人作家たちが共有した神話体系（シェアード・ワールド）。『ネクロノミコン』などの禁断の魔導書、深海の古代都市ルルイエ、そして人間の理性を破壊する冒涜的な存在が恐怖を演出します。',
+        readingPoint: '創元推理文庫の『ラヴクラフト全集』やC・A・スミスの極北幻想群は、ホラーだけでなく現代のダーク・ファンタジーやTRPG、ゲーム表現の巨大な源泉となっています。',
+        works: [
+          { title: '『ラヴクラフト全集』', author: 'H・P・ラヴクラフト', publisher: '創元推理文庫', note: '「クトゥルフの呼び声」「狂気の山脈にて」など、コズミック・ホラーの原典を網羅した必携全集。' },
+          { title: '『ハイパーボリア極北神話』', author: 'クラーク・アシュトン・スミス', publisher: '創元推理文庫', note: '氷河期以前の太古の大陸を舞台に、絢爛たる悪魔的ユーモアと怪奇を描いた幻想連作。' }
+        ]
+      },
+
+      // Ch.08 サイエンス・ファンタジーと終末地球
+      {
+        id: 22, part: 2, chapter: 8, chapterTitle: 'サイエンス・ファンタジーと終末地球',
+        term: 'サイエンス・ファンタジー',
+        enTerm: 'Science Fantasy',
+        labels: ['hayakawa', 'sogen', 'overseas'],
+        summary: '宇宙船や高度科学が存在する世界観でありながら、剣戟・騎士道・魔術的現象といったファンタジーのロマンを融合させた領域。',
+        detail: '「十分に発達した科学技術は、魔法と見分けがつかない」（アーサー・C・クラーク）を体現するジャンル。惑星間冒険活劇（プラネタリー・ロマンス）や、科学が衰退し魔術と化した未来世界など、SFとファンタジーの境界を軽やかに越境します。',
+        readingPoint: '剣を携えて火星の荒野を駆ける『火星のプリンセス』の爽快さから、難解で重厚な文学的迷宮『新しい太陽の書』まで、ジャンル横断ならではの奥深さが味わえます。',
+        works: [
+          { title: '『新しい太陽の書』', author: 'ジーン・ウルフ', publisher: 'ハヤカワ文庫FT', note: '数百万年後の地球を旅する拷問者セヴェリアンの手記を通じて、SFと幻想が完璧に溶け合う傑作。' },
+          { title: '『火星のプリンセス』', author: 'E・R・バローズ', publisher: '創元SF文庫', note: '火星（バルスーム）へ転移したジョン・カーターが剣と勇気で戦う、惑星冒険小説の永遠の古典。' }
+        ]
+      },
+      {
+        id: 23, part: 2, chapter: 8, chapterTitle: 'サイエンス・ファンタジーと終末地球',
+        term: 'ダイイング・アース（死にゆく地球）',
+        enTerm: 'Dying Earth',
+        labels: ['hayakawa', 'overseas'],
+        summary: '太陽が赤く肥大し寿命を迎えようとしている遙か数百万年後の地球を舞台に、滅びの美学と退廃・魔術を描くサブジャンル。',
+        detail: 'ジャック・ヴァンスの同名連作集に由来。人類の栄華が何度も興亡を繰り返した果てに、かつての超科学は理解不能な「魔術」となり、人々は迫り来る終末を前に刹那的な享楽や探求に耽ります。',
+        readingPoint: '物悲しくも絢爛たる「黄昏のロマン」が漂う世界観は、多くのファンタジー作家・SF作家を魅了し続け、独特の詩情を湛えた名作群を生み出しました。',
+        works: [
+          { title: '『終末期の赤い地球』', author: 'ジャック・ヴァンス', publisher: 'ハヤカワ文庫FT・国書刊行会', note: 'ジャンルの名付け親となった、色彩豊かで毒気のある魔術と冒険の連作短編集。' },
+          { title: '『新しい太陽の書（拷問者の影）』', author: 'ジーン・ウルフ', publisher: 'ハヤカワ文庫FT', note: 'ヴァンスの系譜を継ぎつつ、信頼できない語り手の手法で文学的高みへ達した大河四部作。' }
+        ]
+      },
+      {
+        id: 24, part: 2, chapter: 8, chapterTitle: 'サイエンス・ファンタジーと終末地球',
+        term: '超古代文明とロストテクノロジー',
+        enTerm: 'Lost Technology & Ancient Ruins',
+        labels: ['hayakawa', 'sogen', 'domestic', 'overseas'],
+        summary: '剣と魔法の中世的世界の地下や辺境に、かつて滅びた超古代文明の機械・転送装置・神々の兵器が眠っている設定。',
+        detail: '一見すると純粋な異世界ファンタジーに見えて、物語が進むにつれて古代の科学遺物や宇宙からの来訪者の痕跡が姿を現す構造。神話や魔法の正体が超技術として再解釈される瞬間に強いセンス・オブ・ワンダーが生まれます。',
+        readingPoint: '『グイン・サーガ』の古代機械や『美獣』の神々の超技術は、日本のファンタジーとSFが密接に結びついて育った歴史を象徴するワクワク感に満ちています。',
+        works: [
+          { title: '『グイン・サーガ』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '辺境ノスフェラスの古代遺跡や転送装置など、剣と魔法の世界にSF的謎が織り込まれている。' },
+          { title: '『美獣―神々の戦士』', author: '高千穂遙', publisher: '早川書房SFマガジン初出・集英社文庫', note: '北欧神話の神々が操る武器や城の背後に、SF作家ならではの壮大な超技術設定が光る。' },
+          { title: '『ダークオーバー』シリーズ', author: 'M・Z・ブラッドリー', publisher: '創元推理文庫', note: '地球からの遭難宇宙船の子孫が築いた、超能力（マトリクス）と封建社会が融合する惑星年代記。' }
+        ]
+      },
+
+      // Ch.09 スチームパンク・ニュー・ウィアード
+      {
+        id: 25, part: 2, chapter: 9, chapterTitle: 'スチームパンク・ニュー・ウィアード',
+        term: 'スチームパンクとガスランプ・ファンタジー',
+        enTerm: 'Steampunk & Gaslamp Fantasy',
+        labels: ['hayakawa', 'overseas'],
+        summary: 'ヴィクトリア朝風の蒸気機関・歯車・飛行船が発達した世界に、魔術や異種族・錬金術を掛け合わせたレトロフューチャー幻想。',
+        detail: '中世ヨーロッパ風の「剣と魔法」から時代を19世紀産業革命期へと進めた世界観。ガス灯が揺れる霧の産業都市で、蒸気機械とオカルト・魔術が火花を散らすビジュアルと社会派テーマが特徴です。',
+        readingPoint: '歯車や真鍮のガジェットの魅力だけでなく、階級格差や労働問題、科学と魔術の衝突といった近代特有のドラマが物語に鋭いエッジを与えています。',
+        works: [
+          { title: '『ペルディード・ストリート・ステーション』', author: 'チャイナ・ミエヴィル', publisher: 'ハヤカワ文庫FT', note: '蒸気と魔術と異種族がひしめく巨大都市ニュー・クロブゾンを描いた圧倒的傑作。' },
+          { title: '『蒸気駆動の少年』', author: 'ジョン・スラデック', publisher: '河出書房新社', note: '蒸気機関による奇妙な発明と幻想が交差する、スチームパンク的想像力の先駆的短編集。' }
+        ]
+      },
+      {
+        id: 26, part: 2, chapter: 9, chapterTitle: 'スチームパンク・ニュー・ウィアード',
+        term: 'ニュー・ウィアード（新奇譚）',
+        enTerm: 'New Weird',
+        labels: ['hayakawa', 'overseas'],
+        summary: 'トールキン的な定型ファンタジーを拒絶し、怪奇小説・SF・ホラー・都市論を渾然一体とさせた21世紀初頭の前衛的幻想運動。',
+        detail: 'チャイナ・ミエヴィルやジェフ・ヴァンダミアらが牽引。エルフやドワーフの代わりに「頭部が甲虫の女性」「サボテン人間」「身体改造された罪人」など、グロテスクでありながら圧倒的に独創的な異形世界を描き出しました。',
+        readingPoint: '「見たこともない異世界を体験したい」という読者の渇望を極限まで満たしてくれるジャンル。既成概念を打ち砕く想像力の爆発力が魅力です。',
+        works: [
+          { title: '『ペルディード・ストリート・ステーション』', author: 'チャイナ・ミエヴィル', publisher: 'ハヤカワ文庫FT', note: 'ニュー・ウィアードの幕開けを告げた、異形の都市と悪夢の怪物を巡る大作。' },
+          { title: '『スカー』', author: 'チャイナ・ミエヴィル', publisher: 'ハヤカワ文庫FT', note: '無数の船を繋ぎ合わせた海上浮遊都市アルマダを舞台に、禁断の海域へ挑む海洋幻想巨編。' },
+          { title: '『アンバーグリスの都市』', author: 'ジェフ・ヴァンダミア', publisher: '国書刊行会（関連作）', note: '地下にキノコ人間が潜む奇妙な都市の歴史を多角的に描く、ニュー・ウィアードの象徴的連作。' }
+        ]
+      },
+      {
+        id: 27, part: 2, chapter: 9, chapterTitle: 'スチームパンク・ニュー・ウィアード',
+        term: 'フリントロック・ファンタジー',
+        enTerm: 'Flintlock Fantasy',
+        labels: ['hayakawa', 'overseas'],
+        summary: '剣と弓の時代が終わり、火縄銃・マスケット銃・大砲と魔術が並び立つ近世〜産業革命前夜を舞台にした戦記ファンタジー。',
+        detail: '火薬の匂いが立ち込める戦場で、従来の宮廷魔術師と新興の「火薬を操る魔術師」が激突するなど、軍事技術の変化と革命・市民社会の勃興をファンタジーに組み込んだ人気サブジャンルです。',
+        readingPoint: '『ミストボーン：合金の法』のように、第一部の中世風世界から数百年後の「銃と鉄道の時代」へと歴史が進展していくダイナミズムも、現代ファンタジーならではの楽しさです。',
+        works: [
+          { title: '『パウダー・メイジ（火薬魔術師）』', author: 'ブライアン・マクレラン', publisher: '海外代表作', note: '王政打倒のクーデターから幕を開け、火薬を吸い込んで銃弾を操る魔術師たちが戦う代表作。' },
+          { title: '『ミストボーン：合金の法』', author: 'ブランドン・サンダースン', publisher: 'ハヤカワ文庫FT', note: '前作から300年後、拳銃と蒸気機関車が登場した世界で金属術師の保安官が活躍する続編シリーズ。' }
+        ]
+      },
+
+      // Ch.10 妖精物語と幻想小説
+      {
+        id: 28, part: 2, chapter: 10, chapterTitle: '妖精物語と幻想小説',
+        term: '妖精郷（エルフランド）と境界',
+        enTerm: 'Faerie & Borderlands',
+        labels: ['sogen', 'overseas'],
+        summary: '人間の村のすぐ向こう、石垣や霧の境界を越えた先に広がる、時間が止まり永遠の美と危険が支配する妖精の国。',
+        detail: 'トールキン以前の幻想文学の巨匠ロード・ダンセイニが築いた、詩的で憧憬に満ちた「妖精郷」の系譜。人間界の日常と、決して人間の理屈では測れない妖精たちの世界の狭間（ボーダーランド）に物語が生まれます。',
+        readingPoint: '戦闘やレベルアップではなく、言葉の響きや夢幻的な情景そのものに酔いしれる「純粋な幻想の美」を味わえる領域です。',
+        works: [
+          { title: '『エルフランドの王女』', author: 'ロード・ダンセイニ', publisher: '創元推理文庫・ちくま文庫', note: '人間界の王子が境界を越えて妖精郷の王女と結ばれる、幻想文学史上屈指の美しい名作。' },
+          { title: '『スターダスト』', author: 'ニール・ゲイマン', publisher: '角川文庫', note: '壁の向こうの妖精郷へ流れ星を探しに行く青年の冒険を、古典への敬意とユーモアで描く現代のおとぎ話。' }
+        ]
+      },
+      {
+        id: 29, part: 2, chapter: 10, chapterTitle: '妖精物語と幻想小説',
+        term: '動物ファンタジーと擬人化叙事詩',
+        enTerm: 'Animal Fantasy',
+        labels: ['overseas'],
+        summary: 'うさぎやネズミ、フクロウなどの動物たちを主人公に、独自の言語・神話・社会制度を備えた本格的な大河冒険を描くジャンル。',
+        detail: '単なる童話的な擬人化にとどまらず、野生動物としての生態的リアリティ（天敵の恐怖、縄張り争い、生存本能）を保ちながら、誇りや自由を懸けた叙事詩的ドラマを構築します。',
+        readingPoint: '『ウォーターシップ・ダウンのうさぎたち』では、うさぎたちの独自の神話や語彙まで作り込まれており、人間の社会や独裁体制を映し出す鋭い寓話としても読み応え抜群です。',
+        works: [
+          { title: '『ウォーターシップ・ダウンのうさぎたち』', author: 'リチャード・アダムズ', publisher: '評論社', note: '安住の地を求めて旅立つうさぎたちの知恵と勇気、そして全体主義的な巣穴との戦いを描く不朽の名作。' },
+          { title: '『レッドウォール伝説』', author: 'ブライアン・ジェイクス', publisher: '海外名作シリーズ', note: '平和な修道院を守るネズミの若き戦士と略奪者たちの戦いを描く、騎士道あふれる動物冒険譚。' }
+        ]
+      },
+      {
+        id: 30, part: 2, chapter: 10, chapterTitle: '妖精物語と幻想小説',
+        term: 'ユーモア＆パロディ・ファンタジー',
+        enTerm: 'Comic & Parody Fantasy',
+        labels: ['hayakawa', 'overseas'],
+        summary: '言葉遊び（ダジャレ）や古典ファンタジーのお約束を逆手に取った痛快なパロディ、そして鋭い社会風刺を笑いに包むジャンル。',
+        detail: '魔法の才能が全員に一つずつ与えられる国で繰り広げられる言葉遊びの冒険（『ザンス』）や、巨大な亀の背に乗った円盤世界で現代社会を痛烈に風刺する『ディスクワールド』など、知的な笑いがファンタジーの幅を広げました。',
+        readingPoint: 'シリアスな大長編の合間に読むと最高のリフレッシュになります。翻訳者の腕が光る日本語のダジャレ訳や、古典のパロディ元を探す楽しみも格別です。',
+        works: [
+          { title: '『魔法の国ザンス（カメレオンの呪文）』', author: 'ピアズ・アンソニイ', publisher: 'ハヤカワ文庫FT', note: '英語の言葉遊びがそのまま魔法や怪物になる、ハヤカワ文庫FTで長く愛されたユーモア・ファンタジー。' },
+          { title: '『ディスクワールド騒動記』', author: 'テリー・プラチェット', publisher: '角川文庫', note: '臆病な魔術師リンスウィンドが奇想天外な円盤世界を逃げ回る、英国屈指の風刺ファンタジー。' }
+        ]
+      },
+
+      // ==================== PART 3: 日本ファンタジーの系譜と現代の潮流 ====================
+      // Ch.11 日本ヒロイック・ファンタジーの黎明
+      {
+        id: 31, part: 3, chapter: 11, chapterTitle: '日本ヒロイック・ファンタジーの黎明',
+        term: '国産西洋風ヒロイック・ファンタジーの誕生',
+        enTerm: 'Dawn of Japanese Heroic Fantasy',
+        labels: ['hayakawa', 'domestic'],
+        summary: '1970年代末、海外の剣と魔法の洗礼を受けた日本人作家たちが、独自の感性で本格西洋風ファンタジーを切り拓いた歴史的転換点。',
+        detail: '1978年に早川書房『SFマガジン』で連載が始まった高千穂遙『美獣―神々の戦士』と、1979年にハヤカワ文庫JAから刊行が始まった栗本薫『グイン・サーガ』。この二大巨頭の誕生により、「日本人が西洋風ファンタジーを書く」という文化が花開きました。',
+        readingPoint: '海外作品の単なる模倣ではなく、日本人の情感・美意識・大河ドラマ的構成力を注ぎ込んだことで、後のライトノベルやRPG、アニメへと繋がる巨大な源流が形成されました。',
+        works: [
+          { title: '『美獣―神々の戦士』', author: '高千穂遙', publisher: '早川書房SFマガジン初出・集英社文庫', note: '1978年連載開始。日本初の本格西洋風ヒロイック・ファンタジーとして伝説的な地位を占める傑作。' },
+          { title: '『グイン・サーガ（豹頭の仮面）』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '1979年刊行開始。圧倒的な筆致と壮大な構想で国産ファンタジーの市場を確立した金字塔。' }
+        ]
+      },
+      {
+        id: 32, part: 3, chapter: 11, chapterTitle: '日本ヒロイック・ファンタジーの黎明',
+        term: '豹頭の仮面と魔境ノスフェラス',
+        enTerm: 'Leopard Mask & Nospherus',
+        labels: ['hayakawa', 'domestic'],
+        summary: '栗本薫『グイン・サーガ』を象徴する、謎の豹頭を戴く超人戦士グインと、古代の魔力と異種族が息づく辺境の魔境ノスフェラス。',
+        detail: '亡国の双子リンダとレムスが転送装置で飛ばされた魔境ノスフェラスで、記憶を失った豹頭の戦士グインと出会う第1巻の導入は、日本ファンタジー史上最も鮮烈な幕開けの一つ。多民族が織りなす歴史と人間ドラマが130巻超の大河へと広がります。',
+        readingPoint: '強靭な戦士グインの魅力はもちろん、辺境の野心家イシュトヴァーンや冷徹な美貌の公爵ナリスなど、光と影を併せ持つ多彩なキャラクター群像が読者を虜にします。',
+        works: [
+          { title: '『グイン・サーガ1 豹頭の仮面』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '魔境ノスフェラスでの出会いから始まる、壮大な叙事詩の記念すべき第1巻。' },
+          { title: '『グイン・サーガ2 荒野の戦士』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '辺境の砦スタフォロスでの死闘と、物語を大きく動かす男イシュトヴァーンの登場を描く第2巻。' }
+        ]
+      },
+      {
+        id: 33, part: 3, chapter: 11, chapterTitle: '日本ヒロイック・ファンタジーの黎明',
+        term: '神槍グングニールと神々の盤面',
+        enTerm: 'Gungnir & Divine Game',
+        labels: ['hayakawa', 'domestic'],
+        summary: '高千穂遙『美獣』に描かれた、北欧神話の神々が操る盤上のゲームと、それに抗う戦士ハリィデール・黒小人ギンナルの壮絶な旅。',
+        detail: '神槍グングニールを巡る争い、不死王スカイハイトの脅威、そして神々の駒として動かされながらも自らの意志を貫こうとする英雄ハリィデールと相棒ギンナル。北欧神話の重厚な舞台に、SF作家・高千穂遙ならではの驚愕の仕掛けが融合しています。',
+        readingPoint: 'ヒロイック・ファンタジーの王道的な熱さと、神話の裏側に潜むSF的真相が徐々に明かされていく構成は、今読んでも色褪せない鮮烈なエンターテインメントです。',
+        works: [
+          { title: '『美獣―神々の戦士』', author: '高千穂遙', publisher: '早川書房SFマガジン初出・集英社文庫', note: 'ハリィデール、ギンナル、不死王スカイハイトらが織りなす、北欧神話×SF的仕掛けの国産HF名作。' }
+        ]
+      },
+
+      // Ch.12 TRPG・ゲーム系ファンタジーの確立
+      {
+        id: 34, part: 3, chapter: 12, chapterTitle: 'TRPG・ゲーム系ファンタジーの確立',
+        term: 'TRPGリプレイとシェアード・ワールド',
+        enTerm: 'TRPG Replay & Shared World',
+        labels: ['domestic'],
+        summary: 'テーブルトークRPGの実プレイ記録（リプレイ）から小説が生まれ、複数の作家が同じ異世界の歴史や設定を共有して物語を紡ぐ手法。',
+        detail: '安田均率いるグループSNEと水野良によって、雑誌『コンプティーク』のTRPGリプレイから生まれた『ロードス島戦記』は社会現象となり、世界「フォーセリア」を舞台にした『ソード・ワールド』など巨大なシェアード・ワールド文化を築きました。',
+        readingPoint: 'プレイヤーたちのアドリブやダイスの出目から生まれた予測不能なドラマが小説化されており、仲間と冒険するライブ感と、世界全体が広がっていく楽しさが魅力です。',
+        works: [
+          { title: '『ロードス島戦記（灰色の魔女）』', author: '水野良', publisher: '角川スニーカー文庫', note: '呪われた島ロードスを舞台に、若き戦士パーンと仲間たちの冒険を描く日本のゲーム系ファンタジーの原点。' },
+          { title: '『ソード・ワールド短編集』', author: '安田均・グループSNE ほか', publisher: '富士見ファンタジア文庫', note: '同じ世界「フォーセリア」を舞台に、多彩な作家たちが冒険者たちの物語を紡いだシェアード・ワールド。' }
+        ]
+      },
+      {
+        id: 35, part: 3, chapter: 12, chapterTitle: 'TRPG・ゲーム系ファンタジーの確立',
+        term: 'パーティ冒険とギルド・クラス制',
+        enTerm: 'Adventuring Party & Class System',
+        labels: ['domestic', 'overseas'],
+        summary: '戦士・魔術師・僧侶・盗賊といった異なる職業（クラス）のキャラクターがパーティを組み、冒険者ギルドの依頼に挑む基本構造。',
+        detail: '前衛が敵を受け止め、後衛が魔法や回復で支援する役割分担は、TRPGやコンピュータRPGを通じて日本のファンタジーの共通言語となりました。現代ではこの構造をさらに現実的に掘り下げる作品も生まれています。',
+        readingPoint: '個々では弱点を持つキャラクターたちが、互いの長所を補い合って強大な敵に立ち向かうチームワークの妙が、世代を超えて愛される理由です。',
+        works: [
+          { title: '『ロードス島戦記』', author: '水野良', publisher: '角川スニーカー文庫', note: '戦士・エルフ・ドワーフ・神官・魔術師・盗賊という黄金の6人パーティ編成を定着させた名作。' },
+          { title: '『ドラゴンランス戦記』', author: 'ワイス＆ヒックマン', publisher: '富士見文庫', note: 'D&Dのパーティ冒険を壮大な叙事詩へと昇華させた海外ゲーム系ファンタジーの代表作。' },
+          { title: '『ゴブリンスレイヤー』', author: '蝸牛くも', publisher: 'GA文庫', note: '冒険者ギルドと等級制の中で、最弱モンスターであるゴブリン退治のみに特化した現実主義的冒険譚。' }
+        ]
+      },
+      {
+        id: 36, part: 3, chapter: 12, chapterTitle: 'TRPG・ゲーム系ファンタジーの確立',
+        term: '魔術師ギルドとライトノベル的展開',
+        enTerm: 'Light Novel Fantasy',
+        labels: ['domestic'],
+        summary: '軽快な一人称の語り口、個性的な魔術師主人公、コミカルな掛け合いとシリアスな世界設定の緩急を融合させた日本独自の進化形。',
+        detail: '1990年代の富士見ファンタジア文庫を中心に花開いたスタイル。破壊魔法「竜破斬（ドラグ・スレイブ）」をぶっ放すリナ＝インバースや、魔術師養成機関「牙の塔」を出奔したオーフェンなど、強烈な個性を持つ主人公たちが時代を席巻しました。',
+        readingPoint: '重厚な神話的背景を持ちながらも、テンポの良い会話と爽快なアクションで一気に読ませるエンターテインメント性の高さが魅力です。',
+        works: [
+          { title: '『スレイヤーズ』', author: '神坂一', publisher: '富士見ファンタジア文庫', note: '自称・美少女天才魔道士リナが魔王や盗賊を相手に大暴れする、90年代ラノベ・ファンタジーの金字塔。' },
+          { title: '『魔術士オーフェンはぐれ旅』', author: '秋田禎信', publisher: '富士見ファンタジア文庫', note: 'シニカルな魔術士オーフェンが、義姉を救うため独自の魔術体系と陰謀に立ち向かう名作。' }
+        ]
+      },
+
+      // Ch.13 東洋・中華・民俗学ファンタジー
+      {
+        id: 37, part: 3, chapter: 13, chapterTitle: '東洋・中華・民俗学ファンタジー',
+        term: '麒麟・天命・王道（東洋風異世界）',
+        enTerm: 'Oriental Kingdom & Mandate of Heaven',
+        labels: ['domestic'],
+        summary: '西洋中世ではなく古代中国の『山海経』や儒教の「天命」思想を基盤に、神獣・麒麟が王を選ぶ独自の東洋風異世界を構築する様式。',
+        detail: '小野不由美『十二国記』では、天の啓示を受けた霊獣・麒麟が王を選び、王が道を誤れば麒麟が病み国が荒廃するという厳格な統治システムが描かれます。血統ではなく「王としての器と責任」が問われる点に深い哲学があります。',
+        readingPoint: '西洋ファンタジーとは一線を画す、荘厳な漢語表現と東洋的な自然観・政治哲学が、日本の読者の魂に深く響く圧倒的な読書体験をもたらします。',
+        works: [
+          { title: '『十二国記（風の万里 黎明の空）』', author: '小野不由美', publisher: '新潮文庫', note: '慶国の王となった陽子が、民の苦しみを知り真の王道を見出していく屈指の感動作。' },
+          { title: '『十二国記（東の海神 西の滄海）』', author: '小野不由美', publisher: '新潮文庫', note: '雁国の王・尚隆と麒麟・六太の絆を通じ、国を治めることの重みと誇りを描く人気作。' }
+        ]
+      },
+      {
+        id: 38, part: 3, chapter: 13, chapterTitle: '東洋・中華・民俗学ファンタジー',
+        term: '文化人類学的ワールドビルディング',
+        enTerm: 'Anthropological Worldbuilding',
+        labels: ['domestic'],
+        summary: '気候・食文化・感染症・伝承・他民族との共生など、文化人類学の知見をもとに「人々が本当に生きている異世界」を緻密に描く手法。',
+        detail: '文化人類学者でもある上橋菜穂子の作品群に代表される手法。料理の匂いや祭り、精霊信仰、さらには疫病と免疫のメカニズムまでが血肉を持って描かれ、ファンタジーでありながら圧倒的な生命の実感に満ちています。',
+        readingPoint: '「この世界では人々は何を食べ、何を恐れて祈っているのか」という細部のリアリティが、物語の感動を何倍にも深めてくれます。',
+        works: [
+          { title: '『精霊の守り人』', author: '上橋菜穂子', publisher: '新潮文庫', note: '短槍使いの女用心棒バルサが、精霊の卵を宿した皇子チャグムを守り抜く「守り人」シリーズ第1作。' },
+          { title: '『獣の奏者』', author: '上橋菜穂子', publisher: '講談社文庫', note: '異なる文化と自然観が交錯する世界で、少女エリンが王獣との対話を通じて運命に立ち向かう大作。' },
+          { title: '『鹿の王』', author: '上橋菜穂子', publisher: '角川文庫', note: '謎の疫病「黒狼熱」を巡り、生き残った戦士と天才医師の視点から生命と支配を描く本屋大賞受賞作。' }
+        ]
+      },
+      {
+        id: 39, part: 3, chapter: 13, chapterTitle: '東洋・中華・民俗学ファンタジー',
+        term: '伝奇小説・陰陽道・和風幻想',
+        enTerm: 'Denki & Japanese Mythological Fantasy',
+        labels: ['domestic'],
+        summary: '平安京の陰陽師、風水による帝都改造、日本神話の八咫烏など、日本古来の民俗・歴史・呪術を現代の物語へと蘇らせる和風幻想。',
+        detail: '荒俣宏の博物学的スケールが炸裂する『帝都物語』、雅やかな平安の闇に潜む人の情念を解く夢枕獏『陰陽師』、そして人の姿をとる八咫烏の一族の宮廷劇を描く阿部智里『八咫烏シリーズ』など、多彩な傑作が揃います。',
+        readingPoint: '西洋の魔法とは異なる「呪（しゅ）」や「言霊（ことだま）」、人と妖（あやかし）のあわいの情緒は、日本ならではの幻想文学の豊かな財産です。',
+        works: [
+          { title: '『帝都物語』', author: '荒俣宏', publisher: '角川文庫', note: '平将門の怨霊と陰陽道・風水・科学が明治から昭和の東京で激突する、伝奇ファンタジーの金字塔。' },
+          { title: '『陰陽師』', author: '夢枕獏', publisher: '文春文庫', note: '稀代の陰陽師・安倍晴明と雅楽の名手・源博雅が平安京の怪異を解く、雅やかで切ない人気シリーズ。' },
+          { title: '『烏に単は似合わない』', author: '阿部智里', publisher: '文春文庫', note: '八咫烏の一族が暮らす異世界「山内」で、后選びの宮廷劇と驚愕のミステリーが交錯する傑作。' }
+        ]
+      },
+
+      // Ch.14 現代Web系・異世界転生の潮流
+      {
+        id: 40, part: 3, chapter: 14, chapterTitle: '現代Web系・異世界転生の潮流',
+        term: '異世界転生とステータス画面',
+        enTerm: 'Isekai & LitRPG',
+        labels: ['domestic'],
+        summary: '現代日本の記憶や知識を持ったまま異世界へ転生し、RPG風のステータス・スキル・職業システムが世界の法則として機能する現代潮流。',
+        detail: 'Web小説投稿サイトを中心に2010年代以降に爆発的に発展したジャンル（英語圏ではLitRPGとも呼ばれる）。ゲーム的な数値化によって成長が直感的に分かる一方、現代知識を活かした内政・印刷技術・国づくりへとテーマが多様化しました。',
+        readingPoint: '単なる娯楽にとどまらず、「人生をやり直す」という切実な再生のテーマ（『無職転生』）や、緻密な文化・経済描写（『本好きの下剋上』）など、現代ならではの厚みを持つ名作が多数生まれています。',
+        works: [
+          { title: '『無職転生 〜異世界行ったら本気だす〜』', author: '理不尽な孫の手', publisher: 'MFブックス', note: '引きこもりの男が赤ん坊として転生し、後悔と向き合いながら一生を懸命に生き抜く大河転生譚。' },
+          { title: '『転生したらスライムだった件』', author: '伏瀬', publisher: 'GCノベルズ', note: '最弱モンスターのスライムに転生した主人公が、スキルと交渉力で魔物の理想国家を築く人気作。' },
+          { title: '『本好きの下剋上』', author: '香月美夜', publisher: 'TOブックス', note: '本のない異世界で、現代知識を駆使して紙作りから印刷革命まで挑む緻密な異世界生活記。' }
+        ]
+      },
+      {
+        id: 41, part: 3, chapter: 14, chapterTitle: '現代Web系・異世界転生の潮流',
+        term: '悪役令嬢・追放系・スローライフ',
+        enTerm: 'Sub-genre Deconstruction',
+        labels: ['domestic'],
+        summary: '乙女ゲームの「悪役令嬢」やRPGパーティからの「追放」など、既存のジャンルのお約束を前提として視点をずらすメタ的進化。',
+        detail: '読者がすでにファンタジーやゲームの定番展開を熟知していることを前提に、「破滅フラグをどう回避するか」「支援職の真の価値とは何か」「魔王討伐ではなく穏やかな日常を楽しむ」といった新しい切り口が開拓されました。',
+        readingPoint: '古典ファンタジーの文法が現代の読者の間で完全に共有されたからこそ生まれた「二次創作的・メタ的な遊び心」と、現代社会のストレスに寄り添うカタルシスが読みどころです。',
+        works: [
+          { title: '『乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…』', author: '山口悟', publisher: '一迅社文庫アイリス', note: '悪役令嬢ジャンルの火付け役となった、明るく前向きな破滅回避コメディ。' },
+          { title: '『真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました』', author: 'ざっぽん', publisher: '角川スニーカー文庫', note: '追放系とスローライフを掛け合わせ、戦いの外にある幸福を描いた代表作の一つ。' }
+        ]
+      },
+      {
+        id: 42, part: 3, chapter: 14, chapterTitle: '現代Web系・異世界転生の潮流',
+        term: '死に戻り・時間ループ構造',
+        enTerm: 'Time Loop Fantasy',
+        labels: ['domestic'],
+        summary: '主人公が命を落とすと特定のセーブポイントへ時間が巻き戻る能力を持ち、絶望的な運命を情報収集と試行錯誤で突破する構造。',
+        detail: 'SFの時間ループやゲームのコンティニュー概念をダーク・ファンタジーへ持ち込んだ手法。主人公自身は非力であっても、「死の記憶」だけを引き継いで何度もやり直すことで、強大な敵や陰謀のパズルを解き明かしていきます。',
+        readingPoint: 'ミステリーの謎解きと、心が折れそうになりながらも大切な人々を救おうとする人間ドラマが融合した、現代異世界ファンタジー屈指の緊張感が味わえます。',
+        works: [
+          { title: '『Re:ゼロから始める異世界生活』', author: '長月達平', publisher: 'MF文庫J', note: '無力な少年スバルが「死に戻り」の苦痛を背負いながら、過酷な運命と謎に立ち向かう代表作。' }
+        ]
+      },
+
+      // Ch.15 ファンタジー批評と編集レーベル史
+      {
+        id: 43, part: 3, chapter: 15, chapterTitle: 'ファンタジー批評と編集レーベル史',
+        term: 'ハヤカワ文庫FT（早川書房）の系譜',
+        enTerm: 'Hayakawa Bunko FT',
+        labels: ['hayakawa', 'domestic', 'overseas'],
+        summary: '1979年創刊。海外ファンタジーの王道から最前線までを網羅し、日本のファンタジー文化を牽引し続ける専門文庫レーベル。',
+        detail: 'ムアコック『エルリック・サーガ』、ヴァンス、エディングス、マキリップ、アンソニイといった古典から、サンダースンやミエヴィルなど21世紀の巨匠までを精力的に紹介。また同社のハヤカワ文庫JAからは『グイン・サーガ』が誕生し、内外のファンタジーを支え続けています。',
+        readingPoint: '背表紙の美しい装丁や、巻末の充実した解説も含めて「ハヤカワ文庫FTでファンタジーの扉を開いた」という読者が数多く存在します。迷ったらまずこのレーベルの名作群から手に取るのが王道です。',
+        works: [
+          { title: '『メルニボネの皇子』', author: 'マイケル・ムアコック', publisher: 'ハヤカワ文庫FT', note: 'レーベル創刊初期から現在まで読み継がれる、ハヤカワ文庫FTの顔ともいえる名作。' },
+          { title: '『ミストボーン』シリーズ', author: 'ブランドン・サンダースン', publisher: 'ハヤカワ文庫FT', note: '現代海外ファンタジーの最前線を日本の読者へ届け続ける同レーベルの近年の大ヒット作。' },
+          { title: '『グイン・サーガ』', author: '栗本薫', publisher: 'ハヤカワ文庫JA', note: '早川書房の国内SF・ファンタジーレーベルから生まれ、日本ファンタジー史を変えた大河サーガ。' }
+        ]
+      },
+      {
+        id: 44, part: 3, chapter: 15, chapterTitle: 'ファンタジー批評と編集レーベル史',
+        term: '創元推理文庫・創元SF文庫の幻想系譜',
+        enTerm: 'Tokyo Sogen Fantasy Heritage',
+        labels: ['sogen', 'overseas'],
+        summary: 'ハワード『コナン』やライバー『ファファード』、ピーク『ゴーメンガースト』、ラヴクラフトなど、古典ヒロイックと怪奇幻想の殿堂。',
+        detail: '東京創元社は、創元推理文庫の「F（ファンタジー・怪奇）」系譜および創元SF文庫を通じて、パルプ雑誌黄金期の剣と魔法、ゴシック幻想、コズミック・ホラー、ケルト神話小説など、濃密で芳醇な古典名作群を日本語で定着させました。',
+        readingPoint: '重厚な訳文と独特の耽美・怪奇の香りは創元ならではの魅力。現代ファンタジーの「ルーツ」や「原典」を辿りたいとき、必ず辿り着く宝庫です。',
+        works: [
+          { title: '『英雄コナン』シリーズ', author: 'ロバート・E・ハワード', publisher: '創元推理文庫', note: '剣と魔法の原点を日本に広めた、創元推理文庫ファンタジー系譜の象徴。' },
+          { title: '『ゴーメンガースト』', author: 'マーヴィン・ピーク', publisher: '創元推理文庫', note: '幻想文学の最高峰を美しい日本語訳で届ける、東京創元社ならではの珠玉のクラシック。' },
+          { title: '『ラヴクラフト全集』', author: 'H・P・ラヴクラフト', publisher: '創元推理文庫', note: '怪奇幻想・クトゥルフ神話の定本として半世紀近く読み継がれる不朽のシリーズ。' }
+        ]
+      },
+      {
+        id: 45, part: 3, chapter: 15, chapterTitle: 'ファンタジー批評と編集レーベル史',
+        term: '翻訳文化と「別世界への扉」',
+        enTerm: 'Translation & Sense of Wonder',
+        labels: ['domestic', 'overseas'],
+        summary: '瀬田貞二の名訳や、井辻朱美・安田均らの紹介・批評活動が、日本語の美しいファンタジー表現と創作土壌を育てた歴史。',
+        detail: '『指輪物語』『ナルニア国物語』『ゲド戦記』を格調高くも瑞々しい日本語へ移し替えた瀬田貞二の訳業は、日本の読者に「別世界の手触り」を教えました。さらに詩人・翻訳家の井辻朱美や、ゲーム・小説双方を紹介した安田均らの仕事が、日本の創作ファンタジー開花を後押ししました。',
+        readingPoint: '海外ファンタジーを日本語で読むとき、訳語の選び方（「裂け谷」「影との戦い」など）そのものが魔法の一部であることに気づくと、読書の楽しみがさらに深まります。',
+        works: [
+          { title: '『指輪物語』', author: 'J・R・R・トールキン（瀬田貞二・田中明子 訳）', publisher: '評論社', note: '日本語ファンタジーの文体と語彙の基準を築き上げた、伝説的な名翻訳。' },
+          { title: '『ファンタジーの魔法』', author: '井辻朱美', publisher: '河出書房新社（関連批評）', note: '国内外のファンタジーの魅力を詩的な感性と深い造詣で読み解く入門・批評の名著。' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveMastered(setObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    const state = {
+      selectedPart: 'all',         // 'all' | 1 | 2 | 3
+      selectedLabel: 'all',        // 'all' | 'hayakawa' | 'sogen' | 'domestic' | 'overseas'
+      masteryFilter: 'all',        // 'all' | 'unmastered' | 'mastered'
+      selectedChapters: new Set(), // Set<number>
+      searchQuery: '',
+      viewMode: 'list',            // 'list' | 'flashcard'
+      masteredIds: loadMastered(),
+      flashcards: [...FANTASY_TERMS],
+      flashIndex: 0,
+      isFlipped: false,
+      showHint: false,
+      activeModalId: null,
+      resetConfirmTimer: null,
+      isConfirmingReset: false
+    };
+
+    // =========================================================================
+    // 3. FILTERING ENGINE
+    // =========================================================================
+    function getFilteredTerms() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return FANTASY_TERMS.filter(item => {
+        // Part filter
+        if (state.selectedPart !== 'all' && item.part !== state.selectedPart) return false;
+
+        // Label filter
+        if (state.selectedLabel !== 'all' && !item.labels.includes(state.selectedLabel)) return false;
+
+        // Mastery filter
+        const isMastered = state.masteredIds.has(item.id);
+        if (state.masteryFilter === 'unmastered' && isMastered) return false;
+        if (state.masteryFilter === 'mastered' && !isMastered) return false;
+
+        // Chapter multi-select filter
+        if (state.selectedChapters.size > 0 && !state.selectedChapters.has(item.chapter)) return false;
+
+        // Search query
+        if (q) {
+          const chStr = `ch.${String(item.chapter).padStart(2, '0')}`;
+          const labelNames = item.labels.map(l => LABEL_META[l].text.toLowerCase()).join(' ');
+          const basicMatch =
+            item.term.toLowerCase().includes(q) ||
+            item.enTerm.toLowerCase().includes(q) ||
+            item.summary.toLowerCase().includes(q) ||
+            item.detail.toLowerCase().includes(q) ||
+            item.readingPoint.toLowerCase().includes(q) ||
+            item.chapterTitle.toLowerCase().includes(q) ||
+            chStr.includes(q) ||
+            labelNames.includes(q);
+
+          const worksMatch = item.works.some(w =>
+            w.title.toLowerCase().includes(q) ||
+            w.author.toLowerCase().includes(q) ||
+            w.publisher.toLowerCase().includes(q) ||
+            w.note.toLowerCase().includes(q)
+          );
+
+          if (!basicMatch && !worksMatch) return false;
+        }
+
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderPartTabs();
+      renderQuickPills();
+      renderChapterChips();
+
+      const filtered = getFilteredTerms();
+      updateProgressHeader(filtered.length);
+
+      if (state.viewMode === 'list') {
+        renderCardsGrid(filtered);
+      } else {
+        syncFlashcards(filtered);
+        renderFlashcardStage();
+      }
+    }
+
+    function updateProgressHeader(filteredCount) {
+      const total = FANTASY_TERMS.length;
+      const mastered = state.masteredIds.size;
+      const pct = Math.round((mastered / total) * 100);
+
+      document.getElementById('filteredCountText').textContent = `表示中: ${filteredCount} / ${total}`;
+      document.getElementById('masteredCountText').textContent = `${mastered} / ${total}`;
+      document.getElementById('masteredPercentText').textContent = `${pct}%`;
+      document.getElementById('masteredProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderPartTabs() {
+      const container = document.getElementById('partTabs');
+      container.innerHTML = PARTS_META.map(p => {
+        const count = p.id === 'all'
+          ? FANTASY_TERMS.length
+          : FANTASY_TERMS.filter(t => t.part === p.id).length;
+        const isActive = state.selectedPart === p.id;
+        const activeClass = isActive ? (p.id === 'all' ? 'active-all' : `active-${p.id}`) : '';
+        const dotColor = isActive ? '#0c1017' : p.dot;
+
+        return `
+          <button class="part-tab ${activeClass}" onclick="selectPart(${typeof p.id === 'string' ? `'${p.id}'` : p.id})">
+            <span class="dot" style="background:${dotColor};"></span>
+            <span>${p.label}</span>
+            <span class="count">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickPills() {
+      const container = document.getElementById('quickPills');
+      const labelPills = [
+        { id: 'all', text: '全レーベル', cls: '' },
+        { id: 'hayakawa', text: 'ハヤカワ系（FT/JA/SF）', cls: 'pill-hayakawa' },
+        { id: 'sogen', text: '創元系（推理/SF文庫）', cls: 'pill-sogen' },
+        { id: 'domestic', text: '国内名作（グイン・美獣等）', cls: 'pill-domestic' },
+        { id: 'overseas', text: '海外古典・現代', cls: 'pill-overseas' }
+      ];
+
+      const masteryPills = [
+        { id: 'unmastered', text: '未習得のみ' },
+        { id: 'mastered', text: '習得済みのみ' }
+      ];
+
+      const labelHtml = labelPills.map(p => {
+        const active = state.selectedLabel === p.id ? 'active' : '';
+        return `<button class="pill-btn ${p.cls} ${active}" onclick="selectLabel('${p.id}')">${p.text}</button>`;
+      }).join('');
+
+      const masteryHtml = masteryPills.map(p => {
+        const active = state.masteryFilter === p.id ? 'active' : '';
+        return `<button class="pill-btn ${active}" onclick="toggleMasteryFilter('${p.id}')">${p.text}</button>`;
+      }).join('');
+
+      container.innerHTML = labelHtml + '<span style="width:1px; background:var(--border-subtle); margin:0 4px;"></span>' + masteryHtml;
+    }
+
+    function renderChapterChips() {
+      const container = document.getElementById('chapterChips');
+      const clearBtn = document.getElementById('clearChaptersBtn');
+      clearBtn.classList.toggle('hidden', state.selectedChapters.size === 0);
+
+      const visibleChapters = CHAPTERS_META.filter(c =>
+        state.selectedPart === 'all' || c.part === state.selectedPart
+      );
+
+      container.innerHTML = visibleChapters.map(c => {
+        const isSelected = state.selectedChapters.has(c.chapter);
+        const selClass = isSelected ? `selected-${c.part}` : '';
+        const chCode = `Ch.${String(c.chapter).padStart(2, '0')}`;
+        return `
+          <button class="chapter-chip ${selClass}" onclick="toggleChapter(${c.chapter})">
+            <span class="ch-num">${chCode}</span>
+            <span>${c.title}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLabelBadgesHtml(labels) {
+      return labels.map(l => {
+        const meta = LABEL_META[l];
+        return `<span class="pub-badge ${l}">${meta.short}</span>`;
+      }).join('');
+    }
+
+    function renderCardsGrid(items) {
+      const grid = document.getElementById('cardsGrid');
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>該当するファンタジー用語が見つかりませんでした</h3>
+            <p>検索キーワードやレーベル・カテゴリーの絞り込み条件を変更するか、条件をリセットして全45用語を表示してください。</p>
+            <button class="btn-primary-gold" onclick="resetAllFilters()">条件をすべてリセット</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isMastered = state.masteredIds.has(item.id);
+        const chCode = `Ch.${String(item.chapter).padStart(2, '0')}`;
+        const leadWork = item.works[0];
+
+        return `
+          <article class="term-card part-${item.part} ${isMastered ? 'is-mastered' : ''}" onclick="openModal(${item.id})">
+            <div>
+              <div class="card-top">
+                <span class="ch-badge p${item.part}">${chCode} ${escapeHtml(item.chapterTitle)}</span>
+                <button
+                  class="master-toggle-btn ${isMastered ? 'active' : ''}"
+                  onclick="event.stopPropagation(); toggleMastered(${item.id});"
+                  title="習得済みステータスを切り替え"
+                >
+                  ${isMastered ? '✓ 習得済' : '☆ 未習得'}
+                </button>
+              </div>
+
+              <div class="label-badges">
+                ${renderLabelBadgesHtml(item.labels)}
+              </div>
+
+              <h3 class="card-title">${highlightText(item.term)}</h3>
+              <div class="card-en">${highlightText(item.enTerm)}</div>
+              <p class="card-summary">${highlightText(item.summary)}</p>
+            </div>
+
+            <div class="card-footer">
+              <div class="lead-work">
+                <div class="lead-work-label">代表作</div>
+                <div class="lead-work-title">${highlightText(leadWork.title)}</div>
+                <div class="lead-work-author">${highlightText(leadWork.author)}（${highlightText(leadWork.publisher)}）</div>
+              </div>
+              <div class="card-more-row">
+                <span class="card-id">GRIMOIRE #${String(item.id).padStart(2, '0')}</span>
+                <span class="card-more-cta">詳細グリモアを開く →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. FLASHCARD STUDY MODE
+    // =========================================================================
+    function syncFlashcards(filtered) {
+      state.flashcards = [...filtered];
+      if (state.flashIndex >= state.flashcards.length) {
+        state.flashIndex = 0;
+      }
+    }
+
+    function renderFlashcardStage() {
+      const total = state.flashcards.length;
+      const counter = document.getElementById('fcCounter');
+      const bar = document.getElementById('fcProgressBar');
+
+      if (total === 0) {
+        counter.textContent = '0 / 0';
+        bar.style.width = '0%';
+        document.getElementById('fcFrontTerm').textContent = '該当する用語がありません';
+        document.getElementById('fcFrontEn').textContent = 'NO MATCHING TERMS';
+        document.getElementById('fcFrontBadges').innerHTML = '';
+        document.getElementById('fcHintBox').classList.add('hidden');
+        return;
+      }
+
+      const item = state.flashcards[state.flashIndex];
+      const isMastered = state.masteredIds.has(item.id);
+      const chCode = `Ch.${String(item.chapter).padStart(2, '0')} ${item.chapterTitle}`;
+
+      counter.textContent = `${state.flashIndex + 1} / ${total}`;
+      bar.style.width = `${((state.flashIndex + 1) / total) * 100}%`;
+
+      document.getElementById('fcInner').classList.toggle('flipped', state.isFlipped);
+
+      // Front
+      document.getElementById('fcFrontBadges').innerHTML = renderLabelBadgesHtml(item.labels);
+      document.getElementById('fcFrontMastered').classList.toggle('hidden', !isMastered);
+      document.getElementById('fcFrontEn').textContent = item.enTerm;
+      document.getElementById('fcFrontTerm').textContent = item.term;
+
+      const hintBox = document.getElementById('fcHintBox');
+      if (state.showHint) {
+        hintBox.classList.remove('hidden');
+        document.getElementById('fcHintText').textContent = `${chCode} ／ 代表作：${item.works[0].title}（${item.works[0].author}）`;
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      // Back
+      document.getElementById('fcBackChapter').textContent = `Part ${item.part} / ${chCode}`;
+      document.getElementById('fcBackTerm').textContent = item.term;
+      document.getElementById('fcBackEn').textContent = item.enTerm;
+      document.getElementById('fcBackDetail').textContent = item.detail;
+
+      const masterBtn = document.getElementById('fcBackMasterBtn');
+      masterBtn.classList.toggle('active', isMastered);
+      masterBtn.textContent = isMastered ? '✓ 習得済み（解除）' : '☆ 習得済みにする';
+
+      document.getElementById('fcBackWorks').innerHTML = item.works.map(w => `
+        <div class="work-item" style="padding:9px 12px;">
+          <div class="work-item-head">
+            <div>
+              <span class="work-title" style="font-size:13.5px;">${escapeHtml(w.title)}</span>
+              <span class="work-author">${escapeHtml(w.author)}</span>
+            </div>
+            <span class="pub-badge ${detectPublisherClass(w.publisher)}">${escapeHtml(w.publisher)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = !state.isFlipped;
+      document.getElementById('fcInner').classList.toggle('flipped', state.isFlipped);
+    }
+
+    function toggleFlashHint() {
+      state.showHint = !state.showHint;
+      renderFlashcardStage();
+    }
+
+    function nextFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex + 1) % state.flashcards.length;
+      renderFlashcardStage();
+    }
+
+    function prevFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex - 1 + state.flashcards.length) % state.flashcards.length;
+      renderFlashcardStage();
+    }
+
+    function shuffleFlashcards() {
+      if (state.flashcards.length <= 1) return;
+      for (let i = state.flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderFlashcardStage();
+    }
+
+    function toggleMasteredFlashCurrent() {
+      if (state.flashcards.length === 0) return;
+      toggleMastered(state.flashcards[state.flashIndex].id);
+    }
+
+    function openCurrentFlashModal() {
+      if (state.flashcards.length === 0) return;
+      openModal(state.flashcards[state.flashIndex].id);
+    }
+
+    // =========================================================================
+    // 6. GRIMOIRE DETAIL MODAL
+    // =========================================================================
+    function openModal(termId) {
+      const item = FANTASY_TERMS.find(t => t.id === termId);
+      if (!item) return;
+
+      state.activeModalId = termId;
+      const isMastered = state.masteredIds.has(item.id);
+      const chCode = `Ch.${String(item.chapter).padStart(2, '0')} ${item.chapterTitle}`;
+
+      const partBadge = document.getElementById('modalPartBadge');
+      partBadge.className = `ch-badge p${item.part}`;
+      partBadge.textContent = `Part ${item.part}`;
+
+      document.getElementById('modalChapterText').textContent = chCode;
+      document.getElementById('modalTerm').textContent = item.term;
+      document.getElementById('modalEnTerm').textContent = item.enTerm;
+      document.getElementById('modalLabelBadges').innerHTML = renderLabelBadgesHtml(item.labels);
+      document.getElementById('modalDetail').textContent = item.detail;
+      document.getElementById('modalReadingPoint').textContent = item.readingPoint;
+
+      const mBtn = document.getElementById('modalMasterBtn');
+      mBtn.classList.toggle('active', isMastered);
+      mBtn.textContent = isMastered ? '✓ 習得済み' : '☆ 習得済みにする';
+
+      document.getElementById('modalWorksList').innerHTML = item.works.map(w => `
+        <div class="work-item">
+          <div class="work-item-head">
+            <div>
+              <span class="work-title">${escapeHtml(w.title)}</span>
+              <span class="work-author">著：${escapeHtml(w.author)}</span>
+            </div>
+            <span class="pub-badge ${detectPublisherClass(w.publisher)}">${escapeHtml(w.publisher)}</span>
+          </div>
+          <p class="work-note">${escapeHtml(w.note)}</p>
+        </div>
+      `).join('');
+
+      const filtered = getFilteredTerms();
+      const idx = filtered.findIndex(t => t.id === item.id);
+      document.getElementById('modalPositionText').textContent =
+        idx !== -1 ? `${idx + 1} / ${filtered.length}` : `#${item.id} / ${FANTASY_TERMS.length}`;
+
+      document.getElementById('grimoireModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('grimoireModal').classList.remove('open');
+      document.body.style.overflow = '';
+      state.activeModalId = null;
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'grimoireModal') closeModal();
+    }
+
+    function navigateModal(delta) {
+      if (!state.activeModalId) return;
+      const pool = getFilteredTerms();
+      const list = pool.length > 0 ? pool : FANTASY_TERMS;
+      const currentIdx = list.findIndex(t => t.id === state.activeModalId);
+      const nextIdx = currentIdx === -1 ? 0 : (currentIdx + delta + list.length) % list.length;
+      openModal(list[nextIdx].id);
+    }
+
+    function openRandomModal() {
+      const pool = getFilteredTerms();
+      const list = pool.length > 0 ? pool : FANTASY_TERMS;
+      let pick = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && pick.id === state.activeModalId) {
+        pick = list[(list.indexOf(pick) + 1) % list.length];
+      }
+      openModal(pick.id);
+    }
+
+    function toggleMasteredModal() {
+      if (!state.activeModalId) return;
+      toggleMastered(state.activeModalId);
+      const isMastered = state.masteredIds.has(state.activeModalId);
+      const mBtn = document.getElementById('modalMasterBtn');
+      mBtn.classList.toggle('active', isMastered);
+      mBtn.textContent = isMastered ? '✓ 習得済み' : '☆ 習得済みにする';
+    }
+
+    // =========================================================================
+    // 7. USER INTERACTIONS & STATE UPDATES
+    // =========================================================================
+    function toggleMastered(id) {
+      if (state.masteredIds.has(id)) {
+        state.masteredIds.delete(id);
+      } else {
+        state.masteredIds.add(id);
+      }
+      saveMastered(state.masteredIds);
+      renderAll();
+    }
+
+    function handleResetProgressClick() {
+      const btn = document.getElementById('resetProgressBtn');
+      if (!state.isConfirmingReset) {
+        state.isConfirmingReset = true;
+        btn.classList.add('confirming');
+        btn.textContent = 'もう一度クリックで確定';
+        clearTimeout(state.resetConfirmTimer);
+        state.resetConfirmTimer = setTimeout(() => {
+          state.isConfirmingReset = false;
+          btn.classList.remove('confirming');
+          btn.textContent = '習得記録をリセット';
+        }, 3500);
+      } else {
+        clearTimeout(state.resetConfirmTimer);
+        state.isConfirmingReset = false;
+        btn.classList.remove('confirming');
+        btn.textContent = '習得記録をリセット';
+        state.masteredIds.clear();
+        saveMastered(state.masteredIds);
+        renderAll();
+      }
+    }
+
+    function selectPart(partId) {
+      state.selectedPart = partId;
+      if (partId !== 'all') {
+        const valid = new Set(CHAPTERS_META.filter(c => c.part === partId).map(c => c.chapter));
+        for (const ch of state.selectedChapters) {
+          if (!valid.has(ch)) state.selectedChapters.delete(ch);
+        }
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function selectLabel(labelId) {
+      state.selectedLabel = labelId;
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function toggleMasteryFilter(mode) {
+      state.masteryFilter = state.masteryFilter === mode ? 'all' : mode;
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function toggleChapter(chNum) {
+      if (state.selectedChapters.has(chNum)) {
+        state.selectedChapters.delete(chNum);
+      } else {
+        state.selectedChapters.add(chNum);
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function clearChapters() {
+      state.selectedChapters.clear();
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.remove('visible');
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.selectedPart = 'all';
+      state.selectedLabel = 'all';
+      state.masteryFilter = 'all';
+      state.selectedChapters.clear();
+      state.searchQuery = '';
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.remove('visible');
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      state.isFlipped = false;
+      document.getElementById('btnModeList').classList.toggle('active', mode === 'list');
+      document.getElementById('btnModeFlash').classList.toggle('active', mode === 'flashcard');
+      document.getElementById('listViewSection').classList.toggle('hidden', mode !== 'list');
+      document.getElementById('flashcardViewSection').classList.toggle('hidden', mode !== 'flashcard');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. UTILITIES & EVENT LISTENERS
+    // =========================================================================
+    function detectPublisherClass(pub) {
+      if (pub.includes('ハヤカワ') || pub.includes('早川')) return 'hayakawa';
+      if (pub.includes('創元')) return 'sogen';
+      if (pub.includes('評論社') || pub.includes('岩波') || pub.includes('海外') || pub.includes('静山社')) return 'overseas';
+      return 'domestic';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function highlightText(text) {
+      const q = state.searchQuery.trim();
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safe.replace(regex, '<mark class="hl">$1</mark>');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('visible', state.searchQuery.length > 0);
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isModalOpen = document.getElementById('grimoireModal').classList.contains('open');
+
+      if (isModalOpen) {
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') navigateModal(-1);
+        else if (e.key === 'ArrowRight') navigateModal(1);
+        return;
+      }
+
+      if (state.viewMode === 'flashcard' && document.activeElement.id !== 'searchInput') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
