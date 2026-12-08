@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミステリー超入門：ハヤカワ・創元推理文庫＆ミステリー用語 インタラクティブ・ガイド</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', '"Yu Mincho"', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            noirbg: '#0c1017',
+            dossier: '#141a24',
+            brass: '#d4a359',
+            crimson: '#c94a4a',
+            parchment: '#f2efe9',
+            slatemuted: '#9aa4b2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0c1017;
+      color: #f2efe9;
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, rgba(212, 163, 89, 0.10), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% 0%, rgba(201, 74, 74, 0.08), transparent 55%),
+        radial-gradient(circle at 50% 92%, rgba(99, 130, 175, 0.06), transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Classic Library Dossier Grid Overlay */
+    .library-grid {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(212, 163, 89, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 163, 89, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c1017;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232c3d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #36435c;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen library-grid antialiased selection:bg-brass/30 selection:text-amber-100">
+
+  <!-- Sticky Library Dossier Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0c1017]/92 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+
+        <!-- Title & Progress Stats -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold tracking-wider uppercase bg-brass/15 text-brass border border-brass/35">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+                MYSTERY DOSSIER // 3 PARTS · 15 CHAPTERS
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-slatemuted">
+                <span id="headerFilteredCount" class="text-parchment">表示中: 45 / 45</span>
+                <span>•</span>
+                <span id="headerLearnedCount" class="text-brass">読了・習得: 0 / 45 (0%)</span>
+              </span>
+            </div>
+            <h1 class="font-serif text-lg sm:text-2xl font-extrabold tracking-tight text-parchment flex items-center gap-2.5">
+              <svg class="w-6 h-6 text-brass shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <span>ミステリー超入門：ハヤカワ・創元推理文庫＆用語ガイド</span>
+            </h1>
+          </div>
+
+          <!-- Mobile Mode Switcher -->
+          <div class="flex lg:hidden bg-[#141a24] p-1 rounded-xl border border-slate-800 shrink-0">
+            <button id="modeListMobile" onclick="setViewMode('list')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017]">
+              一覧
+            </button>
+            <button id="modeFlashMobile" onclick="setViewMode('flashcard')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment">
+              暗記学習
+            </button>
+          </div>
+        </div>
+
+        <!-- Search, Random Pick & Desktop Mode Switcher -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Live Search Input -->
+          <div class="relative flex-1 sm:w-72 md:w-80 min-w-[210px]">
+            <svg class="w-4 h-4 text-slatemuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="用語・英語名・作品名・著者・文庫レーベル..."
+              class="w-full pl-10 pr-8 py-2 bg-[#141a24] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-parchment placeholder-slate-500 focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass transition-colors"
+            >
+            <button id="clearSearchBtn" onclick="clearSearch()" title="検索をクリア" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slatemuted hover:text-parchment p-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Random Pick Button -->
+          <button onclick="openRandomDossier()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-crimson/15 hover:bg-crimson/25 text-red-300 border border-crimson/40 transition-all active:scale-95">
+            <svg class="w-4 h-4 text-crimson" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+            <span>ランダム1件</span>
+          </button>
+
+          <!-- Desktop Mode Switcher -->
+          <div class="hidden lg:flex bg-[#141a24] p-1 rounded-xl border border-slate-800">
+            <button id="modeListDesktop" onclick="setViewMode('list')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017] shadow">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>一覧・検索ガイド</span>
+            </button>
+            <button id="modeFlashDesktop" onclick="setViewMode('flashcard')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment">
+              <svg class="w-3.5 h-3.5 text-brass" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+              <span>フラッシュカード学習</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Mobile Stats Strip -->
+      <div class="mt-3 space-y-1.5">
+        <div class="flex sm:hidden items-center justify-between text-[11px] font-mono text-slatemuted">
+          <span id="mobileFilteredCount" class="text-parchment">表示中: 45 / 45</span>
+          <span id="mobileLearnedCount" class="text-brass">読了・習得: 0 / 45 (0%)</span>
+        </div>
+        <div class="w-full h-1 bg-slate-800/90 rounded-full overflow-hidden">
+          <div id="globalProgressBar" class="h-full bg-gradient-to-r from-brass via-amber-300 to-crimson transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter Control Deck -->
+    <section class="bg-[#141a24]/90 border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-md space-y-4">
+
+      <!-- Part Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="partTabsContainer">
+          <!-- Rendered via JS -->
+        </div>
+
+        <button onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-slatemuted hover:text-parchment border border-slate-800 hover:border-slate-600 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>条件リセット</span>
+        </button>
+      </div>
+
+      <!-- Label / Status Quick Filter Pills -->
+      <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-slatemuted mr-1 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-brass" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          文庫レーベル・習得状態:
+        </span>
+        <div id="quickPillsContainer" class="flex flex-wrap gap-1.5">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- 15 Chapter Multi-Select Filter Chips -->
+      <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slatemuted">
+            <span class="font-bold text-parchment">カテゴリー（Ch.01〜Ch.15）絞り込み:</span>
+            <span class="ml-1">複数選択可（未選択時は全章表示）</span>
+          </div>
+          <button id="clearChaptersBtn" onclick="clearChapterSelection()" class="hidden text-xs font-bold text-brass hover:text-amber-300 underline underline-offset-2">
+            選択クリア
+          </button>
+        </div>
+        <div id="chapterChipsContainer" class="flex flex-wrap gap-1.5">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Responsive Dossier Card Grid -->
+    <section id="listViewSection" class="space-y-6">
+      <div id="cardsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: Flashcard Study Mode -->
+    <section id="flashcardViewSection" class="hidden">
+      <div class="max-w-3xl mx-auto space-y-5">
+
+        <!-- Flashcard Control Header -->
+        <div class="bg-[#141a24] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brass/15 border border-brass/35 text-brass text-xs font-mono font-bold">
+              STUDY CARD
+            </span>
+            <span id="flashCounterText" class="text-sm font-mono font-bold text-parchment">
+              1 / 45
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFlashcardHint()" id="flashHintBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-amber-300 border border-slate-700 transition-colors">
+              <svg class="w-3.5 h-3.5 text-brass" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              <span>ヒント表示</span>
+            </button>
+            <button onclick="shuffleFlashcards()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-parchment border border-slate-700 transition-colors">
+              <svg class="w-3.5 h-3.5 text-brass" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>シャッフル</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Flashcard Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="flashProgressBar" class="h-full bg-gradient-to-r from-brass via-amber-300 to-crimson transition-all duration-300" style="width: 2%;"></div>
+        </div>
+
+        <!-- 3D Flashcard Stage -->
+        <div id="flashcardStage" class="perspective-1000 min-h-[420px] sm:min-h-[440px] cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="flashcardInner" class="relative w-full min-h-[420px] sm:min-h-[440px] transform-style-3d">
+
+            <!-- Card Front -->
+            <div class="backface-hidden absolute inset-0 bg-[#141a24] border-2 border-slate-700/80 hover:border-brass/60 rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="fcFrontLabelBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-brass/15 text-brass border-brass/35">
+                  ハヤカワ・ミステリ文庫
+                </span>
+                <span id="fcFrontLearnedBadge" class="hidden text-xs font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/35">
+                  ✓ 読了/習得済み
+                </span>
+              </div>
+
+              <div class="my-auto text-center py-6 space-y-3">
+                <p id="fcFrontEn" class="text-xs sm:text-sm font-mono uppercase tracking-widest text-brass">
+                  Locked-Room Lecture
+                </p>
+                <h2 id="fcFrontTerm" class="font-serif text-2xl sm:text-4xl font-extrabold text-parchment leading-snug">
+                  密室講義
+                </h2>
+
+                <!-- Optional Hint Box -->
+                <div id="fcHintBox" class="hidden max-w-md mx-auto mt-4 p-3 rounded-xl bg-[#0c1017]/90 border border-brass/30 text-xs text-slatemuted space-y-1">
+                  <div class="font-bold text-brass">■ 手がかり（カテゴリー＆代表作ヒント）</div>
+                  <div id="fcHintText"></div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slatemuted max-w-md mx-auto pt-2">
+                  このミステリー用語の意味・トリックの構造・代表的な作品と著者を思い浮かべてからカードをめくってください。
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 text-xs font-bold text-brass pt-3 border-t border-slate-800/80">
+                <svg class="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>クリック（または Space キー）で解説と代表作をめくる</span>
+              </div>
+            </div>
+
+            <!-- Card Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#141a24] border-2 border-brass/50 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl overflow-y-auto">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
+                  <div>
+                    <span id="fcBackChapter" class="text-xs font-mono text-slatemuted block">Ch.01 密室・不可能犯罪</span>
+                    <h3 id="fcBackTerm" class="font-serif text-lg sm:text-2xl font-extrabold text-parchment mt-0.5">密室講義</h3>
+                    <span id="fcBackEn" class="text-xs font-mono text-brass">Locked-Room Lecture</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); toggleLearnedFlashcard();" id="fcLearnToggleBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-[#0c1017] text-parchment border-slate-700 hover:border-brass">
+                    ☆ 習得済みにする
+                  </button>
+                </div>
+
+                <div class="space-y-3 text-sm leading-relaxed">
+                  <div class="bg-[#0c1017]/90 rounded-xl p-3.5 border border-slate-800">
+                    <div class="text-xs font-bold text-brass mb-1">■ 用語定義とトリック構造</div>
+                    <p id="fcBackDef" class="text-parchment text-xs sm:text-sm"></p>
+                  </div>
+
+                  <div>
+                    <div class="text-xs font-bold text-red-300 mb-1.5">■ 代表作・文庫レーベル</div>
+                    <div id="fcBackBooks" class="space-y-1.5"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slatemuted pt-3 mt-2 border-t border-slate-800/80">
+                <span>クリックで表に戻る</span>
+                <button onclick="event.stopPropagation(); openCurrentFlashcardDossier();" class="text-brass hover:text-amber-300 font-bold underline">
+                  詳細調書を開く →
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Flashcard Navigation Controls -->
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-[#141a24] hover:bg-slate-800 text-parchment border border-slate-700 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>前の用語</span>
+          </button>
+
+          <button onclick="flipFlashcard()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-brass border border-slate-700 transition-all">
+            表裏を反転
+          </button>
+
+          <button onclick="nextFlashcard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-brass hover:bg-amber-400 text-[#0c1017] shadow-lg shadow-brass/20 transition-all active:scale-95">
+            <span>次の用語</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed Mystery Dossier Modal -->
+  <div id="dossierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-[#0c1017]/85 backdrop-blur-md" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[#141a24] border border-slate-700/90 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-8 space-y-6 relative">
+
+      <!-- Modal Top Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalPartBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border">Part 1</span>
+            <span id="modalChapterLabel" class="text-xs font-mono font-bold text-slatemuted">Ch.01 密室・不可能犯罪</span>
+            <span id="modalLabelBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold border">ハヤカワ・ミステリ文庫</span>
+          </div>
+          <h2 id="modalTitle" class="font-serif text-xl sm:text-3xl font-extrabold text-parchment leading-tight">
+            密室講義
+          </h2>
+          <p id="modalEnTitle" class="text-xs sm:text-sm font-mono text-brass">
+            Locked-Room Lecture
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalLearnToggleBtn" onclick="toggleLearnedInModal()" class="px-3 py-2 rounded-xl text-xs font-bold border transition-all bg-[#0c1017] text-parchment border-slate-700 hover:border-brass">
+            ☆ 読了/習得にする
+          </button>
+          <button onclick="closeDossierModal()" aria-label="閉じる" class="p-2 rounded-xl bg-[#0c1017] hover:bg-slate-800 text-slatemuted hover:text-parchment transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="space-y-5">
+        <!-- 1. Definition & Mechanics -->
+        <div class="bg-[#0c1017]/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brass mb-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>用語定義とトリック構造</span>
+          </div>
+          <p id="modalDefinition" class="text-sm sm:text-base text-parchment leading-relaxed"></p>
+        </div>
+
+        <!-- 2. Literary Context & Reading Tips (Spoiler-Free) -->
+        <div class="bg-[#0c1017]/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300 mb-2">
+            <svg class="w-4 h-4 text-crimson" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>ミステリー史上の意義と読みどころ（ネタバレなし）</span>
+          </div>
+          <p id="modalContext" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- 3. Representative Works -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brass">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>代表作＆文庫レーベル・ガイド</span>
+          </div>
+          <div id="modalBooksList" class="grid grid-cols-1 gap-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+        <div class="flex items-center gap-2">
+          <button onclick="navigateModal(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-parchment border border-slate-700 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>前の用語</span>
+          </button>
+          <button onclick="navigateModal(1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-parchment border border-slate-700 transition-colors">
+            <span>次の用語</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="modalIndexIndicator" class="text-xs font-mono text-slatemuted mr-1">1 / 45</span>
+          <button onclick="closeDossierModal()" class="px-5 py-2 rounded-xl text-xs font-bold bg-brass hover:bg-amber-400 text-[#0c1017] transition-colors">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatemuted">
+    <div>
+      『ミステリー超入門：ハヤカワ・創元推理文庫＆ミステリー用語 インタラクティブ・ガイド』（全3部・15カテゴリー・45用語収録）
+    </div>
+    <div class="font-mono">
+      SHORTCUTS: [ESC] 閉じる / [←][→] 前後移動 / [SPACE] カード反転
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & COMPLETE 45-ITEM MYSTERY DATASET
+    // =========================================================================
+    const STORAGE_KEY = 'mystery_intro_guide_learned_v1';
+
+    const PARTS_CONFIG = {
+      all: {
+        id: 'all',
+        label: 'すべて (45)',
+        shortLabel: 'ALL PARTS',
+        activeClass: 'bg-parchment text-[#0c1017] border-parchment shadow-lg',
+        dotColor: '#f2efe9'
+      },
+      1: {
+        id: 1,
+        label: 'Part 1: 本格・クラシック (15)',
+        shortLabel: 'Part 1 本格・クラシック',
+        activeClass: 'bg-brass text-[#0c1017] border-amber-300 shadow-lg shadow-brass/20',
+        badgeClass: 'bg-brass/15 text-brass border-brass/35',
+        chipActiveClass: 'bg-brass/20 text-amber-200 border-brass',
+        textClass: 'text-brass',
+        dotColor: '#d4a359'
+      },
+      2: {
+        id: 2,
+        label: 'Part 2: ハードボイルド・警察・ノワール (15)',
+        shortLabel: 'Part 2 ハードボイルド・警察・ノワール',
+        activeClass: 'bg-crimson text-white border-red-400 shadow-lg shadow-crimson/25',
+        badgeClass: 'bg-crimson/15 text-red-300 border-crimson/40',
+        chipActiveClass: 'bg-crimson/25 text-red-200 border-crimson',
+        textClass: 'text-red-300',
+        dotColor: '#c94a4a'
+      },
+      3: {
+        id: 3,
+        label: 'Part 3: 叙述・現代・特殊設定 (15)',
+        shortLabel: 'Part 3 叙述・現代・特殊設定',
+        activeClass: 'bg-sky-400 text-[#0c1017] border-sky-300 shadow-lg shadow-sky-500/20',
+        badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
+        chipActiveClass: 'bg-sky-500/20 text-sky-200 border-sky-400',
+        textClass: 'text-sky-300',
+        dotColor: '#38bdf8'
+      }
+    };
+
+    const CHAPTERS_LIST = [
+      { chapter: 1, part: 1, title: '密室・不可能犯罪' },
+      { chapter: 2, part: 1, title: '名探偵とワトスン役' },
+      { chapter: 3, part: 1, title: '論理・フーダニットとフェアプレイ' },
+      { chapter: 4, part: 1, title: 'アリバイ崩しとハウダニット' },
+      { chapter: 5, part: 1, title: '倒叙ミステリとホワイダニット' },
+      { chapter: 6, part: 2, title: 'ハードボイルドと私立探偵' },
+      { chapter: 7, part: 2, title: '警察小説とプロシージャル' },
+      { chapter: 8, part: 2, title: 'ノワールと犯罪小説' },
+      { chapter: 9, part: 2, title: '法廷・リーガルサスペンス' },
+      { chapter: 10, part: 2, title: 'スパイ・謀略とスリラー' },
+      { chapter: 11, part: 3, title: '叙述トリックと信頼できない語り手' },
+      { chapter: 12, part: 3, title: 'サイコ・サスペンスとプロファイリング' },
+      { chapter: 13, part: 3, title: 'コージー・ミステリと日常の謎' },
+      { chapter: 14, part: 3, title: '歴史・時代ミステリ' },
+      { chapter: 15, part: 3, title: '特殊設定・SF融合ミステリ' }
+    ];
+
+    const QUICK_PILLS = [
+      { id: 'all', label: 'すべて' },
+      { id: 'hayakawa', label: 'ハヤカワ系' },
+      { id: 'sogen', label: '創元推理文庫系' },
+      { id: 'unlearned', label: '未習得のみ' },
+      { id: 'learned', label: '習得済みのみ' }
+    ];
+
+    const MYSTERY_ITEMS = [
+      // ==================== PART 1: 本格・クラシック ====================
+      {
+        id: 1, part: 1, chapter: 1, chapterTitle: '密室・不可能犯罪',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '密室講義',
+        enTerm: 'Locked-Room Lecture',
+        definition: '内側から施錠された部屋で起きた殺人事件（密室殺人）のあらゆるトリックを、探偵役が作中で体系的に分類・解説するメタ的趣向。',
+        context: '「密室の王様」ジョン・ディクスン・カーが『三つの棺』第17章でフェル博士に語らせた講義は、その後の密室ミステリーすべての設計図となった。物理的トリックだけでなく、目撃者の錯覚を突く心理的密室の美学を味わうのが醍醐味。',
+        books: [
+          { title: '『三つの棺』', author: 'ジョン・ディクスン・カー', publisher: 'ハヤカワ・ミステリ文庫', note: '作中で有名な「密室講義」が展開される、不可能犯罪ミステリーの不朽の金字塔。' },
+          { title: '『皇帝のかぎ煙草入れ』', author: 'ジョン・ディクスン・カー', publisher: '創元推理文庫', note: '窓越しに目撃された不可能犯罪と、目撃心理の盲点を突くカーの代表作。' }
+        ]
+      },
+      {
+        id: 2, part: 1, chapter: 1, chapterTitle: '密室・不可能犯罪',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'クローズド・サークル（閉鎖空間）',
+        enTerm: 'Closed Circle',
+        definition: '孤島・吹雪の山荘・豪華列車など、外部との連絡や脱出が物理的に絶たれた閉鎖状況で連続殺人が起こるミステリーの王道設定。',
+        context: '容疑者が登場人物全員に限定されるため、探偵と読者が同じ条件で推理できるフェアプレイの舞台装置となる。疑心暗鬼が深まる心理サスペンスと、外部からの助けが来ない緊迫感が絶妙に融合する。',
+        books: [
+          { title: '『そして誰もいなくなった』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: '孤島に招かれた10人が童謡の歌詞通りに一人ずつ消えていく、クローズド・サークルの最高峰。' },
+          { title: '『十角館の殺人』', author: '綾辻行人', publisher: '講談社文庫（新本格の原点）', note: 'クリスティへのオマージュから日本の「新本格ムーブメント」を切り拓いた孤島ミステリー。' }
+        ]
+      },
+      {
+        id: 3, part: 1, chapter: 1, chapterTitle: '密室・不可能犯罪',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫 / ハヤカワ',
+        term: '見立て殺人',
+        enTerm: 'Nursery Rhyme / Theatrical Murder',
+        definition: '童謡（マザーグース）・詩・神話・古典劇などの文言や場面になぞらえて、連続殺人の現場や死体の状況が演出される犯罪手法。',
+        context: '犯人がわざわざ危険を冒して不自然な「見立て」を行う理由そのものが、事件の核心（犯人の隠蔽工作や心理的動機）に直結している点が見どころ。不気味な美学と論理的必然性が交差する。',
+        books: [
+          { title: '『Yの悲劇』', author: 'エラリー・クイーン', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '名優一族の屋敷で起きる連続惨劇と、シェイクスピア的悲劇の構図が絡み合う傑作。' },
+          { title: '『僧正殺人事件』', author: 'S・S・ヴァン・ダイン', publisher: '創元推理文庫', note: 'マザーグースの童謡通りに殺人が予告・実行される見立て殺人の古典的名作。' }
+        ]
+      },
+
+      {
+        id: 4, part: 1, chapter: 2, chapterTitle: '名探偵とワトスン役',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '安楽椅子探偵',
+        enTerm: 'Armchair Detective',
+        definition: '事件現場へ自ら足を運ぶことなく、新聞記事や訪問者の証言・資料だけを聞きながら、自宅の安楽椅子に座ったまま論理のみで真相を解き明かす探偵。',
+        context: 'バロネス・オルツィ『隅の老人』が喫茶店の片隅で紐を結びながら事件を解決するスタイルで確立。行動力よりも純粋な思考と情報の組み合わせだけで謎が解ける知的な快感が凝縮されている。',
+        books: [
+          { title: '『隅の老人』', author: 'バロネス・オルツィ', publisher: '創元推理文庫', note: '事件現場へ一度も行かず、新聞記事と語り手の話だけで警察の盲点を突く安楽椅子探偵の原点。' },
+          { title: '『時の娘』', author: 'ジョセフィン・テイ', publisher: 'ハヤカワ・ミステリ文庫', note: '病院のベッドに寝たきりの警部が、歴史上の悪王リチャード三世の冤罪を資料のみで推理する名作。' }
+        ]
+      },
+      {
+        id: 5, part: 1, chapter: 2, chapterTitle: '名探偵とワトスン役',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫 / ハヤカワ',
+        term: 'ワトスン役',
+        enTerm: 'Watson & Foil',
+        definition: '卓越した頭脳を持つ名探偵の相棒として行動を共にし、事件の記録者・語り手を務めると同時に、読者の疑問を代弁して探偵の推理を引き出す役割。',
+        context: 'アーサー・コナン・ドイルのジョン・H・ワトスン医師に由来。ワトスン役が自分の視点で事実を忠実に記録することで、読者には必要な手がかりが提示されつつ、探偵の最後の閃きまで真相が巧妙に伏せられる。',
+        books: [
+          { title: '『シャーロック・ホームズの冒険』', author: 'アーサー・コナン・ドイル', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '観察と演繹の探偵ホームズと、誠実な語り手ワトスンの黄金コンビを生んだ短編集。' },
+          { title: '『スタイルズ荘の怪事件』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫 / 創元推理文庫', note: 'エルキュール・ポアロと相棒ヘイスティングズ大尉が初登場する記念すべきデビュー作。' }
+        ]
+      },
+      {
+        id: 6, part: 1, chapter: 2, chapterTitle: '名探偵とワトスン役',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '逆説と直観の名探偵',
+        enTerm: 'Paradoxical & Intuitive Detective',
+        definition: '冷徹な科学分析ではなく、人間心理の弱さや信仰・日常の常識の盲点（逆説）を突いて真相を見抜く人間味あふれる探偵像。',
+        context: 'G・K・チェスタトンのブラウン神父は、見た目はずんぐりした平凡な司祭でありながら、懺悔を聞く経験から「人間の罪の心」を誰よりも深く理解している。逆説に満ちた名言と詩的な雰囲気が魅力。',
+        books: [
+          { title: '『ブラウン神父の童心』', author: 'G・K・チェスタトン', publisher: '創元推理文庫', note: '「見えない男」「折れた剣」など、常識を覆す逆説トリックの傑作短編を収録。' },
+          { title: '『十三の謎（火曜クラブ）』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: '村の日常観察から人間の本性を見抜く老婦人ミス・マープルの推理が冴えわたる短編集。' }
+        ]
+      },
+
+      {
+        id: 7, part: 1, chapter: 3, chapterTitle: '論理・フーダニットとフェアプレイ',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: 'フーダニット（犯人当て）',
+        enTerm: 'Whodunit (Who Done It)',
+        definition: '「誰が犯人か（Who done it?）」の解明を最大の主題とする推理小説の中核形式。登場人物の動機・機会・性格分析から真犯人を絞り込む。',
+        context: '黄金期の本格ミステリーでは、登場人物全員に殺人の動機と機会が用意されており、探偵が消去法と心理的プロファイルによって唯一の犯人を指し示すカタルシスが追求された。',
+        books: [
+          { title: '『グリーン家殺人事件』', author: 'S・S・ヴァン・ダイン', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '富豪一族が次々と襲われる邸宅で、名探偵ファイロ・ヴァンスが心理分析から犯人を追い詰める。' },
+          { title: '『ABC殺人事件』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: 'アルファベット順に殺人が続く連続事件の背後に隠された「真の標的」を暴くフーダニットの傑作。' }
+        ]
+      },
+      {
+        id: 8, part: 1, chapter: 3, chapterTitle: '論理・フーダニットとフェアプレイ',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '読者への挑戦状',
+        enTerm: 'Challenge to the Reader',
+        definition: '解決編の直前で作者が作中に介入し、「事件を解くためのすべての手がかりは提示された。犯人は誰か？」と読者に知恵比べを挑む宣言。',
+        context: 'エラリー・クイーンの初期国名シリーズで確立されたフェアプレイ精神の象徴。単なる読み物ではなく、探偵と読者が対等なルールで推理を競う「知的ゲーム」としてのミステリーの楽しさを体現している。',
+        books: [
+          { title: '『ギリシャ棺の謎』', author: 'エラリー・クイーン', publisher: 'ハヤカワ・ミステリ文庫 / 創元推理文庫', note: '二重三重にひっくり返る多重解決と、名高い「読者への挑戦状」が味わえる論理ミステリーの極北。' },
+          { title: '『ローマ帽子の謎』', author: 'エラリー・クイーン', publisher: 'ハヤカワ・ミステリ文庫 / 創元推理文庫', note: '満員の劇場で起きた毒殺事件を巡り、クイーンが初めて読者へ挑戦状を叩きつけたデビュー作。' }
+        ]
+      },
+      {
+        id: 9, part: 1, chapter: 3, chapterTitle: '論理・フーダニットとフェアプレイ',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: 'ノックスの十戒',
+        enTerm: "Knox's Ten Commandments",
+        definition: '1929年にロナルド・ノックスが提唱した探偵小説のフェアプレイ規範。「双子・変装の禁止」「超自然現象の禁止」「探偵自身が犯人であってはならない」等の十箇条。',
+        context: '荒唐無稽なご都合主義を排し、読者が論理的に推理できる土俵を守るためのルールとして愛された。同時に、後世の作家たちがこの「十戒」の隙間をどう鮮やかにすり抜けるかという挑戦の標的にもなった。',
+        books: [
+          { title: '『陸橋殺人事件』', author: 'ロナルド・A・ノックス', publisher: '創元推理文庫', note: '「ノックスの十戒」の提唱者自身が、自らのルールに則って執筆したユーモアと論理の英国本格。' },
+          { title: '『トレント最後の事件』', author: 'E・C・ベントリー', publisher: '創元推理文庫', note: '完全無欠の超人探偵像を覆し、人間的な誤認と多重解決を描いた近代ミステリーの転換点。' }
+        ]
+      },
+
+      {
+        id: 10, part: 1, chapter: 4, chapterTitle: 'アリバイ崩しとハウダニット',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: 'ハウダニット（犯行手段）',
+        enTerm: 'Howdunit (How Done It)',
+        definition: '「いかにして犯行が行われたか（How done it?）」というトリックの物理的・技術的メカニズムの解明を主軸とするミステリー形式。',
+        context: 'アリバイ工作、死体移動、凶器の隠蔽など、一見不可能に思える犯行工程が、些細な物的証拠や時間のズレから精密機械のように解体されていく爽快感が魅力。',
+        books: [
+          { title: '『五匹の赤い鰊』', author: 'ドロシー・L・セイヤーズ', publisher: '創元推理文庫', note: 'スコットランドの芸術家村で起きた画家殺害事件を、6人の容疑者のアリバイと行動分析から解き明かす。' },
+          { title: '『毒入りチョコレート事件』', author: 'アントニイ・バークリー', publisher: '創元推理文庫', note: '「犯罪研究会」の6人のメンバーが同じ事件に対して6通りの異なる推理を披露する多重解決の傑作。' }
+        ]
+      },
+      {
+        id: 11, part: 1, chapter: 4, chapterTitle: 'アリバイ崩しとハウダニット',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫 / ハヤカワ',
+        term: '時刻表・交通網アリバイ',
+        enTerm: 'Timetable & Transit Alibi',
+        definition: '列車・船舶・航空機の発着時刻や貨物輸送の経路を緻密に組み合わせることで築かれた鉄壁のアリバイを、1分の狂いも許さぬ調査で崩す手法。',
+        context: '「アリバイ崩しの巨匠」F・W・クロフツの代表作『樽』では、パリからロンドンへ運ばれた謎の樽の輸送ルートと関係者の行動記録を刑事たちが執念で洗い出し、完璧に見えた工作の破綻を突き止める。',
+        books: [
+          { title: '『樽』', author: 'F・W・クロフツ', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '金貨と遺体が詰められた樽の輸送経路から鉄壁のアリバイを崩す、アリバイ・ミステリーの最高峰。' },
+          { title: '『点と線』', author: '松本清張', publisher: '新潮文庫（日本の社会派・時刻表古典）', note: '東京駅ホームのわずか4分間の空白を巡り、列車時刻表の盲点を突いた日本の国民的ミステリー。' }
+        ]
+      },
+      {
+        id: 12, part: 1, chapter: 4, chapterTitle: 'アリバイ崩しとハウダニット',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '一人二役・替え玉トリック',
+        enTerm: 'Impersonation & Double-Role Trick',
+        definition: '人物の変装や時間の誤認、あるいは複数人の共謀によって「存在しない人物」を作り出したり、被害者と犯人の役割を入れ替えたりするトリック。',
+        context: '乗客全員の証言が完璧に噛み合いすぎてかえって不自然になる構造や、目撃証言の心理的盲点を突くことで、「全員が容疑者であり、誰も単独では実行できない」不可能状況を鮮やかに反転させる。',
+        books: [
+          { title: '『オリエント急行の殺人』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: '豪雪で立ち往生した国際寝台列車で起きた殺人事件を、名探偵ポアロが驚愕の論理で解き明かす不朽の名作。' },
+          { title: '『黄色い部屋の謎』', author: 'ガストン・ルルー', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '若き新聞記者ルールタビーユが密室の謎と変装・替え玉の真相に迫るフランス本格の古典。' }
+        ]
+      },
+
+      {
+        id: 13, part: 1, chapter: 5, chapterTitle: '倒叙ミステリとホワイダニット',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '倒叙ミステリ',
+        enTerm: 'Inverted Detective Story',
+        definition: '物語の冒頭で犯人の犯行のすべてを明かした上で、探偵や刑事がわずかな証拠や心理の綻びから犯人を追い詰めていく過程を描く形式。',
+        context: 'オースティン・フリーマン『歌う白骨』で発明され、後のドラマ『刑事コロンボ』や『古畑任三郎』の原型となった。「いつボロが出るか」という犯人視点のサスペンスと、探偵の観察眼がじわじわと包囲網を狭めるスリルが味わえる。',
+        books: [
+          { title: '『歌う白骨』', author: 'R・オースティン・フリーマン', publisher: '創元推理文庫', note: '冒頭で完全犯罪の現場を描き、法医学者ソーンダイク博士が微細な物証から真相を暴く倒叙の元祖。' },
+          { title: '『クロイドン発12時30分』', author: 'F・W・クロフツ', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '追い詰められた男の完全犯罪計画が、思わぬ歯車の狂いから破綻していく倒叙サスペンスの名作。' }
+        ]
+      },
+      {
+        id: 14, part: 1, chapter: 5, chapterTitle: '倒叙ミステリとホワイダニット',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: 'ホワイダニット（動機の謎）',
+        enTerm: 'Whydunit (Why Done It)',
+        definition: '犯人や手口よりも「なぜそのような不可解な犯罪を犯したのか（Why done it?）」という動機の解明に最大の驚きを置くミステリー形式。',
+        context: '一見すると無意味・奇妙に見える犯罪行為の背後に、人間心理の深淵や歪んだ価値観が隠されている。動機が判明した瞬間、それまでバラバラだった事件の景色が一変する衝撃が最大の魅力。',
+        books: [
+          { title: '『伯母殺人事件』', author: 'リチャード・ハル', publisher: '創元推理文庫', note: '口うるさい伯母の殺害を企てる甥の独白を通じて、皮肉とブラックユーモアたっぷりに心理を描く倒叙・動機劇。' },
+          { title: '『幻の女』', author: 'コーネル・ウールリッチ', publisher: 'ハヤカワ・ミステリ文庫', note: 'アリバイを証明できる唯一の目撃者が消えた男の焦燥と、事件の背後に潜む異様な動機を描くサスペンス。' }
+        ]
+      },
+      {
+        id: 15, part: 1, chapter: 5, chapterTitle: '倒叙ミステリとホワイダニット',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '悪意の心理劇（クライム・サイコロジー）',
+        enTerm: 'Psychological Malice',
+        definition: '物理トリックよりも、平凡な日常に潜む嫉妬・虚栄・憎悪といった人間の悪意が殺意へと膨れ上がっていく心理過程を克明に描く作風。',
+        context: 'フランシス・アイルズ『殺意』は、優柔不断な医師が妻への殺意を抱き実行へと移す過程を冷徹な皮肉とともに描き、英国犯罪小説に心理サスペンスという新領域を切り拓いた。',
+        books: [
+          { title: '『殺意』', author: 'フランシス・アイルズ', publisher: '創元推理文庫', note: '「ある男が妻を殺そうと決意した」という有名な一文から始まる、心理サスペンスの古典的傑作。' },
+          { title: '『レベッカ』', author: 'ダフネ・デュ・モーリア', publisher: '新潮文庫 / ハヤカワ文庫', note: '亡き前妻の影に追い詰められる新妻の心理と、屋敷に隠された秘密を描くゴシック・サスペンスの名作。' }
+        ]
+      },
+
+      // ==================== PART 2: ハードボイルド・警察・ノワール ====================
+      {
+        id: 16, part: 2, chapter: 6, chapterTitle: 'ハードボイルドと私立探偵',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'ハードボイルド文体',
+        enTerm: 'Hardboiled Style',
+        definition: '感情表現や心理描写を極限まで削ぎ落とし、人物の行動・会話・情景の客観的な描写のみを積み重ねることで緊迫感と非情さを表現する文体。',
+        context: 'ダシール・ハメットが『マルタの鷹』で確立。金と暴力が支配する腐敗した都市の中で、私立探偵サム・スペードが感傷に流されず冷徹に生き抜く姿は、近代探偵小説の革命となった。',
+        books: [
+          { title: '『マルタの鷹』', author: 'ダシール・ハメット', publisher: 'ハヤカワ・ミステリ文庫', note: '黄金の鷹の像を巡る裏切りと駆け引きを、徹底した客観描写で描いたハードボイルドの金字塔。' },
+          { title: '『血の収穫』', author: 'ダシール・ハメット', publisher: 'ハヤカワ・ミステリ文庫', note: 'ギャングに支配された町「ポイズンヴィル」を探偵コンチネンタル・オプが内側から浄化していく非情の傑作。' }
+        ]
+      },
+      {
+        id: 17, part: 2, chapter: 6, chapterTitle: 'ハードボイルドと私立探偵',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'タフガイと騎士道精神',
+        enTerm: 'Private Eye Chivalry',
+        definition: '「タフでなければ生きていけない。優しくなければ生きている資格がない」という倫理観のもと、権力に屈せず弱者や友情のために孤高を貫く探偵像。',
+        context: 'レイモンド・チャンドラーの私立探偵フィリップ・マーロウは、詩的で機知に富んだ比喩（シミリ）を操り、大富豪の腐敗や警察の圧力に抗って「汚れた街を歩く潔白な男」の美学を体現した。',
+        books: [
+          { title: '『ロング・グッドバイ』', author: 'レイモンド・チャンドラー', publisher: 'ハヤカワ・ミステリ文庫', note: '友との信義を貫くマーロウの孤独と哀愁を描き、ハードボイルドを文学の高みへ押し上げた最高傑作。' },
+          { title: '『大いなる眠り』', author: 'レイモンド・チャンドラー', publisher: 'ハヤカワ・ミステリ文庫', note: '老将軍の依頼から始まるロサンゼルスの闇の連鎖を描く、フィリップ・マーロウ初登場の長編。' }
+        ]
+      },
+      {
+        id: 18, part: 2, chapter: 6, chapterTitle: 'ハードボイルドと私立探偵',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫 / ハヤカワ',
+        term: '家族の過去と精神分析捜査',
+        enTerm: 'Generational Trauma Eye',
+        definition: '事件の背景にある「親子・家族の過去の秘密やトラウマ」を精神分析医のように掘り起こし、現在の犯罪と結びつけて解き明かす私立探偵小説。',
+        context: 'ロス・マクドナルドのリュウ・アーチャーシリーズは、拳銃よりも「人々の告白に耳を傾ける姿勢」によって、カリフォルニアの陽光の下に隠された家族の悲劇を浮かび上がらせた。',
+        books: [
+          { title: '『動く標的』', author: 'ロス・マクドナルド', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '富豪失踪事件の捜査を通じて、人間の心の傷と家族の秘密に迫るリュウ・アーチャー第1作。' },
+          { title: '『さむけ』', author: 'ロス・マクドナルド', publisher: 'ハヤカワ・ミステリ文庫', note: '新婚妻の失踪から30年前の過去へと遡り、驚愕の真相へ至る心理ハードボイルドの最高峰。' }
+        ]
+      },
+
+      {
+        id: 19, part: 2, chapter: 7, chapterTitle: '警察小説とプロシージャル',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'ポリス・プロシージャル（警察捜査小説）',
+        enTerm: 'Police Procedural',
+        definition: '超人的な私立探偵ではなく、複数の刑事たちがチームを組み、聞き込み・鑑識・鑑査報告書など現実の警察組織の手続き（プロシージャ）で事件を追う小説。',
+        context: 'エド・マクベインの「87分署シリーズ」は、作中に実際の捜査報告書や指紋カードを挿入する手法で、大都市の日常として発生する複数の事件を同時並行で処理する刑事たちの群像劇を確立した。',
+        books: [
+          { title: '『警官嫌い』', author: 'エド・マクベイン', publisher: 'ハヤカワ・ミステリ文庫', note: '警官ばかりが狙撃される連続事件に87分署の刑事たちが総力戦で挑む、警察小説の記念碑的第1作。' },
+          { title: '『キングの身代金』', author: 'エド・マクベイン', publisher: 'ハヤカワ・ミステリ文庫', note: '黒澤明監督『天国と地獄』の原作。誘拐犯の誤算と刑事たちの執念の捜査を描く緊迫の名作。' }
+        ]
+      },
+      {
+        id: 20, part: 2, chapter: 7, chapterTitle: '警察小説とプロシージャル',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫系',
+        term: '社会派警察群像劇（北欧ミステリの源流）',
+        enTerm: 'Social Police Procedural',
+        definition: '犯罪を個人の異常性ではなく「福祉国家や現代社会の歪みが生み出す病理」として捉え、刑事たちの日常と社会批判を融合させた警察小説。',
+        context: 'スウェーデンのマイ・シューヴァル＆ペール・ヴァールー夫妻による「マルティン・ベックシリーズ」は、胃痛持ちの中年刑事の地道な捜査を通じて北欧社会の裏面を照らし、現代北欧ミステリー隆盛の礎となった。',
+        books: [
+          { title: '『笑う警官』', author: 'マイ・シューヴァル＆ペール・ヴァールー', publisher: 'ハヤカワ・ミステリ文庫（旧版）/ 角川文庫', note: '雨の夜のバス車内大量射殺事件の謎をマルティン・ベック班が追う、アメリカ探偵作家クラブ賞受賞作。' },
+          { title: '『ミレニアム1 ドラゴン・タトゥーの女』', author: 'スティーグ・ラーソン', publisher: 'ハヤカワ・ミステリ文庫', note: 'シューヴァル＆ヴァールーの系譜を受け継ぎ、社会悪と一族の失踪事件を暴く世界的ベストセラー。' }
+        ]
+      },
+      {
+        id: 21, part: 2, chapter: 7, chapterTitle: '警察小説とプロシージャル',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'コールドケース捜査（未解決事件）',
+        enTerm: 'Cold Case Investigation',
+        definition: '捜査が打ち切られた数年〜数十年前の未解決事件（コールドケース）を、過去の調書の再検証や新たなDNA鑑定・地道な再聴取によって掘り起こす捜査小説。',
+        context: 'マイクル・コナリーのハリー・ボッシュシリーズは、「誰もが大切か、誰も大切でないか（Everybody counts or nobody counts）」という信念のもと、忘れられた被害者の声を現代に蘇らせる熱い捜査劇を描く。',
+        books: [
+          { title: '『ブラック・エコー』', author: 'マイクル・コナリー', publisher: 'ハヤカワ・ミステリ文庫', note: 'ベトナム戦争の記憶とロサンゼルスの銀行強盗事件が交錯する、刑事ハリー・ボッシュ第1作。' },
+          { title: '『エンジェルズ・フライト』', author: 'マイクル・コナリー', publisher: 'ハヤカワ・ミステリ文庫', note: 'ケーブルカー内の殺人事件から過去の未解決事件と市警内部の闇へ切り込む現代警察小説の傑作。' }
+        ]
+      },
+
+      {
+        id: 22, part: 2, chapter: 8, chapterTitle: 'ノワールと犯罪小説',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'ノワール小説（暗黒小説）',
+        enTerm: 'Noir Fiction',
+        definition: '名探偵による秩序の回復ではなく、欲望・裏切り・宿命に囚われた加害者や転落者の視点から、救いのない破滅への坂道を描く犯罪小説。',
+        context: 'ジェームズ・M・ケイン『郵便配達は二度ベルを鳴らす』は、流れ者と人妻の共謀殺人から疑心暗鬼と破滅へと転がり落ちる情念をスピーディな文体で描き、フィルム・ノワールにも絶大な影響を与えた。',
+        books: [
+          { title: '『郵便配達は二度ベルを鳴らす』', author: 'ジェームズ・M・ケイン', publisher: 'ハヤカワ・ミステリ文庫', note: '愛欲と殺意に駆られた男女の転落を容赦なく描いた、アメリカン・ノワールの古典的傑作。' },
+          { title: '『おれの中の殺し屋』', author: 'ジム・トンプスン', publisher: '扶桑社ミステリー / ハヤカワ系ノワール', note: '温厚な保安官助手の仮面の裏に潜む冷酷な狂気を一人称で描く、暗黒小説の極北。' }
+        ]
+      },
+      {
+        id: 23, part: 2, chapter: 8, chapterTitle: 'ノワールと犯罪小説',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'ファム・ファタール（運命の女）',
+        enTerm: 'Femme Fatale',
+        definition: '男を抗いがたい魅力で虜にし、犯罪・裏切り・破滅へと導く謎めいた魔性の女性キャラクター。ノワール小説・映画の象徴的アイコン。',
+        context: '夜の闇と霧の中で男を破滅へ誘う存在として描かれる一方、男の欲望や自己欺瞞を映し出す鏡としても機能する。コーネル・ウールリッチの叙情的なサスペンスでは、夜の街を彷徨う謎の女が運命の歯車を狂わせる。',
+        books: [
+          { title: '『幻の女』', author: 'コーネル・ウールリッチ', publisher: 'ハヤカワ・ミステリ文庫', note: '奇妙な帽子を被った謎の女との一夜が、男の人生を死刑台へと追い詰めていくサスペンスの金字塔。' },
+          { title: '『深夜の告白』', author: 'ジェームズ・M・ケイン', publisher: 'ハヤカワ・ミステリ文庫', note: '保険外交員が人妻に誘惑されて完全犯罪の保険金殺人に手を染める、ファム・ファタール小説の代表作。' }
+        ]
+      },
+      {
+        id: 24, part: 2, chapter: 8, chapterTitle: 'ノワールと犯罪小説',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'ケイパー小説（強奪計画劇）',
+        enTerm: 'Caper Story',
+        definition: '犯罪者たちのプロフェッショナル集団が、綿密な計画と奇抜なアイデアで美術館の秘宝や銀行金庫の強奪に挑み、予想外のトラブルを切り抜ける犯罪娯楽小説。',
+        context: 'ドナルド・E・ウェストレイクの「ドートマンダーシリーズ」は、綿密すぎる強盗計画が毎回思いがけない不運と間抜けなアクシデントで台無しになり、盗んだ獲物を何度も盗み直す羽目になるユーモア・ケイパーの最高峰。',
+        books: [
+          { title: '『ホット・ロック』', author: 'ドナルド・E・ウェストレイク', publisher: 'ハヤカワ・ミステリ文庫', note: '博物館の宝石を盗み出す計画が思わぬトラブル続きで迷走する、軽妙洒脱なケイパー小説の傑作。' },
+          { title: '『アスファルト・ジャングル』', author: 'W・R・バーネット', publisher: 'ハヤカワ・ミステリ文庫', note: '宝石強盗団の綿密な計画と、人間の欲望による崩壊を描いたシリアス・ケイパーの原点。' }
+        ]
+      },
+
+      {
+        id: 25, part: 2, chapter: 9, chapterTitle: '法廷・リーガルサスペンス',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '法廷トリック（反対尋問の逆転劇）',
+        enTerm: 'Courtroom Twist',
+        definition: '法廷での証人尋問や証拠提出のルールを逆手に取り、弁護士が鋭い反対尋問によって真犯人の嘘を暴き、劇的な逆転無罪を勝ち取る手法。',
+        context: '弁護士出身の作家E・S・ガードナーが生んだペリー・メイスンは、法廷の場で証人の記憶の矛盾や証拠品のすり替えを鮮やかに突き、真犯人に自白させるカタルシスで世界中の読者を熱狂させた。',
+        books: [
+          { title: '『ビロードの爪』', author: 'E・S・ガードナー', publisher: 'ハヤカワ・ミステリ文庫', note: '無実の依頼人を守るためなら法廷戦術の限界に挑む弁護士ペリー・メイスン記念すべき第1作。' },
+          { title: '『義眼殺人事件』', author: 'E・S・ガードナー', publisher: 'ハヤカワ・ミステリ文庫', note: 'メイスン弁護士の機転と法廷での逆転劇が最高潮に達する代表作の一つ。' }
+        ]
+      },
+      {
+        id: 26, part: 2, chapter: 9, chapterTitle: '法廷・リーガルサスペンス',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '状況証拠と合理的な疑い',
+        enTerm: 'Circumstantial Evidence & Reasonable Doubt',
+        definition: '被告人に不利な状況証拠がすべて揃った絶体絶命の裁判で、陪審員に「合理的な疑い」を抱かせる決定的な証言や手紙が法廷を覆す構造。',
+        context: 'アガサ・クリスティ『検察側の証人』は、容疑者の無実を証明できる唯一の証人である妻が、あろうことか検察側の証人として夫に不利な証言を始める衝撃の展開から、二重三重のどんでん返しへと雪崩れ込む。',
+        books: [
+          { title: '『検察側の証人』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: '法廷サスペンスの最高峰として名高い表題作ほか、クリスティの技巧が冴える傑作短編集。' },
+          { title: '『評決のとき』', author: 'ジョン・グリシャム', publisher: '新潮文庫（現代リーガル・スリラーの旗手）', note: '陪審員制度と司法の正義を巡る緊迫の法廷攻防を描いた現代リーガルサスペンスの代表作。' }
+        ]
+      },
+      {
+        id: 27, part: 2, chapter: 9, chapterTitle: '法廷・リーガルサスペンス',
+        labelGroup: 'other', primaryLabel: '現代法廷古典（文春文庫等）',
+        term: '検察・弁護の心理戦（リーガル・スリラー）',
+        enTerm: 'Legal Thriller',
+        definition: '事件を捜査する側の検事自身が殺人容疑で起訴されるなど、法手続きの専門知識と人間関係の愛憎が絡み合う現代の法廷サスペンス。',
+        context: '現役弁護士スコット・トゥローによる『推定無罪』は、緻密な法廷描写と「被告人は本当に無実なのか？」という最後まで揺れ動く心理サスペンスを融合させ、現代リーガル・スリラーの黄金時代を切り拓いた。',
+        books: [
+          { title: '『推定無罪』', author: 'スコット・トゥロー', publisher: '文春文庫（現代リーガル・スリラー古典）', note: '同僚の女性検事殺害容疑で起訴された首席検事補の法廷闘争と衝撃の結末を描く不朽の名作。' },
+          { title: '『リンカーン弁護士』', author: 'マイクル・コナリー', publisher: '講談社文庫（ハヤカワと並ぶ人気シリーズ）', note: '高級車リンカーンの後部座席を事務所にする弁護士が、依頼人の無実と真の悪意に翻弄される法廷劇。' }
+        ]
+      },
+
+      {
+        id: 28, part: 2, chapter: 10, chapterTitle: 'スパイ・謀略とスリラー',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'リアリズム諜報小説（アンチ・007）',
+        enTerm: 'Espionage Realism',
+        definition: '派手な銃撃戦やスーパー兵器を排し、地味な官僚機構・情報分析・心理的駆け引き・倫理的葛藤としてスパイの世界をリアルに描く諜報小説。',
+        context: '元英国情報部員ジョン・ル・カレは、東西冷戦のベルリンの壁を舞台に、西側と東側の情報機関が仕掛けた冷酷な二重三重の謀略を『寒い国から帰ってきたスパイ』で描き、スパイ小説を純文学の域へと昇華させた。',
+        books: [
+          { title: '『寒い国から帰ってきたスパイ』', author: 'ジョン・ル・カレ', publisher: 'ハヤカワ・ミステリ文庫', note: '冷戦下のベルリンを舞台に、ベテラン工作員リーマスが仕組まれた罠の深淵へ落ちていく諜報小説の最高峰。' },
+          { title: '『エニグマ奇襲指令』', author: 'ジャック・ヒギンズ', publisher: 'ハヤカワ文庫NV', note: '第二次大戦下の緊迫した作戦行動を描く冒険・謀略スリラーの代表作。' }
+        ]
+      },
+      {
+        id: 29, part: 2, chapter: 10, chapterTitle: 'スパイ・謀略とスリラー',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '二重スパイ・モール（もぐら）',
+        enTerm: 'Double Agent / Mole',
+        definition: '敵国の情報機関に長年潜伏し、組織の最高幹部にまで昇りつめて機密を流し続ける二重スパイ（もぐら）を、組織内部の証拠から炙り出す諜報ミステリー。',
+        context: 'ジョン・ル・カレ『ティンカー、テイラー、ソルジャー、スパイ』は、英国情報部（サーカス）のトップ4人の中に潜むソ連の「もぐら」を、引退した老諜報員ジョージ・スマイリーが静かな執念で突き止める論理と哀愁の傑作。',
+        books: [
+          { title: '『ティンカー、テイラー、ソルジャー、スパイ』', author: 'ジョン・ル・カレ', publisher: 'ハヤカワ・ミステリ文庫', note: '英国情報部中枢に潜む二重スパイを炙り出すスマイリー三部作第1作。諜報小説と本格推理の見事な融合。' },
+          { title: '『針の眼』', author: 'ケン・フォレット', publisher: 'ハヤカワ文庫NV', note: 'ノルマンディー上陸作戦の極秘情報を握ったドイツの冷酷なスパイと追っ手の死闘を描くサスペンス。' }
+        ]
+      },
+      {
+        id: 30, part: 2, chapter: 10, chapterTitle: 'スパイ・謀略とスリラー',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'マクガフィン（物語を動かす装置）',
+        enTerm: 'MacGuffin',
+        definition: '登場人物たちが命懸けで奪い合う秘密の設計図・暗号・マイクロフィルムなどの重要アイテムでありながら、物語の本質は人間ドラマやサスペンスにある装置。',
+        context: 'アルフレッド・ヒッチコックが広めた概念。グレアム・グリーン『第三の男』では、戦後ウィーンの闇市を舞台に、親友の死の謎を追ううちに浮かび上がる「第三の男」の存在と友情・裏切りの選択が深く胸を打つ。',
+        books: [
+          { title: '『第三の男』', author: 'グレアム・グリーン', publisher: 'ハヤカワ・ミステリ文庫', note: '占領下のウィーンの地下水道と大観覧車を舞台に、友の正体と正義の在り方を問う不朽のサスペンス。' },
+          { title: '『三十九階段』', author: 'ジョン・バカン', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '無実の罪を着せられた男が暗号「三十九階段」の謎を抱えてスコットランドを逃亡するスリラーの原点。' }
+        ]
+      },
+
+      // ==================== PART 3: 叙述・現代・特殊設定 ====================
+      {
+        id: 31, part: 3, chapter: 11, chapterTitle: '叙述トリックと信頼できない語り手',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '信頼できない語り手',
+        enTerm: 'Unreliable Narrator',
+        definition: '物語を語る一人称の主人公や記録者が、意図的な隠蔽・記憶違い・偏見によって事実を歪めて語ることで、読者の認識をミスリードする文学技法。',
+        context: 'アガサ・クリスティ『アクロイド殺し』は、語り手の記録に嘘は一言も書かれていないにもかかわらず、決定的な事実だけを伏せることでミステリー史上最大の衝撃をもたらした。読後に最初から読み返したくなる魔法。',
+        books: [
+          { title: '『アクロイド殺し』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: 'ミステリー史を塗り替えた伝説の技巧作。必ずネタバレを一切踏まずに読むべき必読書。' },
+          { title: '『赤い館の秘密』', author: 'A・A・ミルン', publisher: '創元推理文庫 / ハヤカワ・ミステリ文庫', note: '『くまのプーさん』の作者による、軽妙な語り口の裏に巧妙な視線誘導を仕掛けた英国本格の傑作。' }
+        ]
+      },
+      {
+        id: 32, part: 3, chapter: 11, chapterTitle: '叙述トリックと信頼できない語り手',
+        labelGroup: 'other', primaryLabel: '内外の叙述トリック名作',
+        term: '叙述トリック',
+        enTerm: 'Narrative Trick',
+        definition: '登場人物の行動ではなく、文章の記述方法・視点の切り替え・時系列の配置など「語り方（テキストの構造）」そのものによって読者に誤認させるトリック。',
+        context: '登場人物の性別・年齢・人数・時間軸などをあえて明示せず、読者の思い込み（バイアス）を利用する。ラスト数行のたった一文で、それまで読んでいた物語全体の意味がオセロのように反転する快感がある。',
+        books: [
+          { title: '『イニシエーション・ラブ』', author: '乾くるみ', publisher: '文春文庫（日本叙述トリックの代表作）', note: '80年代の甘酸っぱい恋愛小説が、最後の一行で戦慄のミステリーへと変貌する大ヒット作。' },
+          { title: '『殺戮にいたる病』', author: '我孫子武丸', publisher: '講談社文庫（叙述トリックの金字塔）', note: 'シリアルキラーの視点と刑事の視点が交錯し、読者の先入観を鮮やかに覆す日本ミステリーの名作。' }
+        ]
+      },
+      {
+        id: 33, part: 3, chapter: 11, chapterTitle: '叙述トリックと信頼できない語り手',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: 'メタ・ミステリ（作中作の謎解き）',
+        enTerm: 'Meta-Mystery',
+        definition: '「推理小説の原稿や出版そのもの」が事件の鍵を握り、作中作のミステリーと現実の殺人事件が鏡合わせのように呼応する二重構造のミステリー。',
+        context: 'アンソニー・ホロヴィッツ『カササギ殺人事件』は、人気ミステリー作家の遺作原稿「最終章だけが欠落している」という謎を編集者が追うことで、1950年代英国本格の作中作と現代の事件が二重のフーダニットとして完結する。',
+        books: [
+          { title: '『カササギ殺人事件』', author: 'アンソニー・ホロヴィッツ', publisher: '創元推理文庫', note: '作中作の古典本格ミステリーと現実の編集者による捜査が二重に絡み合う、現代最高のメタ・ミステリ。' },
+          { title: '『ヨルガオ殺人事件』', author: 'アンソニー・ホロヴィッツ', publisher: '創元推理文庫', note: '『カササギ殺人事件』の続編。過去のベストセラー小説に隠された暗号と現実の失踪事件を解く二重長編。' }
+        ]
+      },
+
+      {
+        id: 34, part: 3, chapter: 12, chapterTitle: 'サイコ・サスペンスとプロファイリング',
+        labelGroup: 'other', primaryLabel: '新潮文庫 / 現代サイコ古典',
+        term: 'プロファイリング捜査',
+        enTerm: 'Criminal Profiling',
+        definition: '犯行現場に残された手口・死体の状況・遺留品から犯人の性格・年齢・生活環境・心理状態を行動科学的に分析し、犯人像を絞り込む捜査手法。',
+        context: 'トマス・ハリス『羊たちの沈黙』は、FBI訓練生クラリスが獄中の天才精神科医ハンニバル・レクター博士の助言を得て連続殺人鬼バッファロー・ビルを追う心理対決を描き、プロファイリング小説ブームを巻き起こした。',
+        books: [
+          { title: '『羊たちの沈黙』', author: 'トマス・ハリス', publisher: '新潮文庫', note: 'レクター博士とFBI訓練生クラリスの息詰まる心理戦を描いた、サイコ・サスペンスの金字塔。' },
+          { title: '『ボーン・コレクター』', author: 'ジェフリー・ディーヴァー', publisher: '文春文庫（ハヤカワと並ぶ現代サスペンス）', note: 'ベッドから動けない天才科学捜査官リンカーン・ライムが現場の微細証拠から連続殺人鬼の次の一手を読む。' }
+        ]
+      },
+      {
+        id: 35, part: 3, chapter: 12, chapterTitle: 'サイコ・サスペンスとプロファイリング',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '交換殺人・心理的支配',
+        enTerm: 'Exchange Murder & Psychological Manipulation',
+        definition: '互いに面識のない二人がそれぞれの「殺したい相手」を交換して殺害することで、動機なき完全犯罪を成立させようとする心理サスペンス。',
+        context: 'パトリシア・ハイスミス『見知らぬ乗客』は、列車で偶然出会った男から交換殺人を持ちかけられた建築家が、相手が勝手に自分の妻を殺害したことで破滅の共犯関係へと引きずり込まれる恐怖を冷徹に描いた。',
+        books: [
+          { title: '『見知らぬ乗客』', author: 'パトリシア・ハイスミス', publisher: '創元推理文庫 / 河出文庫', note: 'ヒッチコック映画の原作としても有名な、交換殺人と罪悪感の心理的浸食を描くサスペンスの古典。' },
+          { title: '『太陽がいっぱい』', author: 'パトリシア・ハイスミス', publisher: '河出文庫 / 創元系犯罪小説', note: '他人の人生と身分を乗っ取ろうとする青年トム・リプリーの冷酷な心理を描くクライム・ノベルの傑作。' }
+        ]
+      },
+      {
+        id: 36, part: 3, chapter: 12, chapterTitle: 'サイコ・サスペンスとプロファイリング',
+        labelGroup: 'other', primaryLabel: '小学館文庫 / 現代ノワール',
+        term: 'ドメスティック・ノワール（家庭内暗黒小説）',
+        enTerm: 'Domestic Noir',
+        definition: '密室や孤島ではなく「結婚生活・家族・夫婦の寝室」という最も親密な空間を舞台に、互いの秘密や嘘が暴かれていく現代心理サスペンス。',
+        context: 'ギリアン・フリン『ゴーン・ガール』は、結婚5周年記念日に失踪した妻と疑惑を向けられる夫の「交互の日記・視点」を通じて、現代メディアの狂気と夫婦間の恐るべき心理戦を描き世界的社会現象となった。',
+        books: [
+          { title: '『ゴーン・ガール』', author: 'ギリアン・フリン', publisher: '小学館文庫', note: '夫と妻の食い違う証言が中盤で劇的に反転する、現代ドメスティック・ノワールの決定版。' },
+          { title: '『ガール・オン・ザ・トレイン』', author: 'ポーラ・ホーキンズ', publisher: '講談社文庫', note: '通勤電車の車窓から理想の夫婦を眺めていた女性の記憶の空白が、失踪事件の核心へと繋がる心理劇。' }
+        ]
+      },
+
+      {
+        id: 37, part: 3, chapter: 13, chapterTitle: 'コージー・ミステリと日常の謎',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'コージー・ミステリ（心地よい謎解き）',
+        enTerm: 'Cozy Mystery',
+        definition: '残虐な暴力描写や暗い世相を避け、小さな村・書店員・お菓子作り・猫などの温かいコミュニティを舞台にアマチュア探偵が謎を解くミステリー。',
+        context: '「コージー（居心地の良い）」の名の通り、お茶や紅茶を楽しみながら安心してパズルのような推理を味わえるジャンル。アガサ・クリスティのミス・マープルシリーズがその永遠のモデルとなっている。',
+        books: [
+          { title: '『火曜クラブ』', author: 'アガサ・クリスティ', publisher: 'ハヤカワ・ミステリ文庫', note: '村のサロンに集まった人々が語る未解決の謎を、ミス・マープルが編み物をしながら鮮やかに解く名短編集。' },
+          { title: '『猫は手がかりを読む』', author: 'リリアン・J・ブラウン', publisher: 'ハヤカワ・ミステリ文庫', note: 'シャム猫ココと元新聞記者クィレランが田舎町で事件を解決する、愛猫家必読のコージー人気シリーズ。' }
+        ]
+      },
+      {
+        id: 38, part: 3, chapter: 13, chapterTitle: 'コージー・ミステリと日常の謎',
+        labelGroup: 'sogen', primaryLabel: '創元推理文庫',
+        term: '日常の謎（殺人なきミステリー）',
+        enTerm: 'Everyday Mystery',
+        definition: '殺人事件や凶悪犯罪は一切起こらず、「なぜその本が棚から消えたのか」「友人の不可解な言動の理由は何か」といった日常の小さな違和感を論理で解くジャンル。',
+        context: '北村薫『空飛ぶ馬』は、落語家の円紫さんと女子大生の「私」の会話を通じて、日常に潜む人の心の優しさや切ない秘密を推理で解き明かし、日本のミステリー史に「日常の謎」という豊かな水脈を開いた。',
+        books: [
+          { title: '『空飛ぶ馬』', author: '北村薫', publisher: '創元推理文庫', note: '殺人事件の代わりに言葉と日常の謎を端正な文章で解き明かす、「日常の謎」ジャンルの記念碑的傑作。' },
+          { title: '『氷菓』', author: '米澤穂信', publisher: '角川文庫（古典部シリーズ）', note: '省エネ主義の高校生・折木奉太郎が学園の日常に潜む謎と過去の文化祭の秘密を鮮やかに解き明かす名作。' }
+        ]
+      },
+      {
+        id: 39, part: 3, chapter: 13, chapterTitle: 'コージー・ミステリと日常の謎',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: 'シニア・アマチュア探偵団',
+        enTerm: 'Senior Citizen Sleuths',
+        definition: '退職後のシニア世代や高齢者施設の入居者たちが、元諜報員・元看護師・元労働組合活動家といった人生経験とネットワークを活かして事件を解決する現代トレンド。',
+        context: 'リチャード・オスマン『木曜殺人クラブ』は、英国の高級老人ホームに暮らす平均年齢70代後半の4人組が毎週木曜に未解決事件を研究するうちに本物の殺人事件に挑む、ユーモアと温かさに満ちた世界的ヒット作。',
+        books: [
+          { title: '『木曜殺人クラブ』', author: 'リチャード・オスマン', publisher: 'ハヤカワ・ミステリ文庫', note: '警察も舌を巻く知恵と人生経験で難事件に挑むシニア4人組を描き、英国で記録的ベストセラーとなった傑作。' },
+          { title: '『予告された殺人の記録（老婦人の探偵譚）』', author: 'ドロシー・ギルマン（『おばちゃまは飛び入りスパイ』）', publisher: '集英社文庫 / ハヤカワ系コージー', note: '好奇心旺盛な老婦人ミセス・ポリファックスがCIAの諜報員として活躍する痛快コージーシリーズ。' }
+        ]
+      },
+
+      {
+        id: 40, part: 3, chapter: 14, chapterTitle: '歴史・時代ミステリ',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '修道院・中世ミステリ',
+        enTerm: 'Medieval Monastic Mystery',
+        definition: '現代の科学捜査（指紋・DNA鑑定）が存在しない中世ヨーロッパの修道院や街を舞台に、薬草学・観察眼・人間理解のみで事件を解決する歴史ミステリー。',
+        context: 'エリス・ピーターズ『修道士カドフェルの出現』は、十字軍従軍の過去を持つ薬草師の修道士カドフェルが、12世紀イングランドの内乱の時代の中で、罪を犯した若者たちの救済と真相究明に奔走する温かな傑作シリーズ。',
+        books: [
+          { title: '『修道士カドフェルの出現』', author: 'エリス・ピーターズ', publisher: 'ハヤカワ・ミステリ文庫', note: '中世シュルーズベリー修道院を舞台に、薬草の知識と深い人間愛で謎を解く歴史ミステリーの不朽のシリーズ第1作。' },
+          { title: '『緋色の迷宮』', author: 'ローラ・ジョー・ローランド', publisher: 'ハヤカワ・ミステリ文庫', note: '江戸時代の日本を舞台に、与力・佐野一郎が将軍家の陰謀と連続殺人に挑む海外発・時代ミステリー。' }
+        ]
+      },
+      {
+        id: 41, part: 3, chapter: 14, chapterTitle: '歴史・時代ミステリ',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ・ミステリ文庫',
+        term: '歴史の空白の推理（ヒストリカル・リビジョン）',
+        enTerm: 'Historical Revision Mystery',
+        definition: '誰もが教科書で知っている歴史上の定説や「悪人の伝説」に対し、同時代の一次史料や人物の動機を推理小説の手法で再検証して定説を覆す作品。',
+        context: 'ジョセフィン・テイ『時の娘』は、「ロンドン塔で二人の幼い王子を殺害した稀代の悪王リチャード三世」というシェイクスピア以来の通説に疑問を抱いた病床の警部が、歴史の勝者が作ったプロパガンダを論理で解体していく知的興奮の名作。',
+        books: [
+          { title: '『時の娘』', author: 'ジョセフィン・テイ', publisher: 'ハヤカワ・ミステリ文庫', note: '英国推理作家協会（CWA）が「史上最高のミステリー第1位」に選出した、歴史推理の絶対的クラシック。' },
+          { title: '『フランチャイズ事件』', author: 'ジョセフィン・テイ', publisher: 'ハヤカワ・ミステリ文庫', note: '18世紀に実際に起きた謎の少女監禁事件を現代の英国田舎町に置き換えて推理するテイの代表作。' }
+        ]
+      },
+      {
+        id: 42, part: 3, chapter: 14, chapterTitle: '歴史・時代ミステリ',
+        labelGroup: 'sogen', primaryLabel: '東京創元社 / 創元系',
+        term: '記号学と中世書物迷宮',
+        enTerm: 'Semiotic Book Labyrinth',
+        definition: '中世修道院の迷宮図書館、禁断の書物、異端審問、記号学・神学論争が連続殺人と絡み合う重厚な知の迷宮ミステリー。',
+        context: '記号学者ウンベルト・エーコ『薔薇の名前』は、ホームズとワトスンを思わせる修道士ウィリアムと弟子アドソが、7日間のうちに修道院で起きる連続怪死事件の背後に隠された「失われた書物」の秘密へ迫る世界的知性派ベストセラー。',
+        books: [
+          { title: '『薔薇の名前』', author: 'ウンベルト・エーコ', publisher: '東京創元社', note: '中世イタリアの修道院の迷宮図書館を舞台に、記号解読と連続殺人が交錯する知の最高峰ミステリー。' },
+          { title: '『フーコーの振り子』', author: 'ウンベルト・エーコ', publisher: '文春文庫', note: 'テンプル騎士団から始まる陰謀論の遊びが現実の恐怖へと変貌する、書物と記号のスリラー。' }
+        ]
+      },
+
+      {
+        id: 43, part: 3, chapter: 15, chapterTitle: '特殊設定・SF融合ミステリ',
+        labelGroup: 'other', primaryLabel: '文春文庫 / 現代特殊設定',
+        term: '特殊設定ミステリ（ルール型謎解き）',
+        enTerm: 'Speculative Rule Mystery',
+        definition: '「タイムループ」「蘇生」「他人の体への憑依」といった非現実的・SF的な特殊ルールを前提として設定した上で、そのルール内で厳密な論理推理を行うミステリー。',
+        context: 'スチュアート・タートン『イヴリン嬢は七回殺される』は、主人公が毎日別の招待客の肉体に目覚めながら同じ1日を7回繰り返し、屋敷の令嬢が殺される真相を突き止めなければループから抜け出せない前代未聞のパズル・ミステリー。',
+        books: [
+          { title: '『イヴリン嬢は七回殺される』', author: 'スチュアート・タートン', publisher: '文春文庫（コスタ賞新人賞受賞）', note: '7人の登場人物の視点を渡り歩きながら殺人事件を阻止しようとする、現代特殊設定ミステリーの傑作。' },
+          { title: '『屍人荘の殺人』', author: '今村昌弘', publisher: '創元推理文庫', note: '山荘が外部から遮断される理由に大胆な特殊設定を導入し、本格推理と完璧に両立させた創元推理文庫の記念碑。' }
+        ]
+      },
+      {
+        id: 44, part: 3, chapter: 15, chapterTitle: '特殊設定・SF融合ミステリ',
+        labelGroup: 'hayakawa', primaryLabel: 'ハヤカワ文庫SF',
+        term: 'SF本格ミステリ（ロボット工学と殺人）',
+        enTerm: 'Sci-Fi Whodunit',
+        definition: '未来都市や宇宙コロニーの科学的ルール・ロボット工学三原則を「密室やアリバイと同じ論理的条件」として組み込んだ本格推理小説。',
+        context: 'アイザック・アシモフ『鋼鉄都市』は、「人間を傷つけてはならない」というロボット工学三原則が存在する未来社会で起きた殺人事件を、人間の刑事ベイリと人型ロボット・ダニールのコンビが論理的に解明するSFミステリーの金字塔。',
+        books: [
+          { title: '『鋼鉄都市』', author: 'アイザック・アシモフ', publisher: 'ハヤカワ文庫SF', note: '「SFと本格ミステリーの融合は不可能」という定説を鮮やかに覆した、ロボット刑事ダニール第1作。' },
+          { title: '『はだかの太陽』', author: 'アイザック・アシモフ', publisher: 'ハヤカワ文庫SF', note: '極端な対面恐怖症の惑星ソラリアで起きた「物理的に接触不可能な殺人」にベイリとダニールが挑む。' }
+        ]
+      },
+      {
+        id: 45, part: 3, chapter: 15, chapterTitle: '特殊設定・SF融合ミステリ',
+        labelGroup: 'sogen', primaryLabel: '創元SF文庫',
+        term: '宇宙考古学ミステリ（科学的謎解き）',
+        enTerm: 'Cosmic Archaeology Mystery',
+        definition: '殺人事件の代わりに「月面で発見された5万年前の人間の遺体」といった科学的・宇宙史的な大いなる謎を、科学者たちが仮説と検証で解き明かすミステリー。',
+        context: 'ジェイムズ・P・ホーガン『星を継ぐもの』は、月面基地で発掘された赤い宇宙服の遺体「チャーリー」の正体と太陽系の失われた歴史を、一歩ずつ科学的証拠から推理していく構成が「最高峰の本格ミステリー」として愛されている。',
+        books: [
+          { title: '『星を継ぐもの』', author: 'ジェイムズ・P・ホーガン', publisher: '創元SF文庫', note: '月面で発見された5万年前の宇宙飛行士の遺体から始まる、知的興奮に満ちたハードSFミステリーの最高峰。' },
+          { title: '『プロジェクト・ヘイル・メアリー』', author: 'アンディ・ウィアー', publisher: 'ハヤカワ文庫SF', note: '記憶喪失で宇宙船に目覚めた科学者が、実験と推理によって自分の使命と太陽系の危機を解き明かす感動作。' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function loadLearnedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveLearnedIds(setObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (e) {
+        // Silently ignore storage restrictions
+      }
+    }
+
+    const state = {
+      selectedPart: 'all',          // 'all' | 1 | 2 | 3
+      selectedChapters: new Set(),  // Set of chapter numbers 1..15
+      selectedQuickPill: 'all',     // 'all' | 'hayakawa' | 'sogen' | 'unlearned' | 'learned'
+      searchQuery: '',
+      viewMode: 'list',             // 'list' | 'flashcard'
+      learnedIds: loadLearnedIds(),
+      flashcards: [...MYSTERY_ITEMS],
+      flashIndex: 0,
+      isFlipped: false,
+      showHint: false,
+      activeModalItemId: null
+    };
+
+    // =========================================================================
+    // 3. FILTER LOGIC
+    // =========================================================================
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return MYSTERY_ITEMS.filter(item => {
+        // 1. Part filter
+        if (state.selectedPart !== 'all' && item.part !== state.selectedPart) {
+          return false;
+        }
+        // 2. Multi-select Chapter filter
+        if (state.selectedChapters.size > 0 && !state.selectedChapters.has(item.chapter)) {
+          return false;
+        }
+        // 3. Quick Pill (Publisher Label / Learned Status)
+        if (state.selectedQuickPill === 'hayakawa') {
+          const hasHayakawa =
+            item.labelGroup === 'hayakawa' ||
+            item.primaryLabel.includes('ハヤカワ') ||
+            item.books.some(b => b.publisher.includes('ハヤカワ'));
+          if (!hasHayakawa) return false;
+        } else if (state.selectedQuickPill === 'sogen') {
+          const hasSogen =
+            item.labelGroup === 'sogen' ||
+            item.primaryLabel.includes('創元') ||
+            item.books.some(b => b.publisher.includes('創元'));
+          if (!hasSogen) return false;
+        } else if (state.selectedQuickPill === 'unlearned') {
+          if (state.learnedIds.has(item.id)) return false;
+        } else if (state.selectedQuickPill === 'learned') {
+          if (!state.learnedIds.has(item.id)) return false;
+        }
+
+        // 4. Live Search Query
+        if (q) {
+          const chCode = `ch.${String(item.chapter).padStart(2, '0')}`;
+          const inBasic =
+            item.term.toLowerCase().includes(q) ||
+            item.enTerm.toLowerCase().includes(q) ||
+            item.definition.toLowerCase().includes(q) ||
+            item.context.toLowerCase().includes(q) ||
+            item.chapterTitle.toLowerCase().includes(q) ||
+            item.primaryLabel.toLowerCase().includes(q) ||
+            chCode.includes(q);
+
+          const inBooks = item.books.some(b =>
+            b.title.toLowerCase().includes(q) ||
+            b.author.toLowerCase().includes(q) ||
+            b.publisher.toLowerCase().includes(q) ||
+            b.note.toLowerCase().includes(q)
+          );
+
+          if (!inBasic && !inBooks) return false;
+        }
+
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 4. STYLING HELPERS FOR PUBLISHER LABELS
+    // =========================================================================
+    function getLabelBadgeStyle(labelText) {
+      if (labelText.includes('ハヤカワ') && labelText.includes('創元')) {
+        return 'bg-amber-500/15 text-amber-200 border-amber-400/40';
+      }
+      if (labelText.includes('ハヤカワ')) {
+        return 'bg-sky-500/15 text-sky-300 border-sky-400/40';
+      }
+      if (labelText.includes('創元')) {
+        return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40';
+      }
+      return 'bg-slate-800/90 text-slate-300 border-slate-600/60';
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderPartTabs();
+      renderQuickPills();
+      renderChapterChips();
+
+      const filtered = getFilteredItems();
+      updateHeaderStats(filtered.length);
+
+      if (state.viewMode === 'list') {
+        renderCardGrid(filtered);
+      } else {
+        syncFlashcards(filtered);
+        renderFlashcardStage();
+      }
+    }
+
+    function updateHeaderStats(filteredCount) {
+      const total = MYSTERY_ITEMS.length;
+      const learnedCount = state.learnedIds.size;
+      const pct = Math.round((learnedCount / total) * 100);
+
+      document.getElementById('headerFilteredCount').textContent = `表示中: ${filteredCount} / ${total}`;
+      document.getElementById('headerLearnedCount').textContent = `読了・習得: ${learnedCount} / ${total} (${pct}%)`;
+      document.getElementById('mobileFilteredCount').textContent = `表示中: ${filteredCount} / ${total}`;
+      document.getElementById('mobileLearnedCount').textContent = `読了・習得: ${learnedCount} / ${total} (${pct}%)`;
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderPartTabs() {
+      const container = document.getElementById('partTabsContainer');
+      const parts = [PARTS_CONFIG.all, PARTS_CONFIG[1], PARTS_CONFIG[2], PARTS_CONFIG[3]];
+
+      container.innerHTML = parts.map(p => {
+        const isActive = state.selectedPart === p.id;
+        const baseCls = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer select-none';
+        const stateCls = isActive
+          ? p.activeClass
+          : 'bg-[#0c1017]/90 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-parchment';
+
+        const dotBg = isActive ? '#0c1017' : p.dotColor;
+
+        return `
+          <button onclick="selectPart(${typeof p.id === 'string' ? `'${p.id}'` : p.id})" class="${baseCls} ${stateCls}">
+            <span class="w-2 h-2 rounded-full" style="background-color: ${dotBg};"></span>
+            <span>${p.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickPills() {
+      const container = document.getElementById('quickPillsContainer');
+      container.innerHTML = QUICK_PILLS.map(pill => {
+        const isActive = state.selectedQuickPill === pill.id;
+        const cls = isActive
+          ? 'bg-brass text-[#0c1017] border-amber-300 font-bold shadow-md shadow-brass/20'
+          : 'bg-[#0c1017]/80 text-slate-300 border-slate-800 hover:border-brass/50 hover:text-amber-200';
+        return `
+          <button onclick="selectQuickPill('${pill.id}')" class="px-3 py-1.5 rounded-lg text-xs border transition-all cursor-pointer ${cls}">
+            ${pill.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderChapterChips() {
+      const container = document.getElementById('chapterChipsContainer');
+      const clearBtn = document.getElementById('clearChaptersBtn');
+
+      if (state.selectedChapters.size > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const visibleChapters = CHAPTERS_LIST.filter(ch =>
+        state.selectedPart === 'all' || ch.part === state.selectedPart
+      );
+
+      container.innerHTML = visibleChapters.map(ch => {
+        const isSelected = state.selectedChapters.has(ch.chapter);
+        const pCfg = PARTS_CONFIG[ch.part];
+        const chCode = `Ch.${String(ch.chapter).padStart(2, '0')}`;
+        const count = MYSTERY_ITEMS.filter(item => item.chapter === ch.chapter).length;
+
+        const cls = isSelected
+          ? `${pCfg.chipActiveClass} font-bold shadow-sm`
+          : 'bg-[#0c1017]/75 text-slatemuted border-slate-800/90 hover:border-slate-600 hover:text-parchment';
+
+        return `
+          <button onclick="toggleChapter(${ch.chapter})" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition-all cursor-pointer ${cls}">
+            <span class="font-mono text-[11px] opacity-85">${chCode}</span>
+            <span>${ch.title}</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slate-900/90 text-slate-300">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCardGrid(items) {
+      const container = document.getElementById('cardsGridContainer');
+
+      if (items.length === 0) {
+        container.className = 'block';
+        container.innerHTML = `
+          <div class="bg-[#141a24] border border-slate-800 rounded-3xl p-12 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800/90 text-brass flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-parchment">該当するミステリー用語・作品が見つかりませんでした</h3>
+            <p class="text-sm text-slatemuted max-w-md mx-auto">
+              検索キーワードや文庫レーベル・カテゴリーの絞り込み条件を変更するか、条件をリセットしてください。
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brass hover:bg-amber-400 text-[#0c1017] transition-colors">
+              条件をすべてリセット
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+
+      container.innerHTML = items.map(item => {
+        const pCfg = PARTS_CONFIG[item.part];
+        const chCode = `Ch.${String(item.chapter).padStart(2, '0')}`;
+        const isLearned = state.learnedIds.has(item.id);
+        const labelCls = getLabelBadgeStyle(item.primaryLabel);
+        const leadBook = item.books[0];
+
+        const learnBtnCls = isLearned
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50 hover:bg-emerald-500/30'
+          : 'bg-[#0c1017]/90 text-slatemuted border-slate-700/80 hover:border-brass/60 hover:text-brass';
+
+        return `
+          <article
+            onclick="openDossierModal(${item.id})"
+            class="group bg-[#141a24] hover:bg-[#19212e] border ${isLearned ? 'border-brass/45' : 'border-slate-800/90'} hover:border-brass/70 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-0.5"
+          >
+            <div class="space-y-3.5">
+              <!-- Top Row: Chapter Badge & Learned Toggle -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border ${pCfg.badgeClass}">
+                  <span>${chCode}</span>
+                  <span class="truncate max-w-[135px]">${item.chapterTitle}</span>
+                </span>
+
+                <button
+                  onclick="event.stopPropagation(); toggleLearned(${item.id});"
+                  title="読了/習得ステータスを切り替え"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors shrink-0 ${learnBtnCls}"
+                >
+                  <span>${isLearned ? '✓ 読了/習得' : '☆ 読了/習得'}</span>
+                </button>
+              </div>
+
+              <!-- Publisher / Series Badge -->
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${labelCls}">
+                  ${highlightText(item.primaryLabel)}
+                </span>
+              </div>
+
+              <!-- Term Title & English Subtitle -->
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-extrabold text-parchment group-hover:text-brass transition-colors leading-snug">
+                  ${highlightText(item.term)}
+                </h3>
+                <p class="text-xs font-mono text-brass/90 mt-1">
+                  ${highlightText(item.enTerm)}
+                </p>
+              </div>
+
+              <!-- Concise Definition -->
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                ${highlightText(item.definition)}
+              </p>
+            </div>
+
+            <!-- Featured Book & Footer -->
+            <div class="mt-4 pt-3.5 border-t border-slate-800/80 space-y-3">
+              <div class="px-3 py-2 rounded-xl bg-[#0c1017]/90 border border-slate-800/90 space-y-0.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-brass/80">代表作</div>
+                <div class="text-xs font-bold text-parchment truncate">${highlightText(leadBook.title)}</div>
+                <div class="text-[11px] text-slatemuted truncate">${highlightText(leadBook.author)}（${highlightText(leadBook.publisher)}）</div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-0.5">
+                <span class="font-mono text-[11px] text-slate-500">FILE #${String(item.id).padStart(2, '0')}</span>
+                <span class="inline-flex items-center gap-1 font-bold ${pCfg.textClass} group-hover:translate-x-0.5 transition-transform">
+                  <span>詳細調書・代表作</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. FLASHCARD STUDY MODE
+    // =========================================================================
+    function syncFlashcards(filteredItems) {
+      state.flashcards = [...filteredItems];
+      if (state.flashIndex >= state.flashcards.length) {
+        state.flashIndex = 0;
+      }
+    }
+
+    function renderFlashcardStage() {
+      const total = state.flashcards.length;
+      const counterText = document.getElementById('flashCounterText');
+      const progressBar = document.getElementById('flashProgressBar');
+
+      if (total === 0) {
+        counterText.textContent = '0 / 0';
+        progressBar.style.width = '0%';
+        document.getElementById('fcFrontTerm').textContent = '該当する用語がありません';
+        document.getElementById('fcFrontEn').textContent = 'NO MATCHING DOSSIERS';
+        document.getElementById('fcHintBox').classList.add('hidden');
+        return;
+      }
+
+      const current = state.flashcards[state.flashIndex];
+      const pCfg = PARTS_CONFIG[current.part];
+      const chCode = `Ch.${String(current.chapter).padStart(2, '0')} ${current.chapterTitle}`;
+      const isLearned = state.learnedIds.has(current.id);
+      const labelCls = getLabelBadgeStyle(current.primaryLabel);
+
+      counterText.textContent = `${state.flashIndex + 1} / ${total}`;
+      progressBar.style.width = `${((state.flashIndex + 1) / total) * 100}%`;
+
+      const inner = document.getElementById('flashcardInner');
+      if (state.isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+
+      // Front Face
+      const labelBadge = document.getElementById('fcFrontLabelBadge');
+      labelBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${labelCls}`;
+      labelBadge.textContent = current.primaryLabel;
+
+      const frontLearnedBadge = document.getElementById('fcFrontLearnedBadge');
+      if (isLearned) {
+        frontLearnedBadge.classList.remove('hidden');
+      } else {
+        frontLearnedBadge.classList.add('hidden');
+      }
+
+      document.getElementById('fcFrontEn').textContent = current.enTerm;
+      document.getElementById('fcFrontTerm').textContent = current.term;
+
+      // Hint Box
+      const hintBox = document.getElementById('fcHintBox');
+      const hintBtn = document.getElementById('flashHintBtn');
+      if (state.showHint) {
+        hintBox.classList.remove('hidden');
+        hintBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-brass/20 text-amber-200 border border-brass transition-colors';
+        document.getElementById('fcHintText').textContent = `${chCode} ／ 代表作：${current.books[0].title}（${current.books[0].author}）`;
+      } else {
+        hintBox.classList.add('hidden');
+        hintBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0c1017] hover:bg-slate-800 text-amber-300 border border-slate-700 transition-colors';
+      }
+
+      // Back Face
+      document.getElementById('fcBackChapter').textContent = `${pCfg.shortLabel} / ${chCode}`;
+      document.getElementById('fcBackTerm').textContent = current.term;
+      document.getElementById('fcBackEn').textContent = current.enTerm;
+      document.getElementById('fcBackDef').textContent = current.definition;
+
+      const fcLearnBtn = document.getElementById('fcLearnToggleBtn');
+      if (isLearned) {
+        fcLearnBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-emerald-500/20 text-emerald-300 border-emerald-400';
+        fcLearnBtn.textContent = '✓ 習得済み（解除）';
+      } else {
+        fcLearnBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-[#0c1017] text-parchment border-slate-700 hover:border-brass';
+        fcLearnBtn.textContent = '☆ 習得済みにする';
+      }
+
+      document.getElementById('fcBackBooks').innerHTML = current.books.map(b => `
+        <div class="bg-[#0c1017]/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-parchment">${escapeHtml(b.title)}</span>
+            <span class="text-slatemuted ml-1">（${escapeHtml(b.author)}）</span>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${getLabelBadgeStyle(b.publisher)}">${escapeHtml(b.publisher)}</span>
+        </div>
+      `).join('');
+    }
+
+    function flipFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = !state.isFlipped;
+      const inner = document.getElementById('flashcardInner');
+      if (state.isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function toggleFlashcardHint() {
+      state.showHint = !state.showHint;
+      renderFlashcardStage();
+    }
+
+    function nextFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex + 1) % state.flashcards.length;
+      renderFlashcardStage();
+    }
+
+    function prevFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex - 1 + state.flashcards.length) % state.flashcards.length;
+      renderFlashcardStage();
+    }
+
+    function shuffleFlashcards() {
+      if (state.flashcards.length <= 1) return;
+      for (let i = state.flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderFlashcardStage();
+    }
+
+    function toggleLearnedFlashcard() {
+      if (state.flashcards.length === 0) return;
+      toggleLearned(state.flashcards[state.flashIndex].id);
+    }
+
+    function openCurrentFlashcardDossier() {
+      if (state.flashcards.length === 0) return;
+      openDossierModal(state.flashcards[state.flashIndex].id);
+    }
+
+    // =========================================================================
+    // 7. DETAILED MYSTERY DOSSIER MODAL
+    // =========================================================================
+    function openDossierModal(itemId) {
+      const item = MYSTERY_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+
+      state.activeModalItemId = itemId;
+      const pCfg = PARTS_CONFIG[item.part];
+      const chCode = `Ch.${String(item.chapter).padStart(2, '0')} ${item.chapterTitle}`;
+      const isLearned = state.learnedIds.has(item.id);
+      const labelCls = getLabelBadgeStyle(item.primaryLabel);
+
+      const partBadge = document.getElementById('modalPartBadge');
+      partBadge.className = `px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border ${pCfg.badgeClass}`;
+      partBadge.textContent = pCfg.shortLabel;
+
+      document.getElementById('modalChapterLabel').textContent = chCode;
+
+      const labelBadge = document.getElementById('modalLabelBadge');
+      labelBadge.className = `px-2.5 py-0.5 rounded-md text-xs font-bold border ${labelCls}`;
+      labelBadge.textContent = item.primaryLabel;
+
+      document.getElementById('modalTitle').textContent = item.term;
+      document.getElementById('modalEnTitle').textContent = item.enTerm;
+      document.getElementById('modalDefinition').textContent = item.definition;
+      document.getElementById('modalContext').textContent = item.context;
+
+      updateModalLearnButton(isLearned);
+
+      document.getElementById('modalBooksList').innerHTML = item.books.map(b => `
+        <div class="bg-[#0c1017]/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 space-y-1.5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-serif font-extrabold text-sm sm:text-base text-parchment">${escapeHtml(b.title)}</span>
+              <span class="text-xs sm:text-sm text-slatemuted ml-1.5">著：${escapeHtml(b.author)}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${getLabelBadgeStyle(b.publisher)}">${escapeHtml(b.publisher)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(b.note)}</p>
+        </div>
+      `).join('');
+
+      const filtered = getFilteredItems();
+      const idxInFiltered = filtered.findIndex(x => x.id === item.id);
+      if (idxInFiltered !== -1) {
+        document.getElementById('modalIndexIndicator').textContent = `${idxInFiltered + 1} / ${filtered.length}`;
+      } else {
+        document.getElementById('modalIndexIndicator').textContent = `FILE #${item.id} / ${MYSTERY_ITEMS.length}`;
+      }
+
+      const modal = document.getElementById('dossierModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalLearnButton(isLearned) {
+      const btn = document.getElementById('modalLearnToggleBtn');
+      if (isLearned) {
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/20 text-emerald-300 border-emerald-400';
+        btn.textContent = '✓ 読了/習得済み';
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition-all bg-[#0c1017] text-parchment border-slate-700 hover:border-brass';
+        btn.textContent = '☆ 読了/習得にする';
+      }
+    }
+
+    function toggleLearnedInModal() {
+      if (!state.activeModalItemId) return;
+      toggleLearned(state.activeModalItemId);
+      updateModalLearnButton(state.learnedIds.has(state.activeModalItemId));
+    }
+
+    function closeDossierModal() {
+      const modal = document.getElementById('dossierModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      state.activeModalItemId = null;
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'dossierModal') {
+        closeDossierModal();
+      }
+    }
+
+    function navigateModal(delta) {
+      if (!state.activeModalItemId) return;
+      const pool = getFilteredItems();
+      const list = pool.length > 0 ? pool : MYSTERY_ITEMS;
+      const currentIdx = list.findIndex(x => x.id === state.activeModalItemId);
+      if (currentIdx === -1) {
+        openDossierModal(list[0].id);
+        return;
+      }
+      const nextIdx = (currentIdx + delta + list.length) % list.length;
+      openDossierModal(list[nextIdx].id);
+    }
+
+    function openRandomDossier() {
+      const pool = getFilteredItems();
+      const list = pool.length > 0 ? pool : MYSTERY_ITEMS;
+      let candidate = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && candidate.id === state.activeModalItemId) {
+        candidate = list[(list.indexOf(candidate) + 1) % list.length];
+      }
+      openDossierModal(candidate.id);
+    }
+
+    // =========================================================================
+    // 8. FILTER & INTERACTION HANDLERS
+    // =========================================================================
+    function toggleLearned(itemId) {
+      if (state.learnedIds.has(itemId)) {
+        state.learnedIds.delete(itemId);
+      } else {
+        state.learnedIds.add(itemId);
+      }
+      saveLearnedIds(state.learnedIds);
+      renderAll();
+    }
+
+    function selectPart(partId) {
+      state.selectedPart = partId;
+      if (partId !== 'all') {
+        const validSet = new Set(CHAPTERS_LIST.filter(c => c.part === partId).map(c => c.chapter));
+        for (const ch of state.selectedChapters) {
+          if (!validSet.has(ch)) {
+            state.selectedChapters.delete(ch);
+          }
+        }
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function toggleChapter(chapterNum) {
+      if (state.selectedChapters.has(chapterNum)) {
+        state.selectedChapters.delete(chapterNum);
+      } else {
+        state.selectedChapters.add(chapterNum);
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function clearChapterSelection() {
+      state.selectedChapters.clear();
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function selectQuickPill(pillId) {
+      state.selectedQuickPill = pillId;
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.selectedPart = 'all';
+      state.selectedChapters.clear();
+      state.selectedQuickPill = 'all';
+      state.searchQuery = '';
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      state.isFlipped = false;
+
+      const listSec = document.getElementById('listViewSection');
+      const flashSec = document.getElementById('flashcardViewSection');
+
+      const btnLDesk = document.getElementById('modeListDesktop');
+      const btnFDesk = document.getElementById('modeFlashDesktop');
+      const btnLMob = document.getElementById('modeListMobile');
+      const btnFMob = document.getElementById('modeFlashMobile');
+
+      if (mode === 'list') {
+        listSec.classList.remove('hidden');
+        flashSec.classList.add('hidden');
+
+        btnLDesk.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017] shadow';
+        btnFDesk.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment';
+        btnLMob.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017]';
+        btnFMob.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment';
+      } else {
+        listSec.classList.add('hidden');
+        flashSec.classList.remove('hidden');
+
+        btnFDesk.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017] shadow';
+        btnLDesk.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment';
+        btnFMob.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-brass text-[#0c1017]';
+        btnLMob.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slatemuted hover:text-parchment';
+      }
+
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. UTILITIES & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function highlightText(text) {
+      const q = state.searchQuery.trim();
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safe.replace(regex, '<mark class="bg-brass/35 text-amber-100 rounded px-0.5">$1</mark>');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('dossierModal');
+      const isModalOpen = !modal.classList.contains('hidden');
+
+      if (isModalOpen) {
+        if (e.key === 'Escape') {
+          closeDossierModal();
+        } else if (e.key === 'ArrowLeft') {
+          navigateModal(-1);
+        } else if (e.key === 'ArrowRight') {
+          navigateModal(1);
+        }
+        return;
+      }
+
+      if (state.viewMode === 'flashcard' && document.activeElement.id !== 'searchInput') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
