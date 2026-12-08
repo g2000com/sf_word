@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SF超入門 インタラクティブ用語・作品ガイド</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0f172a',
+            cardbg: '#1e293b',
+            part1: '#38bdf8',
+            part2: '#fb923c',
+            part3: '#a78bfa',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(167, 139, 250, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(251, 146, 60, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Flashcard 3D flip effect */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Subtle grid overlay */
+    .bg-grid {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Navigation & Control Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Brand / Title -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold tracking-wider uppercase bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                SF ARCHIVE // 17 CHAPTERS
+              </span>
+              <span class="text-xs text-slate-400 hidden sm:inline">冬木糸一 著『SF超入門』準拠</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1 flex items-center gap-2">
+              <svg class="w-6 h-6 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>SF超入門 インタラクティブ用語・作品ガイド</span>
+            </h1>
+          </div>
+
+          <!-- View Mode Switcher (Mobile Top Right) -->
+          <div class="flex lg:hidden bg-slate-900 p-1 rounded-xl border border-slate-800 shrink-0">
+            <button id="modeBrowserMobile" onclick="setViewMode('browser')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">
+              一覧
+            </button>
+            <button id="modeFlashMobile" onclick="setViewMode('flashcard')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+              暗記カード
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Action Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Search Input -->
+          <div class="relative flex-1 sm:w-72 md:w-80 min-w-[200px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="用語・解説・作品名・著者名で検索..." 
+              class="w-full pl-10 pr-8 py-2 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+            >
+            <button id="clearSearchBtn" onclick="clearSearch()" title="検索クリア" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Random Pick Button -->
+          <button onclick="openRandomTerm()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 hover:border-sky-500/50 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span>ランダム1件</span>
+          </button>
+
+          <!-- Reset Button -->
+          <button onclick="resetAllFilters()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>リセット</span>
+          </button>
+
+          <!-- View Mode Switcher (Desktop) -->
+          <div class="hidden lg:flex bg-slate-900 p-1 rounded-xl border border-slate-800 ml-1">
+            <button id="modeBrowserDesktop" onclick="setViewMode('browser')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">
+              <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>一覧ブラウザ</span>
+            </button>
+            <button id="modeFlashDesktop" onclick="setViewMode('flashcard')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+              <svg class="w-3.5 h-3.5 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              <span>用語フラッシュ学習</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter Navigation Section -->
+    <section class="bg-slate-900/75 border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-sm space-y-4">
+      
+      <!-- Part Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2" id="partTabs">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Chapter Filter Chips Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="font-semibold text-slate-300">カテゴリー（章）絞り込み:</span>
+          <span>複数選択可（未選択時はすべて表示）</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span id="statusSummary" class="font-mono text-slate-300 bg-slate-950/70 px-2.5 py-1 rounded-lg border border-slate-800">
+            表示中: 17カテゴリー / 51用語
+          </span>
+          <button id="clearChaptersBtn" onclick="clearSelectedChapters()" class="hidden text-sky-400 hover:text-sky-300 font-medium underline underline-offset-2">
+            章選択を解除
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Chips Container -->
+      <div id="chapterChips" class="flex flex-wrap gap-2">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- View 1: Directory Browser View -->
+    <section id="browserView" class="space-y-8">
+      <!-- Rendered by JS -->
+    </section>
+
+    <!-- View 2: Flashcard Learning Mode -->
+    <section id="flashcardView" class="hidden">
+      <div class="max-w-3xl mx-auto space-y-5">
+        
+        <!-- Flashcard Top Progress & Controls -->
+        <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-mono font-bold">
+              FLASHCARD MODE
+            </span>
+            <span id="flashProgressText" class="text-sm font-semibold text-slate-200">
+              1 / 51
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="learnedCountBadge" class="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg font-medium">
+              習得済み: 0件
+            </span>
+            <button onclick="shuffleFlashcards()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>シャッフル</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="flashProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400 transition-all duration-300" style="width: 2%;"></div>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div id="flashcardStage" class="perspective-1000 min-h-[380px] sm:min-h-[410px] cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="flashcardInner" class="relative w-full min-h-[380px] sm:min-h-[410px] transform-style-3d">
+            
+            <!-- Card Front (Question) -->
+            <div class="backface-hidden absolute inset-0 bg-slate-900 border-2 border-slate-700/80 hover:border-slate-600 rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcFrontChapterBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                  Ch.01 仮想世界・メタバース
+                </span>
+                <span id="fcFrontLearnedTag" class="hidden text-xs font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                  ✓ 習得チェック済
+                </span>
+              </div>
+
+              <div class="my-auto text-center py-6 space-y-4">
+                <p class="text-xs font-mono uppercase tracking-widest text-slate-400">SF KEY CONCEPT</p>
+                <h2 id="fcFrontTerm" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+                  サイバースペース
+                </h2>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">
+                  この用語の定義、代表的なSF作品、そして現代社会への問いを思い浮かべてからカードをクリックしてください。
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 text-xs font-medium text-sky-400 pt-2 border-t border-slate-800/80">
+                <svg class="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>カードをクリック（またはスペースキー）で解説をめくる</span>
+              </div>
+            </div>
+
+            <!-- Card Back (Answer & Works) -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 border-2 border-sky-500/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl overflow-y-auto">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                  <div>
+                    <span id="fcBackChapter" class="text-xs font-medium text-slate-400 block">Ch.01 仮想世界・メタバース</span>
+                    <h3 id="fcBackTerm" class="text-xl sm:text-2xl font-bold text-white mt-0.5">サイバースペース</h3>
+                  </div>
+                  <button onclick="event.stopPropagation(); toggleLearnedCurrent();" id="fcMarkLearnedBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-slate-800 text-slate-300 border-slate-700 hover:border-emerald-500/50">
+                    ☆ 習得済みにする
+                  </button>
+                </div>
+
+                <div class="space-y-3 text-sm leading-relaxed">
+                  <div class="bg-slate-950/70 rounded-xl p-3.5 border border-slate-800">
+                    <div class="text-xs font-bold text-sky-400 mb-1">■ 概念の定義</div>
+                    <p id="fcBackDef" class="text-slate-200"></p>
+                  </div>
+
+                  <div class="bg-slate-950/70 rounded-xl p-3.5 border border-slate-800">
+                    <div class="text-xs font-bold text-amber-400 mb-1">■ 作品での描かれ方・現代への問い</div>
+                    <p id="fcBackInsight" class="text-slate-300"></p>
+                  </div>
+
+                  <div>
+                    <div class="text-xs font-bold text-violet-400 mb-1.5">■ この章の代表作</div>
+                    <div id="fcBackWorks" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-slate-500 pt-3 mt-2 border-t border-slate-800/80">
+                クリックで表（問題）に戻る
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>前の用語</span>
+          </button>
+
+          <button onclick="flipFlashcard()" class="px-5 py-3 rounded-2xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-all">
+            表裏を反転
+          </button>
+
+          <button onclick="nextFlashcard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition-all active:scale-95">
+            <span>次の用語</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal for Term / Work Deep Dive -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-slate-900 border border-slate-700/90 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6 relative animate-[fadeIn_0.18s_ease-out]">
+      
+      <!-- Modal Top Bar -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalPartTag" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold">Part 1</span>
+            <span id="modalChapterTag" class="text-xs font-semibold text-slate-300">Ch.01 仮想世界・メタバース</span>
+          </div>
+          <h2 id="modalTermTitle" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            サイバースペース
+          </h2>
+        </div>
+        <button onclick="closeDetailModal()" aria-label="閉じる" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="space-y-5">
+        <!-- Definition -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>用語の定義・基本コンセプト</span>
+          </div>
+          <p id="modalDefinition" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Depiction & Modern Question -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>作品内での描かれ方・現代社会への思考実験</span>
+          </div>
+          <p id="modalInsight" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Related Works in this Chapter -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>このテーマの代表作ガイド</span>
+          </div>
+          <div id="modalWorksList" class="grid grid-cols-1 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+        <button onclick="filterByModalChapter()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors">
+          <span>この章だけを表示する</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openRandomTerm()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            別のランダム用語
+          </button>
+          <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-800/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div>
+      参考文献：冬木糸一 著『「これから何が起こるのか」を知るための教養 SF超入門』（ダイヤモンド社）
+    </div>
+    <div class="font-mono">
+      3 PARTS / 17 CHAPTERS / 51 KEY CONCEPTS
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET (All 3 Parts, 17 Chapters, 51 Terms, Representative Works)
+    // =========================================================================
+    const PARTS_META = {
+      all: {
+        id: 'all',
+        label: 'すべて（17章）',
+        shortLabel: 'すべて',
+        accentHex: '#38bdf8',
+        badgeClass: 'bg-slate-800 text-white border-slate-600',
+        activeTabClass: 'bg-slate-100 text-slate-950 border-white shadow-lg'
+      },
+      1: {
+        id: 1,
+        label: 'Part 1：最新のテクノロジー',
+        shortLabel: 'Part 1 テクノロジー',
+        accentHex: '#38bdf8',
+        badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        activeTabClass: 'bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-sky-500/20',
+        borderClass: 'border-sky-500/30',
+        textClass: 'text-sky-400',
+        chipActiveClass: 'bg-sky-500/20 text-sky-200 border-sky-400'
+      },
+      2: {
+        id: 2,
+        label: 'Part 2：必ず起こる災害',
+        shortLabel: 'Part 2 災害',
+        accentHex: '#fb923c',
+        badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+        activeTabClass: 'bg-orange-500 text-slate-950 border-orange-400 shadow-lg shadow-orange-500/20',
+        borderClass: 'border-orange-500/30',
+        textClass: 'text-orange-400',
+        chipActiveClass: 'bg-orange-500/20 text-orange-200 border-orange-400'
+      },
+      3: {
+        id: 3,
+        label: 'Part 3：人間社会の末路',
+        shortLabel: 'Part 3 人間社会と宇宙',
+        accentHex: '#a78bfa',
+        badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+        activeTabClass: 'bg-violet-500 text-slate-950 border-violet-400 shadow-lg shadow-violet-500/20',
+        borderClass: 'border-violet-500/30',
+        textClass: 'text-violet-400',
+        chipActiveClass: 'bg-violet-500/20 text-violet-200 border-violet-400'
+      }
+    };
+
+    const SF_DATA = [
+      // ==================== PART 1 ====================
+      {
+        chapter: 1,
+        part: 1,
+        title: '仮想世界・メタバース',
+        summary: '現実と仮想の境界が溶ける電脳空間の源流から、意識の没入と新たな経済圏の可能性を探る。',
+        works: [
+          { title: '『ニューロマンサー』', author: 'ウィリアム・ギブスン', note: '電脳空間（サイバースペース）のイメージを決定づけたサイバーパンクの金字塔。' },
+          { title: '『スノウ・クラッシュ』', author: 'ニール・スティーヴンスン', note: '「メタバース」「アバター」の語源となり、現代のVR・Web3構想に多大な影響を与えた傑作。' }
+        ],
+        terms: [
+          {
+            id: 'c01-t1',
+            name: 'サイバースペース',
+            definition: 'コンピュータネットワーク上に構築された仮想の三次元データ空間。人間の意識や感覚がデータの海へと接続される領域を指す。',
+            insight: '『ニューロマンサー』では企業や国家の情報が視覚化された「共感覚的幻覚」として描かれた。現代のインターネットやVR空間の原型であり、物理的身体から切り離された情報空間における権力と自由を問いかけている。'
+          },
+          {
+            id: 'c01-t2',
+            name: 'メタバース・アバター',
+            definition: 'ネットワーク上に広がる永続的な仮想世界（メタバース）と、その中でユーザーが操作する自己の分身（アバター）。',
+            insight: '『スノウ・クラッシュ』では、現実の経済格差から逃れる場であると同時に、もう一つの社会・経済インフラとして描かれた。現代ではSNSやVR空間における「もう一つのアイデンティティ」やデジタル資産の所有権問題と直結している。'
+          },
+          {
+            id: 'c01-t3',
+            name: 'BMI（脳機インターフェース）',
+            definition: '脳の神経信号とコンピュータを直接接続し、思考による機器操作や感覚情報の脳への直接入力を可能にする技術。',
+            insight: 'サイバーパンク作品では神経ジャックによる「フルダイブ」の基盤技術として登場する。現実でも医療・リハビリ分野で実用化が進む一方、脳データのハッキングや思考のプライバシー侵害という倫理的課題を突きつける。'
+          }
+        ]
+      },
+      {
+        chapter: 2,
+        part: 1,
+        title: '人工知能・ロボット',
+        summary: '知能を持つ機械と人間はどう共存すべきか。倫理規範から共感の境界線、シンギュラリティまでを問う。',
+        works: [
+          { title: '『アンドロイドは電気羊の夢を見るか？』', author: 'フィリップ・K・ディック', note: '人間と精巧なアンドロイドを分ける「共感能力」を問う、映画『ブレードランナー』の原作。' },
+          { title: '『われはロボット』', author: 'アイザック・アシモフ', note: 'ロボット工学三原則をめぐる論理的パズルと、AIが人類を導く未来を描いた古典連作集。' },
+          { title: '『BEATLESS』', author: '長谷敏司', note: '人類の知性を超えた超高度AI（hIE）と、道具に「人間らしさ」を見出す人間の関係を描く日本SF。' }
+        ],
+        terms: [
+          {
+            id: 'c02-t1',
+            name: 'ロボット工学三原則',
+            definition: '①人間への危害禁止、②第一条に反しない限りの服従、③前二条に反しない限りの自己防衛という、アシモフが考案したロボットの行動規範。',
+            insight: '『われはロボット』では、三原則の論理的な隙間や「人類全体の利益（第零法則）」への拡張が引き起こすジレンマが描かれる。現代のAIアライメント（AIの価値観を人間に整合させる研究）の先駆けとなった思考実験である。'
+          },
+          {
+            id: 'c02-t2',
+            name: 'シンギュラリティ（技術的特異点）',
+            definition: 'AIが自己改良を繰り返し、人類の知性をはるかに超える知能が誕生することで、未来予測が不可能になる転換点。',
+            insight: '『BEATLESS』では、人間には理解不能なブラックボックス化した超高度AIを「アナログハック（人間側の心理的誘導）」でどう使いこなすかが描かれる。生成AIが急速に進化する現代において、人間が主導権を保つ意味を問う概念。'
+          },
+          {
+            id: 'c02-t3',
+            name: 'チューリングテスト・共感性',
+            definition: '機械が人間と区別がつかない知的振る舞いができるかを測る基準（チューリングテスト）と、他者の痛みを想像する「共感性」の検証。',
+            insight: '『アンドロイドは電気羊の夢を見るか？』では、知能ではなく「生き物への共感」を測るフォークト＝カンプフ検査が人間性の基準とされる。AIが自然な会話をこなす現代、「心や共感を持つように見える機械」とどう向き合うかを鋭く問う。'
+          }
+        ]
+      },
+      {
+        chapter: 3,
+        part: 1,
+        title: '不死・医療',
+        summary: '寿命の克服や生体データの完全管理は幸福をもたらすか。死の意味と生命倫理の変容を描く。',
+        works: [
+          { title: '『ハーモニー』', author: '伊藤計劃', note: '高度医療と生体監視システムが実現した「優しさに満ちた管理社会」の息苦しさと反逆を描く。' },
+          { title: '『円弧』', author: 'ケン・リュウ', note: '死体を永遠に保存する技術と不老処置の普及が、人類の死生観や芸術をどう変えるかを描く中編。' }
+        ],
+        terms: [
+          {
+            id: 'c03-t1',
+            name: 'デジタル不死・ロンジェビティ',
+            definition: '再生医療や遺伝子治療による生物学的寿命の大幅な延長（ロンジェビティ）や、記憶・人格のデジタル保存による擬似的な不死。',
+            insight: '『円弧』では、老化を止め永遠の命を得た人々が直面する「人生の意味の喪失」や世代交代の停滞が描かれる。平均寿命が延び続ける現代社会に対し、「有限の命だからこそ生まれる価値とは何か」を問いかける。'
+          },
+          {
+            id: 'c03-t2',
+            name: '生体常時監視（WatchMe）',
+            definition: '体内に埋め込んだナノマシンやセンサーによって、個人の健康状態・バイタルデータを常時モニタリングし医療システムと直結させる仕組み。',
+            insight: '『ハーモニー』では、病気や早死にが撲滅された結果、個人の身体が「公共の福祉のためのリソース」となり、不健康な生活や自殺さえ許されない超監視社会が誕生した。ウェアラブル端末が普及する現代の健康管理の極北を示す。'
+          },
+          {
+            id: 'c03-t3',
+            name: 'プラスティネーション',
+            definition: '遺体の水分や脂肪を合成樹脂（プラスチック）に置き換え、腐敗を防いで生前の姿のまま半永久的に保存する標本技術。',
+            insight: '『円弧』では、この技術が葬儀・メモリアル産業として一般化し、やがて生きた人間の不老処置へと発展していく。死を遠ざけ、愛する人の姿を固定化しようとする人間の欲望と、変化を受け入れる自然の摂理の対立を浮き彫りにする。'
+          }
+        ]
+      },
+      {
+        chapter: 4,
+        part: 1,
+        title: '生物工学',
+        summary: '生命の設計図「遺伝子」を書き換える力がもたらす恩恵と、制御不能なリスク・人間性の尊厳を問う。',
+        works: [
+          { title: '『ジュラシック・パーク』', author: 'マイケル・クライトン', note: '古DNAから恐竜を蘇らせたテーマパークの崩壊を通じ、複雑系の制御不能性を描くパニックSF。' },
+          { title: '『わたしを離さないで』', author: 'カズオ・イシグロ', note: '臓器提供のために育てられたクローンたちの静かで切実な生を通じ、生命倫理を問う名作。' },
+          { title: '『フランケンシュタイン』', author: 'メアリー・シェリー', note: '科学の力で人造人間を生み出した科学者の苦悩を描いた、すべてのSFの原点とされる古典。' }
+        ],
+        terms: [
+          {
+            id: 'c04-t1',
+            name: '遺伝子工学・古DNA復元',
+            definition: '生物の遺伝子を人工的に操作・改変する技術、および琥珀や化石に残された断片的なDNAを補完して絶滅種を再生する試み。',
+            insight: '『ジュラシック・パーク』では、カエルのDNAで欠損を補った結果、単性生殖によって恐竜が想定外の繁殖を始める。「自然は道を見つける」という警告は、ゲノム編集技術CRISPRが実用化された現代において極めて現実的な重みを持つ。'
+          },
+          {
+            id: 'c04-t2',
+            name: 'デザイナーベビー',
+            definition: '受精卵の段階で遺伝子操作を行い、親が望む身体的特徴、知能、疾患耐性などを付与して誕生させる子ども。',
+            insight: '生命の選別や遺伝的格差の固定化につながる危険性を孕む概念。『フランケンシュタイン』以来の「創造主の傲慢」というテーマを引き継ぎ、医療目的の治療と能力増強（エンハンスメント）の境界線を現代社会に突きつける。'
+          },
+          {
+            id: 'c04-t3',
+            name: '臓器提供用クローン',
+            definition: '特定の人物のドナー（臓器提供者）となることだけを目的に生み出された、同一の遺伝情報を持つクローン人間。',
+            insight: '『わたしを離さないで』では、社会が「病気を治す恩恵」を享受するために、クローンたちを人間以下の存在と見なそうとする欺瞞が描かれる。便利さや健康の裏で誰かが犠牲になる構造は、現代の社会格差や倫理問題のメタファーでもある。'
+          }
+        ]
+      },
+      {
+        chapter: 5,
+        part: 1,
+        title: '宇宙開発',
+        summary: '地球という揺りかごを出た人類は、いかに宇宙空間に居住圏を広げ、文明を存続させるのか。',
+        works: [
+          { title: '『七人のイヴ』', author: 'ニール・スティーヴンスン', note: '月の崩壊による地球滅亡を前に、人類が軌道上の宇宙ステーションへ退避し5000年かけて生き延びる大作。' },
+          { title: '『楽園の泉』', author: 'アーサー・C・クラーク', note: '地球と宇宙を結ぶ巨大インフラ建設を通じて、人類の宇宙進出の転換点を描いたハードSFの傑作。' }
+        ],
+        terms: [
+          {
+            id: 'c05-t1',
+            name: 'テラフォーミング',
+            definition: '火星や金星などの地球外惑星・衛星の環境を人工的に改造し、人間が宇宙服なしで居住できる地球型環境へと作り変える構想。',
+            insight: '大気組成の変更や温度上昇など数百年〜数千年単位の超長期プロジェクトとして描かれる。宇宙移住の夢を示す一方で、「未知の惑星環境を人類の都合で改造してよいのか」という宇宙環境倫理も議論される。'
+          },
+          {
+            id: 'c05-t2',
+            name: '世代宇宙船・スペースコロニー',
+            definition: '恒星間航行のために何世代にもわたり船内で生活・世代交代を続ける巨大宇宙船、および宇宙空間に建設される人工居住区。',
+            insight: '『七人のイヴ』では、流星群の爆撃を避けるため国際宇宙ステーションを拡張した軌道居住圏での極限のサバイバルと、その後の進化が描かれる。閉鎖生態系での資源循環や社会統治の難しさをリアルにシミュレートしている。'
+          },
+          {
+            id: 'c05-t3',
+            name: 'ダイソン球',
+            definition: '高度に発達した宇宙文明が、恒星のエネルギーを余すことなく利用するために恒星全体を殻や衛星群で覆う超巨大人工構造物。',
+            insight: '物理学者フリーマン・ダイソンが提唱した概念で、文明の発展度合いを測る「カルダシェフ・スケール」の指標にもなる。人類の想像を絶するスケールの宇宙工学を象徴するSFガジェットである。'
+          }
+        ]
+      },
+      {
+        chapter: 6,
+        part: 1,
+        title: '軌道エレベーター',
+        summary: 'ロケットに頼らず地上と宇宙をケーブルで結ぶ夢のインフラ。実現に必要な物理学と素材科学に迫る。',
+        works: [
+          { title: '『楽園の泉』', author: 'アーサー・C・クラーク', note: '赤道直下の島から静止軌道へと伸びる「天国への梯子」の建設に挑む技術者の執念を描く古典的名作。' }
+        ],
+        terms: [
+          {
+            id: 'c06-t1',
+            name: '静止軌道（GEO）',
+            definition: '赤道上空約35,786kmの円軌道。衛星の公転周期が地球の自転周期と一致するため、地上からは空の一点に静止して見える軌道。',
+            insight: '軌道エレベーターの重心（拠点ステーション）を置くための絶対条件となる空間。『楽園の泉』では、政治・宗教的な対立を乗り越えて赤道上の最適な建設地を確保するリアルな交渉劇が描かれる。'
+          },
+          {
+            id: 'c06-t2',
+            name: 'カーボンナノチューブ（CNT）',
+            definition: '炭素原子が網目状に結びついた筒状のナノ物質。鋼鉄の数十倍の引張強度と軽さを兼ね備え、軌道エレベーターのケーブル候補とされる。',
+            insight: '『楽園の泉』執筆当時は「連続単結晶ダイヤモンド繊維」という架空素材で描かれたが、1991年のCNT発見によって理論上の実現可能性が一気に高まった。SFの想像力が現実の材料科学と響き合った代表例である。'
+          },
+          {
+            id: 'c06-t3',
+            name: 'クライマー・カウンターウェイト',
+            definition: 'ケーブルを昇降する輸送機（クライマー）と、地球の遠心力と重力のバランスを取るために静止軌道のさらに外側へ伸ばす重り（カウンターウェイト）。',
+            insight: '全長約10万kmに及ぶケーブルが自重で落下しないよう、遠心力で外側に引っ張り続ける物理メカニズムの要。宇宙開発を「一部の英雄の冒険」から「日常の物流インフラ」へと変える鍵となる装置である。'
+          }
+        ]
+      },
+
+      // ==================== PART 2 ====================
+      {
+        chapter: 7,
+        part: 2,
+        title: '地震・火山噴火',
+        summary: '変動帯に位置する日本列島が直面する地学的リスク。破局的噴火や列島沈没の思考実験から防災を捉え直す。',
+        works: [
+          { title: '『日本沈没』', author: '小松左京', note: 'マントル対流の異常による日本列島の沈没と、国家・国民の存亡を描いた日本SF史上の不朽の名作。' },
+          { title: '『死都日本』', author: '石黒耀', note: '南九州・加久藤カルデラの破局噴火と巨大火砕流が日本社会を麻痺させる過程を圧倒的リアリティで描く。' },
+          { title: '『富士山噴火』', author: '高嶋哲夫', note: '首都圏に降り注ぐ火山灰がインフラ・交通・経済を寸断する現代的リスクを克明にシミュレート。' }
+        ],
+        terms: [
+          {
+            id: 'c07-t1',
+            name: 'プレートテクトニクス',
+            definition: '地球の表面を覆う複数の岩盤（プレート）がマントル対流に乗って移動・衝突・沈み込みを起こすことで、地震や造山運動が生じるという地球科学理論。',
+            insight: '『日本沈没』は、当時まだ確立されたばかりだったプレートテクトニクス理論をいち早く物語に取り入れ、日本の地学的宿命を描き出した。「国土を失った民族はどう生きるのか」という根源的な問いを投げかける。'
+          },
+          {
+            id: 'c07-t2',
+            name: 'カルデラ破局噴火',
+            definition: '地下の巨大マグマ溜まりが一気に噴出し、数千年に一度の規模で広大な陥没地形（カルデラ）と壊滅的な火砕流をもたらす超巨大噴火。',
+            insight: '『死都日本』では、7300年前の鬼界カルデラ噴火クラスの災害が現代の九州で起きた場合の被害を精密に描写。通常の防災計画では想定しきれない「低頻度・甚大被害（ブラックスワン）」への想像力を鍛える。'
+          },
+          {
+            id: 'c07-t3',
+            name: '火山冬（ボルカニック・ウィンター）',
+            definition: '巨大噴火によって成層圏まで吹き上げられた大量の火山灰や硫酸エアロゾルが太陽光を遮り、地球規模で気温が急低下する現象。',
+            insight: '『富士山噴火』や『死都日本』で描かれるように、噴火の影響は現地だけでなく、広域降灰による精密機器の故障や日照不足による世界的な食料危機へと連鎖する。現代社会のインフラの脆弱性を浮き彫りにする概念。'
+          }
+        ]
+      },
+      {
+        chapter: 8,
+        part: 2,
+        title: '感染症',
+        summary: 'パンデミックは医療だけでなく社会のルールや人間関係を根底から変える。コロナ禍を予見した名作群。',
+        works: [
+          { title: '『復活の日』', author: '小松左京', note: '致死率100%の細菌兵器ウイルスにより人類がほぼ死滅し、南極観測隊だけが残される壮大なパンデミックSF。' },
+          { title: '『天冥の標Ⅱ 救世群』', author: '小川一水', note: '不治の病のキャリアとして隔離された人々が、偏見と闘いながら医療と共同体を築く感動作。' },
+          { title: '『新しい時代への歌』', author: 'サラ・ピンスカー', note: '疫病の流行により「人と集まること」が違法化された世界で、音楽とつながりを取り戻そうとする物語。' }
+        ],
+        terms: [
+          {
+            id: 'c08-t1',
+            name: 'パンデミック・致死率',
+            definition: '感染症が国境を越えて世界規模で流行すること（パンデミック）と、感染者のうち死亡する人の割合（致死率）や感染力のバランス。',
+            insight: '『復活の日』では、寒冷地で不活化するウイルスの特性により南極だけが生き残る。感染の拡大スピードと社会の対応能力の競争を描き、危機下における国家間の連携や情報の透明性の重要性を示している。'
+          },
+          {
+            id: 'c08-t2',
+            name: 'バイオハザード・隔離社会',
+            definition: '病原体の漏洩や感染拡大を防ぐための厳格な検疫・封じ込め措置と、それに伴い感染者や地域が社会から切り離される状況。',
+            insight: '『天冥の標Ⅱ 救世群』では、未知の感染症の保菌者が差別と隔離の対象となる中で、当事者たちが知識と連帯によって尊厳を守り抜く姿が描かれる。パンデミック時に露呈する「分断と偏見」への警鐘となっている。'
+          },
+          {
+            id: 'c08-t3',
+            name: '非接触・遠隔社会',
+            definition: '感染症リスクを避けるために物理的な接触や集会が制限され、VR・ホログラム・オンライン通信が生活の基盤となった社会形態。',
+            insight: 'コロナ禍直前の2019年に出版された『新しい時代への歌』は、リモートワークや配信ライブが当たり前になり、対面でのライブが地下活動化した世界を驚くべき精度で予見した。便利さの裏で失われる「身体的な共鳴」を問う。'
+          }
+        ]
+      },
+      {
+        chapter: 9,
+        part: 2,
+        title: '気候変動',
+        summary: '温暖化や異常気象がもたらす食料・水資源の争奪戦。「クリフィ（気候フィクション）」が描く近未来の現実。',
+        works: [
+          { title: '『蜜蜂』', author: 'マヤ・ルンデ', note: 'ミツバチの絶滅によって受粉が失われた近未来の中国など、3つの時代を交錯させて環境危機を描くベストセラー。' },
+          { title: '『神の水』', author: 'パオロ・バチガルピ', note: '深刻な干ばつに襲われたアメリカ南西部を舞台に、水資源をめぐる企業・州の血みどろの争奪戦を描く。' },
+          { title: '『2084年報告書』', author: 'ジェームズ・ローレンス・パウエル', note: '気候科学者が2084年時点の未来の科学者たちへのインタビュー形式で、温暖化対策に失敗した地球を警告する。' }
+        ],
+        terms: [
+          {
+            id: 'c09-t1',
+            name: 'クリフィ（Cli-Fi）',
+            definition: 'Climate Fiction（気候フィクション）の略。地球温暖化、海面上昇、生態系崩壊など気候変動が引き起こす社会変容を描くSFジャンル。',
+            insight: '『蜜蜂』では、昆虫の減少によって人間が手作業で果樹に受粉させる未来が描かれる。遠い宇宙の物語ではなく、現在進行形の環境問題が私たちの食卓や家族の生活にどう直結するかを実感させるジャンルである。'
+          },
+          {
+            id: 'c09-t2',
+            name: 'ティッピング・ポイント',
+            definition: '気候システムが一定の閾値を超えたことで、温室効果ガスの削減を行っても元の状態に戻らなくなる不可逆的な臨界点。',
+            insight: '『2084年報告書』では、永久凍土の融解や氷床の崩壊が連鎖し、人間が制御できないスピードで温暖化が加速する恐怖が科学的知見に基づき描かれる。「まだ間に合う」という先送りの心理に対する強烈な警告である。'
+          },
+          {
+            id: 'c09-t3',
+            name: 'ジオエンジニアリング（気候工学）',
+            definition: '成層圏へのエアロゾル散布や海洋肥沃化など、大規模な科学技術的介入によって地球の気候システムを人為的に制御しようとする試み。',
+            insight: '『神の水』の厳しい水不足の世界や気候SFでは、技術による強引な解決策が別の地域の異常気象や新たな格差を生むジレンマが描かれる。「技術で環境をハックすることの是非」を問う現代的テーマである。'
+          }
+        ]
+      },
+      {
+        chapter: 10,
+        part: 2,
+        title: '戦争',
+        summary: '核の冬からAI無人兵器の自律化まで。テクノロジーの進化が「戦争のあり方」と人間性をどう変えるのか。',
+        works: [
+          { title: '『渚にて』', author: 'ネヴィル・シュート', note: '核戦争後の北半球が死滅し、南半球のオーストラリアへ死の灰が迫る中、静かに最期を迎える人々を描く。' },
+          { title: '『戦闘妖精・雪風〈改〉』', author: '神林長平', note: '異星体との戦場で高度な戦術AIを搭載した無人戦闘機と、機械に信頼を寄せるパイロットを描く日本SFの傑作。' },
+          { title: '『スローターハウス５』', author: 'カート・ヴォネガット', note: 'ドレスデン無差別爆撃の体験をもとに、時間から切り離された主人公を通じて戦争の不条理を描く反戦SF。' }
+        ],
+        terms: [
+          {
+            id: 'c10-t1',
+            name: 'MAD（相互確証破壊）・死の灰',
+            definition: '核保有国同士が核攻撃を行えば双方とも完全に破壊されるため攻撃を抑止できるという戦略理論（MAD）と、核爆発後に降り注ぐ放射性降下物（死の灰）。',
+            insight: '『渚にて』は、偶発的な引き金でMADが崩壊した後の世界を、パニックではなく日常の延長線上の静けさで描いた。核抑止論の危うさと、人類全体の破滅という現実的脅威を突きつける。'
+          },
+          {
+            id: 'c10-t2',
+            name: 'LAWS（自律型致死兵器）',
+            definition: '人間の直接的な操作を介さず、AIが自ら標的を探索・識別し、殺傷・破壊の判断を下す自律型兵器システム。',
+            insight: '『戦闘妖精・雪風〈改〉』では、任務遂行のために人間のパイロットさえ切り捨てる合理的AI「雪風」と人間の関係が描かれる。現代のドローン戦争の先にある「殺傷の責任は誰が負うのか」という国際法・倫理の核心を突く。'
+          },
+          {
+            id: 'c10-t3',
+            name: '非線形時間・戦争トラウマ',
+            definition: '過去・現在・未来が同時に存在するという非線形な時間認識を通じ、戦争のトラウマ（PTSD）や死の受容を表現する手法。',
+            insight: '『スローターハウス５』の主人公は、戦場の記憶と戦後の日常をランダムに行き来し「そういうものだ（So it goes）」と呟く。戦争の暴力は終わった後も個人の時間感覚を破壊し続けるという痛切な真実をSFの形式で描き出した。'
+          }
+        ]
+      },
+      {
+        chapter: 11,
+        part: 2,
+        title: '宇宙災害（隕石・太陽フレア）',
+        summary: '地球外から突然降りかかる天体衝突や巨大太陽フレア。現代の高度情報化社会が抱える宇宙リスクを知る。',
+        works: [
+          { title: '『神の鉄槌』', author: 'アーサー・C・クラーク', note: '地球衝突コースに乗った巨大彗星を、推進エンジンを取り付けて軌道変更しようとする人類の防衛作戦を描く。' },
+          { title: '『赤いオーロラの街で』', author: 'コーリー・ドクトロウ', note: '巨大太陽フレアによって電力網とインターネットが完全に喪失した街で、人々が協力しサバイバルする中編。' }
+        ],
+        terms: [
+          {
+            id: 'c11-t1',
+            name: 'NEO（地球近傍天体）',
+            definition: '地球の軌道に接近する軌道を持つ小惑星や彗星（Near-Earth Object）。恐竜絶滅のような大規模災害を引き起こす可能性がある天体群。',
+            insight: '『神の鉄槌』では、発見された巨大天体「カーリー」の衝突確率が計算され、人類に残されたわずかな猶予期間での国際協力が描かれる。現在もNASAなどが監視を続ける「現実の宇宙リスク」である。'
+          },
+          {
+            id: 'c11-t2',
+            name: 'プラネタリー・ディフェンス',
+            definition: '地球に衝突する恐れのある小惑星などを早期発見し、探査機の衝突や核爆発、重力トラクター等で軌道を変えて地球を守る惑星防衛計画。',
+            insight: '『神の鉄槌』で描かれた軌道変更ミッションは、2022年にNASAが小惑星に探査機を衝突させて軌道変更に成功した「DART計画」として現実のものとなった。SFが現実の宇宙防衛政策を牽引した好例である。'
+          },
+          {
+            id: 'c11-t3',
+            name: 'CME（コロナ質量放出）・磁気嵐',
+            definition: '太陽表面の爆発（太陽フレア）に伴い大量のプラズマが放出され、地球の磁場を激しく乱す磁気嵐を引き起こす現象。',
+            insight: '『赤いオーロラの街で』では、巨大磁気嵐により変圧器が焼き切れ、スマホも決済も水道のポンプも止まった現代都市が描かれる。デジタル技術に依存しきった現代文明がいかに太陽活動に対して脆弱かを教えてくれる。'
+          }
+        ]
+      },
+
+      // ==================== PART 3 ====================
+      {
+        chapter: 12,
+        part: 3,
+        title: '管理社会・未来の政治',
+        summary: '恐怖による支配か、快楽と透明性による自発的服従か。ディストピア小説が暴く権力とテクノロジーの罠。',
+        works: [
+          { title: '『一九八四年』', author: 'ジョージ・オーウェル', note: 'テレスクリーンによる監視と言語統制で個人の内面まで支配する全体主義を描いたディストピアの原点。' },
+          { title: '『すばらしい新世界』', author: 'オルダス・ハクスリー', note: '遺伝子操作と快楽薬物「ソーマ」、消費社会によって不満そのものを消し去る管理社会を描く。' },
+          { title: '『ザ・サークル』', author: 'デイヴ・エガーズ', note: '巨大IT企業が推進する「完全な透明性」とSNSの承認欲求が、自発的な全監視社会を生み出す現代の寓話。' }
+        ],
+        terms: [
+          {
+            id: 'c12-t1',
+            name: 'ディストピア・全監視社会',
+            definition: 'ユートピア（理想郷）の対義語であり、高度な監視技術や制度によって個人の自由・尊厳が奪われた暗黒社会。',
+            insight: '『一九八四年』の「ビッグ・ブラザー」による強制的な監視に対し、『ザ・サークル』では「秘密は嘘である」という善意の理念のもと、人々が自らカメラを装着して私生活をSNSに公開する。現代のプラットフォーム資本主義への鋭い批判となっている。'
+          },
+          {
+            id: 'c12-t2',
+            name: 'ニュースピーク・二重思考',
+            definition: '反逆的な思想そのものを抱けなくするために語彙を削減した人工言語（ニュースピーク）と、矛盾する二つの信念を同時に受け入れる心理操作（二重思考）。',
+            insight: '『一九八四年』で描かれた「言葉の破壊による思考の制限」は、現代のSNSにおけるエコーチェンバー現象やポスト真実（フェイクニュース）の時代において、驚くほどの先見性を持って読み返されている。'
+          },
+          {
+            id: 'c12-t3',
+            name: 'ソーマ（快楽による統治）',
+            definition: '不安や不満を感じた瞬間に服用することで、副作用なく多幸感をもたらし、社会への疑問を麻痺させる合法ドラッグ。',
+            insight: '『すばらしい新世界』では、暴力や恐怖ではなく「快楽と娯楽の過剰供給」によって人々を従順にする統治が描かれた。スマホの無限スクロールやアルゴリズムによる快楽最適化に浸る現代人への警告でもある。'
+          }
+        ]
+      },
+      {
+        chapter: 13,
+        part: 3,
+        title: 'ジェンダー',
+        summary: '「男と女」という二元論や家族・出産の制度は絶対的なものか。SFの思考実験がジェンダー規範を揺さぶる。',
+        works: [
+          { title: '『闇の左手』', author: 'アーシュラ・K・ル＝グウィン', note: '普段は性別を持たず、発情期にのみ男女どちらかの性になる人類の惑星を描いたフェミニズムSFの金字塔。' },
+          { title: '『侍女の物語』', author: 'マーガレット・アトウッド', note: '少子化と宗教全体主義により、妊娠可能な女性が「産む道具」として支配される近未来を描く。' },
+          { title: '『徴産制』', author: '田中兆子', note: '深刻な少子化対策として、健康な女性に兵役ならぬ「出産義務」が課される日本社会を描いた問題作。' }
+        ],
+        terms: [
+          {
+            id: 'c13-t1',
+            name: 'アンドロジナス（両性具有）',
+            definition: '男性と女性の両方の性質を併せ持つこと、あるいは固定された性別を持たない存在や文化様式。',
+            insight: '『闇の左手』の惑星ゲセンの人々は、誰もが母親にも父親にもなり得るため、戦争や性差別が存在しない。性別を固定しない社会を想像することで、現実世界の私たちがどれほど無意識にジェンダー役割に縛られているかを照射する。'
+          },
+          {
+            id: 'c13-t2',
+            name: '生殖管理体制',
+            definition: '国家や権力が人口維持や優生思想のために、個人の妊娠・出産・中絶・家族形成の権利を厳格に管理・統制するシステム。',
+            insight: '『侍女の物語』では、環境汚染による不妊の蔓延を背景に、女性の身体と名前が国家に奪われる恐怖が描かれた。リプロダクティブ・ライツ（性と生殖に関する権利）をめぐる現代の政治的対立と地続きのテーマである。'
+          },
+          {
+            id: 'c13-t3',
+            name: '徴産制・人工子宮',
+            definition: '少子化対策として出産を国民の義務とする制度（徴産制）と、母体の外で胎児を育成する技術（人工子宮）。',
+            insight: '『徴産制』では「国の存続」という大義名分のもと個人の身体の自己決定権が侵害される不条理が描かれ、またSFにおける人工子宮の議論は「妊娠・出産の負担から女性が解放される未来」の光と影を問いかける。'
+          }
+        ]
+      },
+      {
+        chapter: 14,
+        part: 3,
+        title: 'マインド・アップロード',
+        summary: '脳の記憶と意識をコンピュータへ転送できたら、それは「本当の私」なのか。アイデンティティの哲学に挑む。',
+        works: [
+          { title: '『順列都市』', author: 'グレッグ・イーガン', note: '仮想空間にアップロードされたコピー人間たちの苦悩と、意識の連続性をめぐる過激な思考実験SF。' },
+          { title: '『ゼンデギ』', author: 'グレッグ・イーガン', note: '不治の病に侵された父親が、幼い息子のために自分の人格コピーを仮想空間に残そうとする切実な物語。' },
+          { title: '『都市と星』', author: 'アーサー・C・クラーク', note: '10億年後の未来都市で、記憶バンクに保存された意識が何度も肉体を得て再生する人類を描く叙事詩。' }
+        ],
+        terms: [
+          {
+            id: 'c14-t1',
+            name: '全脳エミュレーション（WBE）',
+            definition: '人間の脳の神経回路やシナプス結合を微細にスキャンし、コンピュータ上で完全に再現・動作させる技術（マインド・アップロード）。',
+            insight: '『ゼンデギ』では、完全な意識の再現に届かない不完全なAIコピー（プロキシ）を遺すことの倫理と愛が描かれる。肉体の死を超越する究極のデジタル技術として、神経科学と情報工学の交差点で研究が議論されている。'
+          },
+          {
+            id: 'c14-t2',
+            name: 'コピー問題（同一性の謎）',
+            definition: '脳のデータをコピーして仮想空間に起動したとき、元の肉体の「私」とデジタルの「私」のどちらが本人なのかという哲学的問題。',
+            insight: '『順列都市』では、コピーされた瞬間に「自分が複製にすぎない」と気づいて発狂・自殺する人々が描かれる。意識の連続性とは何か、もし自分が複数人同時に存在したら法的人格や財産はどうなるのかという難問を突きつける。'
+          },
+          {
+            id: 'c14-t3',
+            name: 'ダスト理論・主観時間',
+            definition: '宇宙に散在する計算状態の断片（ダスト）が人間自身の意識の主観的な連続性によって結びつき、シミュレーション世界が自律的に成立するという仮説。',
+            insight: '『順列都市』の主人公が提唱するこの過激な理論では、外部のスーパーコンピュータが停止しても、計算の内部にいる意識にとっては主観時間が永遠に流れ続ける。「現実とは何か」を根底から揺さぶるハードSFの極致である。'
+          }
+        ]
+      },
+      {
+        chapter: 15,
+        part: 3,
+        title: '時間',
+        summary: '過去は変えられるのか、歴史の「もしも」は何を語るのか。時間SFが暴く歴史の重みと人間の選択。',
+        works: [
+          { title: '『キンドレッド』', author: 'オクテイヴィア・E・バトラー', note: '1970年代の黒人女性が突然19世紀の奴隷制時代の南部へタイムスリップし、自らの先祖を救うこととなる傑作。' },
+          { title: '『高い城の男』', author: 'フィリップ・K・ディック', note: '第二次世界大戦で枢軸国（日本とドイツ）が勝利し、アメリカが分割統治されている歴史改変SFの古典。' }
+        ],
+        terms: [
+          {
+            id: 'c15-t1',
+            name: 'タイムパラドックス',
+            definition: '時間旅行によって過去を改変した結果、「過去の自分の祖先を殺してしまう（親殺しのパラドックス）」など論理的な矛盾が生じる現象。',
+            insight: 'SFでは「歴史の自己修復力」や「平行世界（パラレルワールド）への分岐」によって解決されることが多い。単なるSFのパズルにとどまらず、因果律と人間の自由意志の関係を問う哲学的装置として機能する。'
+          },
+          {
+            id: 'c15-t2',
+            name: '歴史改変（オルタナティブ・ヒストリー）',
+            definition: '現実の歴史の重要な分岐点で「もし違う結果になっていたら」という仮定に基づき構築された別の歴史世界を描く手法。',
+            insight: '『高い城の男』では、日独に支配されたアメリカの中で、さらに「連合国が勝利した世界」を描く禁書が流通する二重構造がとられる。私たちが「当然」と思っている現在の世界も、無数の偶然の上に成り立つ脆いものだと気づかせる。'
+          },
+          {
+            id: 'c15-t3',
+            name: '時間跳躍（タイムスリップ）',
+            definition: 'タイムマシンなどの装置ではなく、超常的な現象や不可抗力によって現代の人間が過去や未来へと移動してしまうこと。',
+            insight: '『キンドレッド』では、現代の知識を持つ主人公が奴隷制の過酷な現実を身体で体験することで、歴史を「教科書の中の過去の出来事」から「現在と地続きの痛み」へと引き戻す。歴史認識を問い直す強力な文学的手法である。'
+          }
+        ]
+      },
+      {
+        chapter: 16,
+        part: 3,
+        title: 'ファーストコンタクト',
+        summary: '地球外知的生命体との最初の遭遇。宇宙は友好的か、それとも生存を懸けた冷酷なサバイバルの場か。',
+        works: [
+          { title: '『三体』', author: '劉慈欣', note: '異星文明との接触を機に、宇宙の残酷な生存法則「暗黒森林理論」と人類の存亡を賭けた頭脳戦を描く世界的ベストセラー。' },
+          { title: '『プロジェクト・ヘイル・メアリー』', author: 'アンディ・ウィアー', note: '太陽の危機を救うため単身宇宙へ飛んだ科学者が、異星人の技術者と科学・言語を通じて友情と協力を築く感動作。' },
+          { title: '『幼年期の終わり』', author: 'アーサー・C・クラーク', note: '圧倒的な知性を持つ異星人「オーバーロード」の到来によって、人類が平和と繁栄の果てに次の進化へと向かう古典。' }
+        ],
+        terms: [
+          {
+            id: 'c16-t1',
+            name: 'フェルミのパラドックス',
+            definition: '「宇宙の広大さと年齢を考えれば地球外文明は無数に存在するはずなのに、なぜ私たちはまだ一度も出会っていないのか」という矛盾。',
+            insight: '物理学者エンリコ・フェルミが投げかけたこの疑問に対し、SFは「文明は自滅する（グレート・フィルター）」「意図的に隠れている」など無数の仮説を提示してきた。宇宙における人類の孤独と未来を考える出発点である。'
+          },
+          {
+            id: 'c16-t2',
+            name: '暗黒森林理論',
+            definition: '宇宙は暗黒の森林であり、すべての文明は猟師である。他文明の善意を確かめる術がないため、発見した相手は即座に滅ぼすのが最適解になるという仮説。',
+            insight: '『三体』で提示されたこの冷徹な宇宙社会学は、ボイジャー探査機のように地球の位置を宇宙へ発信し続けることへの強烈な警鐘となった。猜疑心と先制攻撃の連鎖は、国際政治の「安全保障のジレンマ」のメタファーでもある。'
+          },
+          {
+            id: 'c16-t3',
+            name: '異星言語解読・オーバーロード',
+            definition: '共通の文化を持たない異星人との科学的・言語的コミュニケーションの構築（異星言語解読）と、人類を導く超越的異星知性（オーバーロード）。',
+            insight: '『プロジェクト・ヘイル・メアリー』では物理学と数学という宇宙共通言語から友情が芽生える一方、『幼年期の終わり』では人類を管理・保護するオーバーロードがもたらす「黄金時代と創造性の喪失」が描かれる。対照的な他者との向き合い方を示す。'
+          }
+        ]
+      },
+      {
+        chapter: 17,
+        part: 3,
+        title: '地球外生命・宇宙生物学',
+        summary: '地球の常識が通用しない異形の生命たち。人間中心主義を超え、「生命とは何か」の定義を拡張する。',
+        works: [
+          { title: '『ソラリス』', author: 'スタニスワフ・レム', note: '惑星全体を覆う知性を持つ「海」と、人間の記憶を実体化させる現象を通じ、他者理解の不可能性を描く哲学SF。' },
+          { title: '『竜の卵』', author: 'ロバート・L・フォワード', note: '地球の670億倍の重力を持つ中性子星の表面で、人間の100万倍の速度で進化する生命体「チーラ」を描くハードSF。' },
+          { title: '『銀河ヒッチハイク・ガイド』', author: 'ダグラス・アダムズ', note: '地球消滅から始まる不条理でユーモラスな宇宙旅行を通じ、宇宙の広大さと人間のちっぽけさを笑い飛ばす名作。' }
+        ],
+        terms: [
+          {
+            id: 'c17-t1',
+            name: 'アストロバイオロジー',
+            definition: '宇宙における生命の起源・進化・分布・未来を研究する学際的科学（宇宙生物学）。地球外の極限環境における生命の可能性を探る。',
+            insight: '水と炭素を前提とした「地球型生命」の枠を超え、メタンの海や氷の衛星の地下海など、多様な環境での生命存在を想定する視点は、SFの想像力と現代の惑星探査（エウロパやエンケラドゥス探査）を結びつけている。'
+          },
+          {
+            id: 'c17-t2',
+            name: '知性を持つ海（ソラリス）',
+            definition: '惑星ソラリスの表面を覆う巨大な原形質の海。高度な知性を持ちながら、人類の科学や言語では決して意図や思考を理解できない究極の「他者」。',
+            insight: '『ソラリス』の著者レムは、「人間は宇宙に鏡を求めているだけで、真の異星人など理解できない」と喝破した。異なる価値観や文化を持つ他者を、自分の都合の良い枠組みに当てはめて理解したつもりになる人間の傲慢さを鋭く突く。'
+          },
+          {
+            id: 'c17-t3',
+            name: '非炭素生命（中性子星生命）',
+            definition: '化学結合（炭素ベース）ではなく、中性子星表面の超高重力・超強磁場下で強い核力によって結びつく素粒子から構成された生命体。',
+            insight: '『竜の卵』では、核反応のスピードで思考・生活するため、人間の1時間が彼らにとっての数百年に相当する生命体「チーラ」が描かれる。生命の定義を「構造と情報処理のシステム」へと拡張する、ハードSFの想像力の勝利である。'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      selectedPart: 'all',          // 'all' | 1 | 2 | 3
+      selectedChapters: new Set(),  // Set of chapter numbers (1..17)
+      searchQuery: '',              // Lowercase trimmed search text
+      viewMode: 'browser',          // 'browser' | 'flashcard'
+      flashcards: [],               // Filtered list of term objects for flashcard mode
+      flashIndex: 0,
+      isFlipped: false,
+      learnedIds: new Set(),        // Set of term IDs marked as learned
+      activeModalTermId: null
+    };
+
+    // Flatten all terms for quick lookup & flashcard pool
+    const ALL_TERMS = [];
+    SF_DATA.forEach(ch => {
+      ch.terms.forEach(t => {
+        ALL_TERMS.push({
+          ...t,
+          chapter: ch.chapter,
+          part: ch.part,
+          chapterTitle: ch.title,
+          chapterSummary: ch.summary,
+          works: ch.works
+        });
+      });
+    });
+
+    // =========================================================================
+    // 3. FILTERING LOGIC
+    // =========================================================================
+    function getFilteredData() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return SF_DATA.map(ch => {
+        // 1. Part check
+        if (state.selectedPart !== 'all' && ch.part !== state.selectedPart) {
+          return null;
+        }
+        // 2. Selected chapter chips check
+        if (state.selectedChapters.size > 0 && !state.selectedChapters.has(ch.chapter)) {
+          return null;
+        }
+
+        // 3. Search query check
+        if (!q) {
+          return ch;
+        }
+
+        const chapterMatches =
+          ch.title.toLowerCase().includes(q) ||
+          ch.summary.toLowerCase().includes(q) ||
+          `ch.${String(ch.chapter).padStart(2, '0')}`.includes(q) ||
+          `第${ch.chapter}章`.includes(q) ||
+          ch.works.some(w => w.title.toLowerCase().includes(q) || w.author.toLowerCase().includes(q) || w.note.toLowerCase().includes(q));
+
+        const matchingTerms = ch.terms.filter(t =>
+          t.name.toLowerCase().includes(q) ||
+          t.definition.toLowerCase().includes(q) ||
+          t.insight.toLowerCase().includes(q)
+        );
+
+        if (chapterMatches) {
+          return ch; // Show all terms in matching chapter/work
+        } else if (matchingTerms.length > 0) {
+          return {
+            ...ch,
+            terms: matchingTerms
+          };
+        }
+        return null;
+      }).filter(Boolean);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderPartTabs();
+      renderChapterChips();
+      const filtered = getFilteredData();
+      updateStatusSummary(filtered);
+
+      if (state.viewMode === 'browser') {
+        renderBrowserView(filtered);
+      } else {
+        syncFlashcardsWithFilter(filtered);
+        renderFlashcardView();
+      }
+    }
+
+    function renderPartTabs() {
+      const container = document.getElementById('partTabs');
+      const parts = [PARTS_META.all, PARTS_META[1], PARTS_META[2], PARTS_META[3]];
+
+      container.innerHTML = parts.map(p => {
+        const isActive = state.selectedPart === p.id;
+        const count = p.id === 'all'
+          ? SF_DATA.length
+          : SF_DATA.filter(c => c.part === p.id).length;
+
+        const baseClasses = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer select-none';
+        const stateClasses = isActive
+          ? p.activeTabClass
+          : 'bg-slate-950/70 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white';
+
+        const dotColor = p.id === 'all' ? '#94a3b8' : p.accentHex;
+
+        return `
+          <button onclick="selectPart(${typeof p.id === 'string' ? `'${p.id}'` : p.id})" class="${baseClasses} ${stateClasses}">
+            <span class="w-2 h-2 rounded-full" style="background-color: ${isActive && p.id !== 'all' ? '#0f172a' : dotColor};"></span>
+            <span>${p.label}</span>
+            <span class="text-[11px] font-mono opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderChapterChips() {
+      const container = document.getElementById('chapterChips');
+      const clearBtn = document.getElementById('clearChaptersBtn');
+
+      if (state.selectedChapters.size > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const visibleChapters = SF_DATA.filter(ch =>
+        state.selectedPart === 'all' || ch.part === state.selectedPart
+      );
+
+      container.innerHTML = visibleChapters.map(ch => {
+        const isSelected = state.selectedChapters.has(ch.chapter);
+        const pMeta = PARTS_META[ch.part];
+        const chNum = String(ch.chapter).padStart(2, '0');
+
+        const activeStyle = isSelected
+          ? `${pMeta.chipActiveClass} font-bold shadow-sm`
+          : 'bg-slate-950/60 text-slate-400 border-slate-800/90 hover:border-slate-600 hover:text-slate-200';
+
+        return `
+          <button 
+            onclick="toggleChapter(${ch.chapter})" 
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition-all cursor-pointer ${activeStyle}"
+          >
+            <span class="font-mono text-[11px] opacity-80">Ch.${chNum}</span>
+            <span>${ch.title}</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900/80 text-slate-300">${ch.terms.length}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateStatusSummary(filteredChapters) {
+      const chCount = filteredChapters.length;
+      const termCount = filteredChapters.reduce((sum, ch) => sum + ch.terms.length, 0);
+      document.getElementById('statusSummary').textContent = `表示中: ${chCount}カテゴリー / ${termCount}用語`;
+    }
+
+    function renderBrowserView(filteredChapters) {
+      const container = document.getElementById('browserView');
+
+      if (filteredChapters.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-12 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">該当する用語・作品が見つかりませんでした</h3>
+            <p class="text-sm text-slate-400 max-w-md mx-auto">
+              検索キーワードを変更するか、フィルター条件をリセットして全17カテゴリーを表示してください。
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors">
+              フィルターをすべてリセット
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredChapters.map(ch => {
+        const pMeta = PARTS_META[ch.part];
+        const chNum = String(ch.chapter).padStart(2, '0');
+
+        const worksHtml = ch.works.map(w => `
+          <div class="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-slate-600 text-xs transition-colors" title="${escapeHtml(w.note)}">
+            <svg class="w-3.5 h-3.5 ${pMeta.textClass} shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="font-bold text-slate-100">${escapeHtml(w.title)}</span>
+            <span class="text-slate-400">（${escapeHtml(w.author)}）</span>
+          </div>
+        `).join('');
+
+        const termsHtml = ch.terms.map(t => {
+          const isLearned = state.learnedIds.has(t.id);
+          return `
+            <article 
+              onclick="openTermDetail('${t.id}')"
+              class="group bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-600 rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer shadow-md hover:shadow-xl hover:-translate-y-0.5"
+            >
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-sky-300 transition-colors leading-snug">
+                    ${highlightText(t.name)}
+                  </h4>
+                  ${isLearned ? '<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">習得済</span>' : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                  ${highlightText(t.definition)}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                <span class="text-slate-400 group-hover:text-slate-300 truncate pr-2">
+                  思考実験・作品解説を読む
+                </span>
+                <span class="inline-flex items-center gap-1 font-semibold ${pMeta.textClass} shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span>詳細</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-slate-900/50 border ${pMeta.borderClass} rounded-3xl p-5 sm:p-7 space-y-5 shadow-lg">
+            
+            <!-- Chapter Header -->
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 border-b border-slate-800/90 pb-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border ${pMeta.badgeClass}">
+                    ${pMeta.shortLabel}
+                  </span>
+                  <span class="font-mono text-xs font-bold text-slate-400">
+                    CHAPTER ${chNum}
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                  ${highlightText(ch.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  ${highlightText(ch.summary)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Terms Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${termsHtml}
+            </div>
+
+            <!-- Representative Works Bar -->
+            <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${pMeta.accentHex};"></span>
+                  このテーマの代表作
+                </span>
+                <span class="text-[11px] text-slate-500">用語カードクリックで作品解説を表示</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${worksHtml}
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. FLASHCARD LEARNING MODE LOGIC
+    // =========================================================================
+    function syncFlashcardsWithFilter(filteredChapters) {
+      const pool = [];
+      filteredChapters.forEach(ch => {
+        ch.terms.forEach(t => {
+          pool.push({
+            ...t,
+            chapter: ch.chapter,
+            part: ch.part,
+            chapterTitle: ch.title,
+            works: ch.works
+          });
+        });
+      });
+      state.flashcards = pool;
+      if (state.flashIndex >= state.flashcards.length) {
+        state.flashIndex = 0;
+      }
+    }
+
+    function renderFlashcardView() {
+      const total = state.flashcards.length;
+      const stage = document.getElementById('flashcardStage');
+      const progressText = document.getElementById('flashProgressText');
+      const progressBar = document.getElementById('flashProgressBar');
+      const learnedBadge = document.getElementById('learnedCountBadge');
+
+      learnedBadge.textContent = `習得済み: ${state.learnedIds.size} / ${ALL_TERMS.length}件`;
+
+      if (total === 0) {
+        progressText.textContent = '0 / 0';
+        progressBar.style.width = '0%';
+        stage.innerHTML = `
+          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-10 text-center space-y-3">
+            <p class="text-base font-bold text-white">対象となる用語がありません</p>
+            <p class="text-xs text-slate-400">検索条件または章フィルターを解除してください。</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950">リセット</button>
+          </div>
+        `;
+        return;
+      }
+
+      const current = state.flashcards[state.flashIndex];
+      const pMeta = PARTS_META[current.part];
+      const chLabel = `Ch.${String(current.chapter).padStart(2, '0')} ${current.chapterTitle}`;
+      const isLearned = state.learnedIds.has(current.id);
+
+      progressText.textContent = `${state.flashIndex + 1} / ${total}`;
+      progressBar.style.width = `${((state.flashIndex + 1) / total) * 100}%`;
+
+      // Update card flip transform
+      const inner = document.getElementById('flashcardInner');
+      if (inner) {
+        if (state.isFlipped) {
+          inner.classList.add('rotate-y-180');
+        } else {
+          inner.classList.remove('rotate-y-180');
+        }
+      }
+
+      // Update Front
+      const frontBadge = document.getElementById('fcFrontChapterBadge');
+      frontBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${pMeta.badgeClass}`;
+      frontBadge.textContent = chLabel;
+
+      document.getElementById('fcFrontTerm').textContent = current.name;
+
+      const learnedTag = document.getElementById('fcFrontLearnedTag');
+      if (isLearned) {
+        learnedTag.classList.remove('hidden');
+      } else {
+        learnedTag.classList.add('hidden');
+      }
+
+      // Update Back
+      document.getElementById('fcBackChapter').textContent = `${pMeta.shortLabel} / ${chLabel}`;
+      document.getElementById('fcBackTerm').textContent = current.name;
+      document.getElementById('fcBackDef').textContent = current.definition;
+      document.getElementById('fcBackInsight').textContent = current.insight;
+
+      const learnBtn = document.getElementById('fcMarkLearnedBtn');
+      if (isLearned) {
+        learnBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        learnBtn.textContent = '✓ 習得済み（解除）';
+      } else {
+        learnBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-slate-800 text-slate-300 border-slate-700 hover:border-emerald-500/50';
+        learnBtn.textContent = '☆ 習得済みにする';
+      }
+
+      document.getElementById('fcBackWorks').innerHTML = current.works.map(w => `
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200">
+          ${escapeHtml(w.title)} <span class="text-slate-400 ml-1">${escapeHtml(w.author)}</span>
+        </span>
+      `).join('');
+    }
+
+    function flipFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = !state.isFlipped;
+      const inner = document.getElementById('flashcardInner');
+      if (state.isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex + 1) % state.flashcards.length;
+      renderFlashcardView();
+    }
+
+    function prevFlashcard() {
+      if (state.flashcards.length === 0) return;
+      state.isFlipped = false;
+      state.flashIndex = (state.flashIndex - 1 + state.flashcards.length) % state.flashcards.length;
+      renderFlashcardView();
+    }
+
+    function shuffleFlashcards() {
+      if (state.flashcards.length <= 1) return;
+      for (let i = state.flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+      }
+      state.flashIndex = 0;
+      state.isFlipped = false;
+      renderFlashcardView();
+    }
+
+    function toggleLearnedCurrent() {
+      if (state.flashcards.length === 0) return;
+      const id = state.flashcards[state.flashIndex].id;
+      if (state.learnedIds.has(id)) {
+        state.learnedIds.delete(id);
+      } else {
+        state.learnedIds.add(id);
+      }
+      renderFlashcardView();
+    }
+
+    // =========================================================================
+    // 6. DETAIL MODAL & INTERACTIVE CONTROLS
+    // =========================================================================
+    function openTermDetail(termId) {
+      const item = ALL_TERMS.find(t => t.id === termId);
+      if (!item) return;
+
+      state.activeModalTermId = termId;
+      const pMeta = PARTS_META[item.part];
+      const chNum = String(item.chapter).padStart(2, '0');
+
+      const partTag = document.getElementById('modalPartTag');
+      partTag.className = `px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border ${pMeta.badgeClass}`;
+      partTag.textContent = pMeta.shortLabel;
+
+      document.getElementById('modalChapterTag').textContent = `Ch.${chNum} ${item.chapterTitle}`;
+      document.getElementById('modalTermTitle').textContent = item.name;
+      document.getElementById('modalDefinition').textContent = item.definition;
+      document.getElementById('modalInsight').textContent = item.insight;
+
+      document.getElementById('modalWorksList').innerHTML = item.works.map(w => `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm text-white">${escapeHtml(w.title)}</span>
+            <span class="text-xs text-slate-400 font-medium">著：${escapeHtml(w.author)}</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(w.note)}</p>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'detailModal') {
+        closeDetailModal();
+      }
+    }
+
+    function openRandomTerm() {
+      const filtered = getFilteredData();
+      const pool = [];
+      filtered.forEach(ch => ch.terms.forEach(t => pool.push(t)));
+      const source = pool.length > 0 ? pool : ALL_TERMS;
+      const randomItem = source[Math.floor(Math.random() * source.length)];
+      openTermDetail(randomItem.id);
+    }
+
+    function filterByModalChapter() {
+      const item = ALL_TERMS.find(t => t.id === state.activeModalTermId);
+      if (!item) return;
+      state.selectedPart = 'all';
+      state.selectedChapters.clear();
+      state.selectedChapters.add(item.chapter);
+      closeDetailModal();
+      setViewMode('browser');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. FILTER & VIEW MODE HANDLERS
+    // =========================================================================
+    function selectPart(partId) {
+      state.selectedPart = partId;
+      // Remove selected chapters that do not belong to the newly chosen part
+      if (partId !== 'all') {
+        const validSet = new Set(SF_DATA.filter(c => c.part === partId).map(c => c.chapter));
+        for (const ch of state.selectedChapters) {
+          if (!validSet.has(ch)) {
+            state.selectedChapters.delete(ch);
+          }
+        }
+      }
+      state.isFlipped = false;
+      state.flashIndex = 0;
+      renderAll();
+    }
+
+    function toggleChapter(chapterNum) {
+      if (state.selectedChapters.has(chapterNum)) {
+        state.selectedChapters.delete(chapterNum);
+      } else {
+        state.selectedChapters.add(chapterNum);
+      }
+      state.isFlipped = false;
+      state.flashIndex = 0;
+      renderAll();
+    }
+
+    function clearSelectedChapters() {
+      state.selectedChapters.clear();
+      state.isFlipped = false;
+      state.flashIndex = 0;
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      state.searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.selectedPart = 'all';
+      state.selectedChapters.clear();
+      state.searchQuery = '';
+      state.isFlipped = false;
+      state.flashIndex = 0;
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      state.isFlipped = false;
+
+      const browserView = document.getElementById('browserView');
+      const flashView = document.getElementById('flashcardView');
+
+      const btnBDesktop = document.getElementById('modeBrowserDesktop');
+      const btnFDesktop = document.getElementById('modeFlashDesktop');
+      const btnBMobile = document.getElementById('modeBrowserMobile');
+      const btnFMobile = document.getElementById('modeFlashMobile');
+
+      if (mode === 'browser') {
+        browserView.classList.remove('hidden');
+        flashView.classList.add('hidden');
+
+        btnBDesktop.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow';
+        btnFDesktop.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+        btnBMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow';
+        btnFMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      } else {
+        browserView.classList.add('hidden');
+        flashView.classList.remove('hidden');
+
+        btnFDesktop.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow';
+        btnBDesktop.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+        btnFMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow';
+        btnBMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      }
+
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. UTILITIES & EVENT LISTENERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function highlightText(text) {
+      const q = state.searchQuery.trim();
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safe.replace(regex, '<mark class="bg-sky-400/30 text-sky-200 rounded px-0.5">$1</mark>');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      state.isFlipped = false;
+      state.flashIndex = 0;
+      renderAll();
+    });
+
+    // Keyboard shortcuts (Escape for modal, Space/Arrows for flashcard mode)
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('detailModal');
+      const isModalOpen = !modal.classList.contains('hidden');
+
+      if (e.key === 'Escape' && isModalOpen) {
+        closeDetailModal();
+        return;
+      }
+
+      if (!isModalOpen && state.viewMode === 'flashcard' && document.activeElement.id !== 'searchInput') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      }
+    });
+
+    // Initial Render
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
